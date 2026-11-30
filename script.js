@@ -1,0 +1,827 @@
+const PROJECT_ID = "suwvqqbwmlrmdvlwrsqn";
+const SUPABASE_URL = "https://" + PROJECT_ID + ".supabase.co";
+const SUPABASE_KEY = "sb_publishable_7hIB00iIqNbZkH-3yv2LEw_qnTbzO2A";
+  
+let cart = [];
+
+const DAMASCUS_AREAS = [
+  { group: "مركز دمشق والأحياء القريبة", name: "أبو رمانة", fee: 350 },
+  { group: "مركز دمشق والأحياء القريبة", name: "البرامكة", fee: 250 },
+  { group: "مركز دمشق والأحياء القريبة", name: "الجسر الأبيض", fee: 350 },
+  { group: "مركز دمشق والأحياء القريبة", name: "الحريقة", fee: 200 },
+  { group: "مركز دمشق والأحياء القريبة", name: "الحمراء", fee: 350 },
+  { group: "مركز دمشق والأحياء القريبة", name: "الدحاديل", fee: 450 },
+  { group: "مركز دمشق والأحياء القريبة", name: "الدويلعة", fee: 350 },
+  { group: "مركز دمشق والأحياء القريبة", name: "الزبلطاني", fee: 200 },
+  { group: "مركز دمشق والأحياء القريبة", name: "الزاهرة", fee: 350 },
+  { group: "مركز دمشق والأحياء القريبة", name: "الشعلان", fee: 350 },
+  { group: "مركز دمشق والأحياء القريبة", name: "الشيخ سعد", fee: 450 },
+  { group: "مركز دمشق والأحياء القريبة", name: "التجارة", fee: 350 },
+  { group: "مركز دمشق والأحياء القريبة", name: "التضامن", fee: 450 },
+  { group: "مركز دمشق والأحياء القريبة", name: "العباسيين", fee: 350 },
+  { group: "مركز دمشق والأحياء القريبة", name: "العدوي", fee: 350 },
+  { group: "مركز دمشق والأحياء القريبة", name: "العفيف", fee: 350 },
+  { group: "مركز دمشق والأحياء القريبة", name: "الفحامة", fee: 250 },
+  { group: "مركز دمشق والأحياء القريبة", name: "المالكي", fee: 350 },
+  { group: "مركز دمشق والأحياء القريبة", name: "المزة", fee: 350 },
+  { group: "مركز دمشق والأحياء القريبة", name: "مزة 86", fee: 450 },
+  { group: "مركز دمشق والأحياء القريبة", name: "المواساة", fee: 350 },
+  { group: "مركز دمشق والأحياء القريبة", name: "الميدان", fee: 350 },
+  { group: "مركز دمشق والأحياء القريبة", name: "الميسات", fee: 350 },
+  { group: "مركز دمشق والأحياء القريبة", name: "باب مصلى", fee: 350 },
+  { group: "مركز دمشق والأحياء القريبة", name: "برزة", fee: 350 },
+  { group: "مركز دمشق والأحياء القريبة", name: "مساكن برزة", fee: 350 },
+  { group: "مركز دمشق والأحياء القريبة", name: "مسبقة الصنع حاميش", fee: 350 },
+  { group: "مركز دمشق والأحياء القريبة", name: "جوبر", fee: 500 },
+  { group: "مركز دمشق والأحياء القريبة", name: "حي الورود", fee: 450 },
+  { group: "مركز دمشق والأحياء القريبة", name: "ركن الدين", fee: 350 },
+  { group: "مركز دمشق والأحياء القريبة", name: "ساحة السبع بحرات", fee: 250 },
+  { group: "مركز دمشق والأحياء القريبة", name: "ساحة شمدين", fee: 350 },
+  { group: "مركز دمشق والأحياء القريبة", name: "ساحة عرنوس", fee: 350 },
+  { group: "مركز دمشق والأحياء القريبة", name: "شارع الثورة", fee: 200 },
+  { group: "مركز دمشق والأحياء القريبة", name: "شارع بغداد", fee: 200 },
+  { group: "مركز دمشق والأحياء القريبة", name: "عين الكرش", fee: 250 },
+  { group: "مركز دمشق والأحياء القريبة", name: "كفر سوسة", fee: 350 },
+  { group: "مركز دمشق والأحياء القريبة", name: "نهر عيشة", fee: 450 },
+  { group: "ضواحي وريف دمشق", name: "أشرفية صحنايا", fee: 650 },
+  { group: "ضواحي وريف دمشق", name: "الباردة", fee: 650 },
+  { group: "ضواحي وريف دمشق", name: "التل", fee: 500 },
+  { group: "ضواحي وريف دمشق", name: "الهامة", fee: 650 },
+  { group: "ضواحي وريف دمشق", name: "تاون سنتر", fee: 500 },
+  { group: "ضواحي وريف دمشق", name: "جديدة عرطوز", fee: 750 },
+  { group: "ضواحي وريف دمشق", name: "جرمانا", fee: 450 },
+  { group: "ضواحي وريف دمشق", name: "حرستا", fee: 500 },
+  { group: "ضواحي وريف دمشق", name: "داريا", fee: 500 },
+  { group: "ضواحي وريف دمشق", name: "دمر", fee: 650 },
+  { group: "ضواحي وريف دمشق", name: "مشروع دمر", fee: 650 },
+  { group: "ضواحي وريف دمشق", name: "دوما", fee: 500 },
+  { group: "ضواحي وريف دمشق", name: "زملكا", fee: 500 },
+  { group: "ضواحي وريف دمشق", name: "سقبا", fee: 500 },
+  { group: "ضواحي وريف دمشق", name: "صحنايا", fee: 650 },
+  { group: "ضواحي وريف دمشق", name: "ضاحية الشام", fee: 500 },
+  { group: "ضواحي وريف دمشق", name: "ضاحية قدسيا", fee: 650 },
+  { group: "ضواحي وريف دمشق", name: "عربين", fee: 500 },
+  { group: "ضواحي وريف دمشق", name: "قدسيا", fee: 650 },
+  { group: "ضواحي وريف دمشق", name: "كفر بطنا", fee: 500 },
+  { group: "ضواحي وريف دمشق", name: "مساكن الأحرار", fee: 650 },
+  { group: "ضواحي وريف دمشق", name: "مسرابا", fee: 500 },
+  { group: "ضواحي وريف دمشق", name: "معربا", fee: 500 }
+];
+
+function toggleMenu() {
+  const menu = document.getElementById('sideMenu');
+  if (menu) {
+    menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+  }
+}
+
+function toggleSearch() {
+  const bar = document.getElementById('searchBar');
+  if (bar) {
+    bar.style.display = bar.style.display === 'block' ? 'none' : 'block';
+  }
+}
+
+function searchProducts() {
+  const query = document.getElementById('searchInput').value.toLowerCase();
+  document.querySelectorAll('.card').forEach(card => {
+    const title = card.querySelector('h3').innerText.toLowerCase();
+    card.style.display = title.includes(query) ? 'block' : 'none';
+  });
+}
+
+setInterval(() => {
+  const s1 = document.getElementById('slide1');
+  const s2 = document.getElementById('slide2');
+  if (s1 && s2) {
+    s1.classList.toggle('active');
+    s2.classList.toggle('active');
+  }
+}, 4000);
+
+window.addEventListener('scroll', () => {
+  document.querySelectorAll('.reveal-section').forEach(el => {
+    if (el.getBoundingClientRect().top < window.innerHeight - 80) {
+      el.classList.add('visible');
+    }
+  });
+});
+
+function toggleCart() {
+  const modal = document.getElementById('cartModal');
+  if (modal) {
+    modal.style.display = modal.style.display === 'flex' ? 'none' : 'flex';
+  }
+}
+
+function addToCart(name, price, img) {
+  const existing = cart.find(item => item.name === name);
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    cart.push({ name: name, price: price, img: img, qty: 1 });
+  }
+  updateCartUI();
+  alert("تمت إضافة " + name + " إلى السلة!");
+}
+
+function changeQty(index, delta) {
+  cart[index].qty += delta;
+  if (cart[index].qty <= 0) {
+    cart.splice(index, 1);
+  }
+  updateCartUI();
+}
+
+function removeFromCart(index) {
+  cart.splice(index, 1);
+  updateCartUI();
+}
+
+function normalizeArabic(text) {
+  return text.replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').trim();
+}
+
+function filterDamascusAreas() {
+  const input = document.getElementById('damascus-area-search');
+  const dropdown = document.getElementById('damascus-dropdown');
+  if (!input || !dropdown) return;
+
+  const query = normalizeArabic(input.value);
+  const hiddenArea = document.getElementById('damascus-area');
+  const hiddenFee = document.getElementById('damascus-fee-val');
+  if (hiddenArea) hiddenArea.value = "";
+  if (hiddenFee) hiddenFee.value = "0";
+  updateCartUI();
+
+  const matches = DAMASCUS_AREAS.filter(item =>
+    normalizeArabic(item.name).includes(query)
+  );
+
+  if (matches.length === 0) {
+    dropdown.innerHTML = "<div class='area-option-item' style='color:#a83232;'>لا توجد منطقة بهذا الاسم</div>";
+  } else {
+    let html = "";
+    let currentGroup = "";
+    matches.forEach(item => {
+      if (item.group !== currentGroup) {
+        currentGroup = item.group;
+        html += "<div class='area-group-title'>" + currentGroup + "</div>";
+      }
+      html += "<div class='area-option-item' data-name='" + item.name + "' data-fee='" + item.fee + "' onclick='selectDamascusAreaFromEl(this)'>" + item.name + "</div>";
+    });
+    dropdown.innerHTML = html;
+  }
+  dropdown.style.display = "block";
+}
+
+function selectDamascusArea(name, fee) {
+  const searchEl = document.getElementById('damascus-area-search');
+  const areaEl = document.getElementById('damascus-area');
+  const feeEl = document.getElementById('damascus-fee-val');
+  const dropEl = document.getElementById('damascus-dropdown');
+
+  if (searchEl) searchEl.value = name;
+  if (areaEl) areaEl.value = name;
+  if (feeEl) feeEl.value = fee;
+  if (dropEl) dropEl.style.display = "none";
+  updateCartUI();
+}
+
+function selectDamascusAreaFromEl(el) {
+  selectDamascusArea(
+    el.getAttribute('data-name'),
+    parseInt(el.getAttribute('data-fee') || "0", 10)
+  );
+}
+
+document.addEventListener('click', function (e) {
+  const box = document.getElementById('damascus-box');
+  const dropdown = document.getElementById('damascus-dropdown');
+  if (box && dropdown && !box.contains(e.target)) {
+    dropdown.style.display = "none";
+  }
+});
+
+function handleCityChange() {
+  const cityType = document.getElementById('city-type').value;
+  const damBox = document.getElementById('damascus-box');
+  const govBox = document.getElementById('gov-shipping-section');
+
+  if (damBox) damBox.style.display = cityType === "damascus" ? "block" : "none";
+  if (govBox) govBox.style.display = cityType === "governorates" ? "block" : "none";
+
+  if (cityType !== "governorates") {
+    const shipComp = document.getElementById('shipping-company');
+    if (shipComp) shipComp.value = "";
+  }
+  if (cityType !== "damascus") {
+    const searchEl = document.getElementById('damascus-area-search');
+    const areaEl = document.getElementById('damascus-area');
+    const feeEl = document.getElementById('damascus-fee-val');
+    if (searchEl) searchEl.value = "";
+    if (areaEl) areaEl.value = "";
+    if (feeEl) feeEl.value = "0";
+  }
+  updateCartUI();
+}
+
+function handleCompanyChange() {
+  const company = document.getElementById('shipping-company').value;
+  const karamBox = document.getElementById('karam-areas');
+  const qadmousBox = document.getElementById('qadmous-areas');
+
+  if (karamBox) karamBox.style.display = company === "karam" ? "block" : "none";
+  if (qadmousBox) qadmousBox.style.display = company === "qadmous" ? "block" : "none";
+  updateCartUI();
+}
+
+function getShippingFee() {
+  const cityEl = document.getElementById('city-type');
+  if (!cityEl) return 0;
+  const cityType = cityEl.value;
+
+  if (cityType === "damascus") {
+    const feeEl = document.getElementById('damascus-fee-val');
+    if (feeEl) {
+      return parseInt(feeEl.value || "0", 10);
+    }
+    const areaSelect = document.getElementById('damascus-area');
+    if (areaSelect && areaSelect.selectedIndex > 0) {
+      const selectedOption = areaSelect.options[areaSelect.selectedIndex];
+      return parseInt(selectedOption.getAttribute('data-fee') || "0", 10);
+    }
+    return 0;
+  }
+
+  if (cityType === "governorates") {
+    const companyEl = document.getElementById('shipping-company');
+    const company = companyEl ? companyEl.value : "";
+    return (company === "karam" || company === "qadmous") ? 200 : 0;
+  }
+
+  return 0;
+}
+
+function updateCartUI() {
+  const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+  const countEl = document.getElementById('cart-count');
+  if (countEl) countEl.innerText = totalItems;
+
+  const itemsDiv = document.getElementById('cart-items');
+  let subtotal = 0;
+
+  if (itemsDiv) {
+    if (cart.length === 0) {
+      itemsDiv.innerHTML = "السلة فارغة حالياً";
+    } else {
+      itemsDiv.innerHTML = "";
+      cart.forEach((item, index) => {
+        const itemTotal = item.price * item.qty;
+        subtotal += itemTotal;
+        itemsDiv.innerHTML +=
+          "<div class='cart-item'>" +
+            "<img src='" + item.img + "'>" +
+            "<div class='item-info'>" +
+              "<b>" + item.name + "</b><br>" +
+              "<span style='color:#3d2817;'>" + itemTotal.toLocaleString() + " ليرة سورية جديدة</span>" +
+            "</div>" +
+            "<div class='qty-controls'>" +
+              "<button class='qty-btn' onclick='changeQty(" + index + ", -1)'>-</button>" +
+              "<span>" + item.qty + "</span>" +
+              "<button class='qty-btn' onclick='changeQty(" + index + ", 1)'>+</button>" +
+            "</div>" +
+            "<button class='remove-btn' onclick='removeFromCart(" + index + ")'>حذف</button>" +
+          "</div>";
+      });
+    }
+  }
+
+  const shippingFee = getShippingFee();
+  const shipBanner = document.getElementById('shipping-fee-banner');
+  if (shipBanner) {
+    if (shippingFee > 0) {
+      shipBanner.style.display = "flex";
+      shipBanner.innerHTML = "<span>أجور التوصيل / الشحن:</span><b>" + shippingFee.toLocaleString() + " ليرة سورية جديدة</b>";
+    } else {
+      shipBanner.style.display = "none";
+    }
+  }
+
+  const subEl = document.getElementById('subtotal-price');
+  const totEl = document.getElementById('total-price');
+  if (subEl) subEl.innerText = subtotal.toLocaleString();
+  if (totEl) totEl.innerText = (subtotal + shippingFee).toLocaleString();
+}
+
+function showPaymentInfo() {
+  const method = document.getElementById('payment-method').value;
+  const infoBox = document.getElementById('payment-info-box');
+  const uploadBox = document.getElementById('upload-box');
+
+  if (!method) {
+    infoBox.style.display = "none";
+    uploadBox.style.display = "none";
+    return;
+  }
+  infoBox.style.display = "block";
+
+  if (method === "cod") {
+    infoBox.innerHTML = "الدفع عند الاستلام (كاش): يتم دفع المبلغ كاملاً لمندوب التوصيل.";
+    uploadBox.style.display = "none";
+  } else if (method === "shamcash") {
+    infoBox.innerHTML =
+      "<b>امسح باركود شام كاش للتحويل:</b><br>" +
+      "<img src='qrpn.png' style='width:150px; height:150px; border:2px solid #c69c53; " +
+      "border-radius:10px; margin:8px auto; display:block;'>" +
+      "ثم ارفع صورة الإشعار بالأسفل";
+    uploadBox.style.display = "block";
+  } else if (method === "syriatel") {
+    infoBox.innerHTML =
+      "حوّل عبر <b>سيريتل كاش</b> للرقم:<br>" +
+      "<b dir='ltr'>+963936046596</b><br>" +
+      "ثم ارفع صورة الإشعار بالأسفل";
+    uploadBox.style.display = "block";
+  } else if (method === "mtn") {
+    infoBox.innerHTML =
+      "حوّل عبر <b>MTN كاش</b> للرقم:<br>" +
+      "<b dir='ltr'>+963958253385</b><br>" +
+      "ثم ارفع صورة الإشعار بالأسفل";
+    uploadBox.style.display = "block";
+  } else if (method === "hawala") {
+    infoBox.innerHTML =
+      "أرسل حوالة <b>(الهرم / الفؤاد)</b> باسم:<br>" +
+      "<b>محمد يامن العك</b> | هاتف: <b dir='ltr'>+963958253385</b><br>" +
+      "ثم ارفع صورة الإشعار بالأسفل";
+    uploadBox.style.display = "block";
+  }
+}
+
+function previewImage() {
+  const fileInput = document.getElementById('receipt-file');
+  const preview = document.getElementById('img-preview');
+  if (fileInput.files && fileInput.files[0]) {
+    preview.src = URL.createObjectURL(fileInput.files[0]);
+    preview.style.display = "block";
+  }
+}
+
+async function sendOrderWithInvoiceImage() {
+  if (cart.length === 0) {
+    return alert("السلة فارغة!");
+  }
+
+  const name = document.getElementById('cust-name').value.trim();
+  const phoneCust = document.getElementById('cust-phone').value.trim();
+  const cityType = document.getElementById('city-type').value;
+  const method = document.getElementById('payment-method').value;
+  const methodSelect = document.getElementById('payment-method');
+  const methodText = methodSelect.options[methodSelect.selectedIndex].text;
+  const fileInput = document.getElementById('receipt-file');
+
+  if (!name || !phoneCust || !cityType || !method) {
+    return alert("يرجى تعبئة جميع الحقول المطلوبة!");
+  }
+
+  let fullAddress = "";
+  let shippingCompName = "توصيل داخلي (دمشق)";
+
+
+if (cityType === "damascus") {
+const damAreaEl = document.getElementById('damascus-area');
+const damArea = damAreaEl ? damAreaEl.value.trim() : "";
+if (!damArea) {
+return alert("يرجى اختيار المنطقة في دمشق من القائمة!");
+}
+fullAddress = "دمشق - " + damArea;
+} else {
+    const comp = document.getElementById('shipping-company').value;
+    if (!comp) {
+      return alert("يرجى اختيار شركة الشحن!");
+    }
+    const areaId = comp === "karam" ? "karam-areas" : "qadmous-areas";
+    const area = document.getElementById(areaId).value;
+    if (!area) {
+      return alert("يرجى اختيار المنطقة!");
+    }
+    shippingCompName = comp === "karam" ? "شركة كرم للشحن" : "شركة القدموس للشحن";
+    fullAddress = "محافظات - " + area;
+  }
+
+  if (method !== "cod" && !fileInput.files.length) {
+    return alert("يرجى إرفاق صورة إشعار الدفع أولاً!");
+  }
+
+  const btn = document.querySelector('.whatsapp-btn');
+  btn.innerText = "جاري تثبيت الطلب وإصدار الفاتورة...";
+  btn.disabled = true;
+
+  const orderId = "INV-" + Math.floor(1000 + Math.random() * 9000);
+  const today = new Date().toLocaleDateString('ar-SY');
+  const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+  const shipFee = getShippingFee();
+  const finalTotal = subtotal + shipFee;
+
+  let productsList = "";
+  cart.forEach((item, i) => {
+    const sub = item.price * item.qty;
+    productsList +=
+      (i + 1) + ". " + item.name + "\n" +
+      "   الكمية: " + item.qty + "  |  السعر: " + sub.toLocaleString() + " ليرة سورية جديدة\n";
+  });
+
+  try {
+    let receiptBase64 = "";
+    if (method !== "cod" && fileInput.files.length > 0) {
+      receiptBase64 = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(fileInput.files[0]);
+      });
+    }
+
+    const orderData = {
+      order_id: orderId,
+      customer_name: name,
+      customer_phone: phoneCust,
+      address: fullAddress,
+      shipping_company: shippingCompName,
+      payment_method: methodText,
+      products: productsList,
+      total_amount: finalTotal.toLocaleString() + " ليرة سورية جديدة",
+      receipt_image: receiptBase64
+    };
+
+    const res1 = await fetch(SUPABASE_URL + "/rest/v1/orders", {
+      method: "POST",
+      headers: {
+        "apikey": SUPABASE_KEY,
+        "Authorization": "Bearer " + SUPABASE_KEY,
+        "Content-Type": "application/json",
+        "Prefer": "return=minimal"
+      },
+      body: JSON.stringify(orderData)
+    });
+
+    if (res1.ok) {
+      const customerInvoiceImg = createElegantCustomerInvoice(
+        orderId, today, name, phoneCust, fullAddress, shippingCompName, methodText, cart, subtotal, shipFee, finalTotal
+      );
+
+      const cartBox = document.querySelector('.cart-box');
+      cartBox.style.background = "#faf6f0";
+      cartBox.style.border = "2px solid #c69c53";
+
+      cartBox.innerHTML =
+        "<div style='text-align:center; padding:24px 16px; " +
+        "background:linear-gradient(180deg,#f3ece1 0%,#faf6f0 100%); " +
+        "border-radius:15px; border:1.5px solid #c69c53;'>" +
+          "<div style='width:68px; height:68px; background:#1e8e3e; color:#fff; " +
+          "border:3px solid #c69c53; border-radius:50%; display:flex; " +
+          "align-items:center; justify-content:center; margin:0 auto 12px; " +
+          "font-size:34px; font-weight:bold;'>✓</div>" +
+          "<h2 style='color:#3d2817; font-size:22px; font-weight:800; margin:0 0 8px;'>" +
+            "تم استلام طلبك بنجاح!" +
+          "</h2>" +
+          "<div style='width:60px; height:2px; background:#c69c53; margin:0 auto 12px;'></div>" +
+          "<p style='color:#5c3d1e; font-size:14px; line-height:1.6; margin:0 0 10px;'>" +
+            "شكراً لاختياركِ <b>Alek Store</b> ✨ وسنتواصل معكِ قريباً عبر الرقم " +
+            "<b dir='ltr' style='color:#3d2817;'>" + phoneCust + "</b> لتأكيد الشحن." +
+          "</p>" +
+          "<p style='color:#c0392b; background:#fdecea; border:1px solid #e6b0aa; " +
+          "padding:10px 12px; border-radius:10px; font-size:14px; font-weight:800; " +
+          "line-height:1.6; margin:0 0 14px;'>" +
+            "⚠️ تنبيه هام: يرجى حفظ نسخة من الفاتورة كصورة والاحتفاظ برقم الفاتورة لتتبع طلبك!" +
+          "</p>" +
+          "<div style='background:#3d2817; color:#c69c53; border:1.5px solid #c69c53; " +
+          "padding:12px; border-radius:12px; margin-bottom:14px;'>" +
+            "<span style='display:block; font-size:12px; color:#faf6f0; margin-bottom:3px;'>" +
+              "رقم الفاتورة المرجعي (احتفظ به لتتبع طلبك)" +
+            "</span>" +
+            "<span style='font-size:21px; font-weight:800; letter-spacing:1px;'>" + orderId + "</span>" +
+          "</div>" +
+          "<a href='" + customerInvoiceImg + "' download='AlekStore_" + orderId + ".png' " +
+          "class='save-invoice-pulse' " +
+          "style='display:block; width:100%; background:#1e8e3e; color:#ffffff; " +
+          "text-decoration:none; padding:14px; border-radius:10px; font-size:16px; " +
+          "font-weight:800; margin-bottom:10px; box-sizing:border-box;'>" +
+            "📥 حفظ نسخة الفاتورة كصورة" +
+          "</a>" +
+          "<button onclick='location.reload()' style='width:100%; background:#c69c53; " +
+          "color:#3d2817; border:none; padding:12px; border-radius:10px; " +
+          "font-family:Cairo,sans-serif; font-size:15px; font-weight:800; cursor:pointer;'>" +
+            "متابعة التسوق في المتجر" +
+          "</button>" +
+        "</div>";
+      cart = [];
+    } else {
+      const errText = await res1.text();
+      alert("حدث خطأ في حفظ الطلب: " + errText);
+    }
+  } catch (error) {
+    alert("حدث خطأ أثناء الإرسال: " + error.message);
+  } finally {
+    btn.innerText = "تأكيد الطلب وإرسال الفاتورة";
+    btn.disabled = false;
+  }
+}
+
+function createElegantCustomerInvoice(orderId, date, name, phone, address, shipComp, payment, items, subtotal, shipFee, finalTotal) {
+  const canvas = document.createElement('canvas');
+  const w = 750;
+  const h = 580 + (items.length * 44);
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d');
+  ctx.direction = 'rtl';
+
+  ctx.fillStyle = '#faf6f0';
+  ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = '#3d2817';
+  ctx.lineWidth = 6;
+  ctx.strokeRect(16, 16, w - 32, h - 32);
+  ctx.strokeStyle = '#c69c53';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(24, 24, w - 48, h - 48);
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#3d2817';
+  ctx.font = 'bold 32px Arial';
+  ctx.fillText('Alek Store', w / 2, 72);
+  ctx.fillStyle = '#7a5c43';
+  ctx.font = '16px Arial';
+  ctx.fillText('Shipping Label & Official Invoice', w / 2, 100);
+
+  ctx.fillStyle = '#3d2817';
+  ctx.fillRect(45, 118, w - 90, 40);
+  ctx.fillStyle = '#c69c53';
+  ctx.font = 'bold 17px Arial';
+  ctx.fillText('رقم الفاتورة: ' + orderId + '    |    التاريخ: ' + date, w / 2, 144);
+
+  ctx.fillStyle = '#f3ece1';
+  ctx.fillRect(45, 172, w - 90, 155);
+  ctx.strokeStyle = '#c69c53';
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(45, 172, w - 90, 155);
+
+  ctx.textAlign = 'right';
+  ctx.fillStyle = '#3d2817';
+  ctx.font = 'bold 16px Arial';
+  ctx.fillText('الاسم الثلاثي:  ' + name, w - 62, 200);
+  ctx.fillText('رقم الجوال:  ' + phone, w - 62, 228);
+  ctx.fillText('الوجهة والعنوان:  ' + address, w - 62, 256);
+  ctx.fillText('شركة الشحن:  ' + shipComp, w - 62, 284);
+  ctx.fillText('طريقة الدفع:  ' + payment, w - 62, 312);
+
+  let y = 345;
+  ctx.fillStyle = '#3d2817';
+  ctx.fillRect(45, y, w - 90, 40);
+  ctx.fillStyle = '#faf6f0';
+  ctx.font = 'bold 16px Arial';
+  ctx.fillText('المنتج', w - 62, y + 26);
+  ctx.textAlign = 'center';
+  ctx.fillText('الكمية', 270, y + 26);
+  ctx.textAlign = 'left';
+  ctx.fillText('الإجمالي', 62, y + 26);
+
+  y += 40;
+  items.forEach(item => {
+    const sub = item.price * item.qty;
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(45, y, w - 90, 44);
+    ctx.strokeStyle = '#d4c5ae';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(45, y, w - 90, 44);
+
+    ctx.fillStyle = '#1a1a1a';
+    ctx.font = 'bold 15px Arial';
+    ctx.textAlign = 'right';
+    ctx.fillText(item.name, w - 62, y + 28);
+    ctx.textAlign = 'center';
+    ctx.fillText(item.qty.toString(), 270, y + 28);
+    ctx.textAlign = 'left';
+    ctx.fillText(sub.toLocaleString() + ' ليرة سورية جديدة', 62, y + 28);
+    y += 44;
+  });
+
+  y += 28;
+  ctx.textAlign = 'right';
+  ctx.fillStyle = '#3d2817';
+  ctx.font = 'bold 16px Arial';
+  ctx.fillText('مجموع المنتجات:  ' + subtotal.toLocaleString() + ' ليرة سورية جديدة', w - 62, y);
+  ctx.fillText('أجور التوصيل / الشحن:  ' + (shipFee > 0 ? shipFee.toLocaleString() + ' ليرة سورية جديدة' : 'غير محدد'), w - 62, y + 30);
+
+  ctx.fillStyle = '#3d2817';
+  ctx.fillRect(45, y + 48, w - 90, 46);
+  ctx.fillStyle = '#c69c53';
+  ctx.font = 'bold 20px Arial';
+  ctx.textAlign = 'center';
+  ctx.fillText('المجموع الإجمالي النهائي:  ' + finalTotal.toLocaleString() + ' ليرة سورية جديدة', w / 2, y + 78);
+
+  ctx.fillStyle = '#7a5c43';
+  ctx.font = '14px Arial';
+  ctx.fillText('شكراً لتسوقكم من Alek Store - وثيقة رسمية لتأكيد طلبكم', w / 2, y + 122);
+
+  return canvas.toDataURL('image/png');
+}
+
+function selectBraceletColor(cardId, sliderId, imgIndex, colorName, imgFile, btnEl) {
+  const card = document.getElementById(cardId);
+  const slider = document.getElementById(sliderId);
+  card.querySelectorAll('.swatch').forEach(btn => btn.classList.remove('active'));
+  btnEl.classList.add('active');
+  card.querySelector('.selected-color-lbl').innerText = colorName;
+  card.dataset.color = colorName;
+  card.dataset.img = imgFile;
+
+  if (slider) {
+    const imgs = slider.querySelectorAll('img');
+    imgs.forEach((img, idx) => {
+      img.style.display = idx === imgIndex ? 'block' : 'none';
+    });
+  }
+}
+
+function selectBraceletType(cardId, typeName, price, btnEl) {
+  const card = document.getElementById(cardId);
+  card.querySelectorAll('.type-pill').forEach(btn => btn.classList.remove('active'));
+  btnEl.classList.add('active');
+  card.dataset.type = typeName;
+  card.dataset.price = price;
+  card.querySelector('.price-val').innerText = price.toLocaleString();
+}
+
+function addBraceletToCart(cardId, baseName) {
+  const card = document.getElementById(cardId);
+  const color = card.dataset.color || "";
+  const type = card.dataset.type || "";
+  const price = parseInt(card.dataset.price, 10);
+  const img = card.dataset.img;
+  const fullName = baseName + " (" + color + (type ? " - " + type : "") + ")";
+  addToCart(fullName, price, img);
+}
+
+function moveSlider(sliderId, direction) {
+  const slider = document.getElementById(sliderId);
+  if (!slider) return;
+  const imgs = slider.querySelectorAll('img');
+  if (imgs.length === 0) return;
+
+  let current = 0;
+  imgs.forEach((img, idx) => {
+    if (getComputedStyle(img).display !== 'none') current = idx;
+  });
+
+  let next = (current + direction + imgs.length) % imgs.length;
+  imgs.forEach((img, idx) => {
+    img.style.display = idx === next ? 'block' : 'none';
+  });
+}
+
+function openTrackModal() {
+  let modal = document.getElementById('trackOrderModal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'trackOrderModal';
+    modal.style.cssText =
+      "position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:9999; " +
+      "display:flex; justify-content:center; align-items:center; padding:15px;";
+    modal.innerHTML =
+      "<div style='background:#faf6f0; border:2px solid #c69c53; border-radius:16px; " +
+      "padding:24px; max-width:400px; width:100%; text-align:center; position:relative; " +
+      "font-family:Cairo,sans-serif; box-shadow:0 10px 30px rgba(0,0,0,0.3);'>" +
+        "<button onclick=\"document.getElementById('trackOrderModal').style.display='none'\" " +
+        "style='position:absolute; top:12px; left:14px; background:none; border:none; " +
+        "font-size:22px; color:#3d2817; cursor:pointer; font-weight:bold;'>×</button>" +
+        "<div style='font-size:34px; margin-bottom:6px;'>🚚</div>" +
+        "<h3 style='color:#3d2817; margin:0 0 6px; font-size:20px;'>تتبع حالة طلبك</h3>" +
+        "<p style='color:#7a5c43; font-size:13px; margin:0 0 14px;'>" +
+          "أدخل رقم الفاتورة الموجود في أعلى فاتورتك (مثال: INV-7730)" +
+        "</p>" +
+        "<input id='trackInputId' type='text' placeholder='INV-XXXX' " +
+        "style='width:100%; padding:11px; border:1.5px solid #c69c53; border-radius:10px; " +
+        "text-align:center; font-size:16px; font-weight:bold; margin-bottom:12px; box-sizing:border-box;'>" +
+        "<button onclick='fetchOrderStatusUI()' " +
+        "style='width:100%; background:#3d2817; color:#c69c53; border:none; padding:12px; " +
+        "border-radius:10px; font-family:Cairo,sans-serif; font-size:15px; font-weight:800; cursor:pointer;'>" +
+          "🔍 استعلام عن الطلب" +
+        "</button>" +
+        "<div id='trackResultBox' style='margin-top:15px;'></div>" +
+      "</div>";
+    document.body.appendChild(modal);
+  }
+  document.getElementById('trackResultBox').innerHTML = "";
+  document.getElementById('trackInputId').value = "";
+  modal.style.display = 'flex';
+}
+
+async function fetchOrderStatusUI() {
+  const input = document.getElementById('trackInputId').value.trim().toUpperCase();
+  const resBox = document.getElementById('trackResultBox');
+  if (!input) {
+    resBox.innerHTML = "<p style='color:#a83232; font-weight:bold;'>يرجى إدخال رقم الفاتورة أولاً</p>";
+    return;
+  }
+  resBox.innerHTML = "<p style='color:#7a5c43;'>جاري البحث عن طلبك...</p>";
+
+  try {
+    const res = await fetch(
+      SUPABASE_URL + "/rest/v1/orders?order_id=eq." + encodeURIComponent(input) + "&select=*",
+      {
+        headers: {
+          "apikey": SUPABASE_KEY,
+          "Authorization": "Bearer " + SUPABASE_KEY
+        }
+      }
+    );
+    const data = await res.json();
+    if (data && data.length > 0) {
+      const o = data[0];
+      resBox.innerHTML =
+        "<div style='background:#f3ece1; border:1.5px solid #c69c53; border-radius:12px; padding:14px; text-align:right;'>" +
+          "<div style='background:#3d2817; color:#c69c53; padding:8px; border-radius:8px; text-align:center; font-weight:bold; margin-bottom:10px;'>" +
+            o.status +
+          "</div>" +
+          "<p style='margin:4px 0; font-size:13px;'><b>رقم الفاتورة:</b> " + o.order_id + "</p>" +
+          "<p style='margin:4px 0; font-size:13px;'><b>المستلم:</b> " + o.customer_name + "</p>" +
+          "<p style='margin:4px 0; font-size:13px;'><b>الوجهة:</b> " + o.address + "</p>" +
+          "<p style='margin:4px 0; font-size:13px;'><b>الإجمالي:</b> " + o.total_amount + "</p>" +
+        "</div>";
+    } else {
+      resBox.innerHTML = "<p style='color:#a83232; font-weight:bold;'>❌ رقم الفاتورة غير موجود، تأكد من الرقم.</p>";
+    }
+  } catch (e) {
+    resBox.innerHTML = "<p style='color:#a83232;'>حدث خطأ أثناء الاتصال، حاول مجدداً.</p>";
+  }
+}
+
+document.addEventListener('click', function (e) {
+  if (e.target.closest('.slide-nav-btn')) return;
+
+  const box = e.target.closest('.card-slider-box');
+  if (box) {
+    const imgs = box.querySelectorAll('img');
+    let activeSrc = '';
+    imgs.forEach(img => {
+      if (getComputedStyle(img).display !== 'none') {
+        activeSrc = img.src;
+      }
+    });
+    if (!activeSrc && imgs.length > 0) activeSrc = imgs[0].src;
+
+    if (activeSrc) {
+      let zoomModal = document.getElementById('imageZoomModal');
+      if (!zoomModal) {
+        zoomModal = document.createElement('div');
+        zoomModal.id = 'imageZoomModal';
+        zoomModal.style.cssText =
+          "position:fixed; inset:0; background:rgba(0,0,0,0.9); z-index:99999; " +
+          "display:flex; justify-content:center; align-items:center; padding:16px; cursor:zoom-out;";
+        zoomModal.onclick = function () {
+          zoomModal.style.display = 'none';
+        };
+        zoomModal.innerHTML =
+          "<button type='button' style='position:absolute; top:18px; right:20px; background:#3d2817; " +
+          "color:#c69c53; border:2px solid #c69c53; width:40px; height:40px; border-radius:50%; " +
+          "font-size:24px; font-weight:bold; cursor:pointer; z-index:2;'>×</button>" +
+          "<img id='zoomedProductImg' style='max-width:95%; max-height:86vh; border-radius:14px; " +
+          "border:2px solid #c69c53; object-fit:contain; box-shadow:0 10px 30px rgba(0,0,0,0.6);'>";
+        document.body.appendChild(zoomModal);
+      }
+      document.getElementById('zoomedProductImg').src = activeSrc;
+      zoomModal.style.display = 'flex';
+    }
+  }
+});
+
+function startAutoCarousels() {
+  document.querySelectorAll('.bracelets-grid').forEach(grid => {
+    grid.style.setProperty('scroll-behavior', 'auto', 'important');
+    let paused = false;
+    let direction = -1;
+
+    grid.addEventListener('touchstart', () => { paused = true; }, { passive: true });
+    grid.addEventListener('touchend', () => {
+      setTimeout(() => { paused = false; }, 2000);
+    }, { passive: true });
+    grid.addEventListener('mouseenter', () => { paused = true; });
+    grid.addEventListener('mouseleave', () => { paused = false; });
+
+    setInterval(() => {
+      if (paused || grid.scrollWidth <= grid.clientWidth + 2) return;
+      const oldPos = grid.scrollLeft;
+      grid.scrollLeft += direction;
+      if (Math.abs(grid.scrollLeft - oldPos) < 0.5) {
+        direction = -direction;
+        grid.scrollLeft += direction;
+      }
+    }, 25);
+  });
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', startAutoCarousels);
+} else {
+  startAutoCarousels();
+}

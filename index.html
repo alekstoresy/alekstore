@@ -1021,7 +1021,7 @@ max-width: 310px;
   </div>
 
   <div class="cat-carousel" id="catCarousel">
-    <div class="cat-item" onclick="alert('قسم الخواتم سيتوفر قريباً ✨')">
+    <div class="cat-item" onclick="document.getElementById('rings-section').scrollIntoView({ behavior: 'smooth' })">
       <div class="cat-circle"><img src="cat-rings.png" alt="خواتم"></div>
       <span>خواتم</span>
     </div>
@@ -1036,8 +1036,7 @@ max-width: 310px;
       <div class="cat-circle"><img src="cat-sets.png" alt="أطقم"></div>
       <span>أطقم</span>
     </div>
-
-    <div class="cat-item" onclick="alert('قسم المسابح الرجالية قريباً ✨')">
+    <div class="cat-item" onclick="document.getElementById('tasbih-section').scrollIntoView({ behavior: 'smooth' })">
       <div class="cat-circle"><img src="cat-rosary.png" alt="مسابح رجالية"></div>
       <span>مسابح رجالية</span>
     </div>
@@ -1099,6 +1098,85 @@ max-width: 310px;
       <button type="button" class="add-btn" onclick="addBraceletToCart('card-set-1', 'طقم طوق وإسوارة مع علبة هدايا')">+ أضف إلى السلة</button>
     </div>
   </div>
+  
+<!-- قسم الخواتم الفاخرة -->
+<section class="bracelets-section reveal-section" id="rings-section">
+<div class="section-divider"></div>
+<h2>خواتم</h2>
+<div class="line-with-circle">
+<span class="center-circle"></span>
+</div>
+<div class="bracelets-grid">
+
+<!-- 1. خاتم القلب الملكي المرصّع (4 ألوان: وردي، كحلي، أزرق سماوي، بنفسجي) -->
+<div class="card" id="card-ring-heart" data-color="وردي" data-type="قطعة واحدة" data-price="350" data-img="ring-heart-pink.jpg">
+<div class="card-slider-box">
+<button type="button" class="slide-nav-btn prev" onclick="moveSlider('slider-ring-heart', -1)">‹</button>
+<div class="card-slider" id="slider-ring-heart">
+<img src="ring-heart-pink.jpg" alt="خاتم القلب الملكي وردي">
+<img src="ring-heart-navy.jpg" alt="خاتم القلب الملكي كحلي">
+<img src="ring-heart-blue.jpg" alt="خاتم القلب الملكي أزرق سماوي">
+<img src="ring-heart-purple.jpg" alt="خاتم القلب الملكي بنفسجي">
+</div>
+<button type="button" class="slide-nav-btn next" onclick="moveSlider('slider-ring-heart', 1)">›</button>
+</div>
+<h3>خاتم القلب الملكي المرصّع</h3>
+<p style="font-size:13px; color:#7a5c43; margin:4px 0;">خاتم فضي ناعم بتصميم قلب مرصّع بحجر كريستالي برّاق محاط بهالة زركون أنيقة ✨</p>
+<div class="swatches-row">
+<button type="button" class="swatch active" style="background-color:#f4a6c1;" title="وردي" onclick="selectBraceletColor('card-ring-heart', 'slider-ring-heart', 0, 'وردي', 'ring-heart-pink.jpg', this)"></button>
+<button type="button" class="swatch" style="background-color:#1a3673;" title="كحلي" onclick="selectBraceletColor('card-ring-heart', 'slider-ring-heart', 1, 'كحلي', 'ring-heart-navy.jpg', this)"></button>
+<button type="button" class="swatch" style="background-color:#38b6ff;" title="أزرق سماوي" onclick="selectBraceletColor('card-ring-heart', 'slider-ring-heart', 2, 'أزرق سماوي', 'ring-heart-blue.jpg', this)"></button>
+<button type="button" class="swatch" style="background-color:#7b42bc;" title="بنفسجي" onclick="selectBraceletColor('card-ring-heart', 'slider-ring-heart', 3, 'بنفسجي', 'ring-heart-purple.jpg', this)"></button>
+</div>
+<div style="font-size:12px; font-weight:bold; color:#7a5c43;">اللون المختار: <span class="selected-color-lbl">وردي</span></div>
+<div class="price"><span class="price-val">350</span> ليرة سورية جديدة</div>
+<button type="button" class="add-btn" onclick="addBraceletToCart('card-ring-heart', 'خاتم القلب الملكي المرصّع')">+ أضف إلى السلة</button>
+</div>
+
+<!-- 2. خاتم سوليتير متقاطع مرصّع (لونان: ذهبي، فضي) -->
+<div class="card" id="card-ring-solitaire" data-color="ذهبي" data-type="قطعة واحدة" data-price="350" data-img="ring-solitaire-gold.jpg">
+<div class="card-slider-box">
+<button type="button" class="slide-nav-btn prev" onclick="moveSlider('slider-ring-solitaire', -1)">‹</button>
+<div class="card-slider" id="slider-ring-solitaire">
+<img src="ring-solitaire-gold.jpg" alt="خاتم سوليتير متقاطع ذهبي">
+<img src="ring-solitaire-silver.jpg" alt="خاتم سوليتير متقاطع فضي">
+</div>
+<button type="button" class="slide-nav-btn next" onclick="moveSlider('slider-ring-solitaire', 1)">›</button>
+</div>
+<h3>خاتم سوليتير متقاطع فاخر</h3>
+<p style="font-size:13px; color:#7a5c43; margin:4px 0;">تصميم أنيق بحلقة متقاطعة مرصّعة بحبات الزركون يتوسطها حجر سوليتير بلمعة ساحرة ✨</p>
+<div class="swatches-row">
+<button type="button" class="swatch sw-gold active" title="ذهبي" onclick="selectBraceletColor('card-ring-solitaire', 'slider-ring-solitaire', 0, 'ذهبي', 'ring-solitaire-gold.jpg', this)"></button>
+<button type="button" class="swatch sw-silver" title="فضي" onclick="selectBraceletColor('card-ring-solitaire', 'slider-ring-solitaire', 1, 'فضي', 'ring-solitaire-silver.jpg', this)"></button>
+</div>
+<div style="font-size:12px; font-weight:bold; color:#7a5c43;">اللون المختار: <span class="selected-color-lbl">ذهبي</span></div>
+<div class="price"><span class="price-val">350</span> ليرة سورية جديدة</div>
+<button type="button" class="add-btn" onclick="addBraceletToCart('card-ring-solitaire', 'خاتم سوليتير متقاطع فاخر')">+ أضف إلى السلة</button>
+</div>
+
+<!-- 3. خاتم غصن الزيتون المرصّع (لونان: فضي، ذهبي) -->
+<div class="card" id="card-ring-leaf" data-color="فضي" data-type="قطعة واحدة" data-price="350" data-img="ring-leaf-silver.jpg">
+<div class="card-slider-box">
+<button type="button" class="slide-nav-btn prev" onclick="moveSlider('slider-ring-leaf', -1)">‹</button>
+<div class="card-slider" id="slider-ring-leaf">
+<img src="ring-leaf-silver.jpg" alt="خاتم غصن الزيتون فضي">
+<img src="ring-leaf-gold.jpg" alt="خاتم غصن الزيتون ذهبي">
+</div>
+<button type="button" class="slide-nav-btn next" onclick="moveSlider('slider-ring-leaf', 1)">›</button>
+</div>
+<h3>خاتم غصن الزيتون المرصّع</h3>
+<p style="font-size:13px; color:#7a5c43; margin:4px 0;">خاتم راقٍ بتصميم أوراق غصن الزيتون المرصّعة بأحجار الزركون البرّاقة لإطلالة ناعمة ومميزة ✨</p>
+<div class="swatches-row">
+<button type="button" class="swatch sw-silver active" title="فضي" onclick="selectBraceletColor('card-ring-leaf', 'slider-ring-leaf', 0, 'فضي', 'ring-leaf-silver.jpg', this)"></button>
+<button type="button" class="swatch sw-gold" title="ذهبي" onclick="selectBraceletColor('card-ring-leaf', 'slider-ring-leaf', 1, 'ذهبي', 'ring-leaf-gold.jpg', this)"></button>
+</div>
+<div style="font-size:12px; font-weight:bold; color:#7a5c43;">اللون المختار: <span class="selected-color-lbl">فضي</span></div>
+<div class="price"><span class="price-val">350</span> ليرة سورية جديدة</div>
+<button type="button" class="add-btn" onclick="addBraceletToCart('card-ring-leaf', 'خاتم غصن الزيتون المرصّع')">+ أضف إلى السلة</button>
+</div>
+
+</div>
+</section>
 </section>
 
 <!-- قسم الأساور -->
@@ -1598,6 +1676,86 @@ max-width: 310px;
       <button type="button" class="add-btn" onclick="addBraceletToCart('card-stitch', 'دبدوب ستيتش')">+ أضف إلى السلة</button>
     </div>
   </div>
+  <!-- قسم المسابح الفاخرة -->
+
+
+<section class="bracelets-section reveal-section" id="tasbih-section">
+<div class="section-divider"></div>
+<h2>مسابح رجالية</h2>
+<div class="line-with-circle">
+<span class="center-circle"></span>
+</div>
+<div class="bracelets-grid">
+<!-- 1. مسبحة عقيق كوارتز أخضر ملكي -->
+<div class="card" id="card-tasbih-green" data-color="أخضر ملكي" data-type="قطعة واحدة" data-price="1000" data-img="tasbih-green-quartz.jpg">
+<div class="card-slider-box">
+<div class="card-slider" id="slider-tasbih-green">
+<img src="tasbih-green-quartz.jpg" alt="مسبحة عقيق كوارتز أخضر ملكي">
+</div>
+</div>
+<h3>مسبحة عقيق كوارتز أخضر ملكي</h3>
+<p style="font-size:13px; color:#7a5c43; margin:4px 0;">مسبحة فاخرة من حجر العقيق الكوارتز الأخضر بتموّجات ساحرة مع كركوشة فضية مشغولة بدقة ✨</p>
+<div class="swatches-row">
+<button type="button" class="swatch active" style="background-color:#1b4d3e;" title="أخضر ملكي"></button>
+</div>
+<div style="font-size:12px; font-weight:bold; color:#7a5c43;">اللون المتوفر: <span class="selected-color-lbl">أخضر ملكي</span></div>
+<div class="price"><span class="price-val">1000</span> ليرة سورية جديدة</div>
+<button type="button" class="add-btn" onclick="addBraceletToCart('card-tasbih-green', 'مسبحة عقيق كوارتز أخضر ملكي')">+ أضف إلى السلة</button>
+</div>
+
+<!-- 2. مسبحة عقيق كوارتز عنابي فاخر -->
+<div class="card" id="card-tasbih-burgundy" data-color="عنابي" data-type="قطعة واحدة" data-price="1000" data-img="tasbih-burgundy-quartz.jpg">
+<div class="card-slider-box">
+<div class="card-slider" id="slider-tasbih-burgundy">
+<img src="tasbih-burgundy-quartz.jpg" alt="مسبحة عقيق كوارتز عنابي فاخر">
+</div>
+</div>
+<h3>مسبحة عقيق كوارتز عنابي فاخر</h3>
+<p style="font-size:13px; color:#7a5c43; margin:4px 0;">حبات عقيق كوارتز باللون العنابي العميق مع فواصل وكركوشة فضية منقوشة لإطلالة وقورة ✨</p>
+<div class="swatches-row">
+<button type="button" class="swatch active" style="background-color:#5e1914;" title="عنابي"></button>
+</div>
+<div style="font-size:12px; font-weight:bold; color:#7a5c43;">اللون المتوفر: <span class="selected-color-lbl">عنابي</span></div>
+<div class="price"><span class="price-val">1000</span> ليرة سورية جديدة</div>
+<button type="button" class="add-btn" onclick="addBraceletToCart('card-tasbih-burgundy', 'مسبحة عقيق كوارتز عنابي فاخر')">+ أضف إلى السلة</button>
+</div>
+
+<!-- 3. مسبحة عقيق كوارتز أزرق تركوازي -->
+<div class="card" id="card-tasbih-blue" data-color="أزرق تركوازي" data-type="قطعة واحدة" data-price="1000" data-img="tasbih-blue-quartz.jpg">
+<div class="card-slider-box">
+<div class="card-slider" id="slider-tasbih-blue">
+<img src="tasbih-blue-quartz.jpg" alt="مسبحة عقيق كوارتز أزرق تركوازي">
+</div>
+</div>
+<h3>مسبحة عقيق كوارتز أزرق تركوازي</h3>
+<p style="font-size:13px; color:#7a5c43; margin:4px 0;">مسبحة عقيق كوارتز أزرق بلمعة عين النمر الجذابة مع كركوشة فضية بتصميم أجنحة أنيق ✨</p>
+<div class="swatches-row">
+<button type="button" class="swatch active" style="background-color:#1560bd;" title="أزرق تركوازي"></button>
+</div>
+<div style="font-size:12px; font-weight:bold; color:#7a5c43;">اللون المتوفر: <span class="selected-color-lbl">أزرق تركوازي</span></div>
+<div class="price"><span class="price-val">1000</span> ليرة سورية جديدة</div>
+<button type="button" class="add-btn" onclick="addBraceletToCart('card-tasbih-blue', 'مسبحة عقيق كوارتز أزرق تركوازي')">+ أضف إلى السلة</button>
+</div>
+
+<!-- 4. مسبحة عقيق كوارتز كحلي ملكي -->
+<div class="card" id="card-tasbih-navy" data-color="كحلي ملكي" data-type="قطعة واحدة" data-price="1000" data-img="tasbih-navy-quartz.jpg">
+<div class="card-slider-box">
+<div class="card-slider" id="slider-tasbih-navy">
+<img src="tasbih-navy-quartz.jpg" alt="مسبحة عقيق كوارتز كحلي ملكي">
+</div>
+</div>
+<h3>مسبحة عقيق كوارتز كحلي ملكي</h3>
+<p style="font-size:13px; color:#7a5c43; margin:4px 0;">خرز عقيق كوارتز كحلي داكن بتموّجات زرقاء فاخرة مع فواصل فضية مزخرفة هدية مثالية ✨</p>
+<div class="swatches-row">
+<button type="button" class="swatch active" style="background-color:#14213d;" title="كحلي ملكي"></button>
+</div>
+<div style="font-size:12px; font-weight:bold; color:#7a5c43;">اللون المتوفر: <span class="selected-color-lbl">كحلي ملكي</span></div>
+<div class="price"><span class="price-val">1000</span> ليرة سورية جديدة</div>
+<button type="button" class="add-btn" onclick="addBraceletToCart('card-tasbih-navy', 'مسبحة عقيق كوارتز كحلي ملكي')">+ أضف إلى السلة</button>
+</div>
+
+</div>
+</section>
 </section>
 
 <!-- نافذة السلة وإتمام الطلب -->
@@ -1734,7 +1892,7 @@ max-width: 310px;
 
 <div class="footer-social-grid">
 <!-- 1. رابط الموقع الإلكتروني -->
-<a href="https://alekstore.netlify.app/" target="_blank" class="footer-pill-btn">
+<a href="https://alekstoresy.github.io/alekstore/" target="_blank" class="footer-pill-btn">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 <circle cx="12" cy="12" r="10"></circle>
 <line x1="2" y1="12" x2="22" y2="12"></line>
@@ -1778,6 +1936,8 @@ max-width: 310px;
 <a href="#bracelets-section">الأساور</a>
 <a href="#necklaces-section">الأطواق</a>
 <a href="#plushies-section">الدباديب</a>
+<a href="#tasbih-section">مسابح رجالية</a>
+<a href="#rings-section">خواتم</a>
 <a href="javascript:void(0)" onclick="openTrackModal()">تتبع طلبك</a>
 </div>
 

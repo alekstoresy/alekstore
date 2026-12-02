@@ -942,6 +942,268 @@ width: 100%;
 max-width: 310px;
 }
 }
+
+
+/* حاوية زر العروض وشريط الحالة المتجاوبة */
+.liberation-bar-wrapper {
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+gap: 10px;
+margin: 18px auto 10px;
+padding: 0 16px;
+position: relative;
+z-index: 10;
+}
+
+/* زر عروض عيد التحرير النابض */
+.liberation-btn {
+position: relative;
+background: linear-gradient(135deg, #b8860b 0%, #d4af37 50%, #996515 100%);
+color: #fff;
+font-family: inherit;
+font-size: 16px;
+font-weight: 700;
+padding: 13px 32px;
+border: none;
+border-radius: 50px;
+cursor: pointer;
+letter-spacing: 0.3px;
+box-shadow: 0 6px 20px rgba(184, 134, 11, 0.38);
+animation: luxuryPulse 2s infinite ease-in-out;
+transition: transform 0.25s ease;
+overflow: visible;
+}
+
+.liberation-btn:hover {
+transform: scale(1.04);
+}
+
+/* حركة النبض المستمرة */
+@keyframes luxuryPulse {
+0%, 100% {
+transform: scale(1);
+box-shadow: 0 6px 20px rgba(184, 134, 11, 0.35), 0 0 0 0 rgba(212, 175, 55, 0.55);
+}
+50% {
+transform: scale(1.045);
+box-shadow: 0 10px 26px rgba(184, 134, 11, 0.5), 0 0 0 12px rgba(212, 175, 55, 0);
+}
+}
+
+/* الأعلام المتطايرة من الزر */
+.floating-flag {
+position: absolute;
+top: 50%;
+left: 50%;
+font-size: 18px;
+pointer-events: none;
+user-select: none;
+animation: flyFlag 1.8s ease-out forwards;
+z-index: 20;
+}
+
+@keyframes flyFlag {
+0% {
+opacity: 1;
+transform: translate(-50%, -50%) scale(0.6) rotate(0deg);
+}
+100% {
+opacity: 0;
+transform: translate(var(--tx), var(--ty)) scale(1.15) rotate(var(--rot));
+}
+}
+
+/* شريط الحالة الاحترافي الملتصق بالزر */
+.liberation-status-pill {
+display: inline-flex;
+align-items: center;
+gap: 8px;
+background: rgba(255, 250, 240, 0.92);
+border: 1px solid rgba(212, 175, 55, 0.45);
+color: #5c4328;
+font-size: 13.5px;
+font-weight: 600;
+padding: 7px 18px;
+border-radius: 30px;
+box-shadow: 0 3px 12px rgba(92, 67, 40, 0.08);
+backdrop-filter: blur(6px);
+max-width: 92%;
+text-align: center;
+}
+
+.status-dot {
+width: 8px;
+height: 8px;
+background-color: #198754;
+border-radius: 50%;
+flex-shrink: 0;
+animation: dotBlink 1.5s infinite;
+}
+
+@keyframes dotBlink {
+0%, 100% { opacity: 1; }
+50% { opacity: 0.35; }
+}
+
+/* ضبط المقاسات على الجوال */
+@media (max-width: 600px) {
+.liberation-btn {
+font-size: 14.5px;
+padding: 11px 24px;
+}
+.liberation-status-pill {
+font-size: 12.5px;
+padding: 6px 14px;
+}
+}
+
+.liberation-bar-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 18px auto 10px;
+  padding: 0 16px;
+  position: relative;
+  z-index: 10;
+}
+
+.liberation-btn {
+  position: relative;
+  background: linear-gradient(135deg, #b8860b 0%, #d4af37 50%, #996515 100%);
+  color: #fff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 13px 32px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  letter-spacing: 0.3px;
+  box-shadow: 0 6px 20px rgba(184, 134, 11, 0.38);
+  animation: luxuryPulse 2s infinite ease-in-out;
+  transition: transform 0.25s ease;
+  overflow: visible;
+}
+
+.liberation-btn:hover {
+  transform: scale(1.04);
+}
+
+@keyframes luxuryPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 6px 20px rgba(184, 134, 11, 0.35), 0 0 0 0 rgba(212, 175, 55, 0.55);
+  }
+  50% {
+    transform: scale(1.045);
+    box-shadow: 0 10px 26px rgba(184, 134, 11, 0.5), 0 0 0 12px rgba(212, 175, 55, 0);
+  }
+}
+
+.floating-flag {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  pointer-events: none;
+  user-select: none;
+  animation: flyFlag 1.8s ease-out forwards;
+  z-index: 20;
+}
+
+@keyframes flyFlag {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.6) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx), var(--ty)) scale(1.15) rotate(var(--rot));
+  }
+}
+
+/* شريط الحالة + زر الرجوع لكل المنتجات */
+.liberation-status-pill {
+  display: none; /* مخفي بالبداية ويظهر فقط عند تفعيل العروض */
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: rgba(255, 250, 240, 0.95);
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  color: #5c4328;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 30px;
+  box-shadow: 0 3px 12px rgba(92, 67, 40, 0.1);
+  max-width: 94%;
+  text-align: center;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  background-color: #198754;
+  border-radius: 50%;
+  flex-shrink: 0;
+  animation: dotBlink 1.5s infinite;
+}
+
+@keyframes dotBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.reset-offers-btn {
+  background-color: #5c4328;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.reset-offers-btn:hover {
+  background-color: #3d2b18;
+}
+
+@media (max-width: 600px) {
+  .liberation-btn {
+    font-size: 14.5px;
+    padding: 11px 24px;
+  }
+  .liberation-status-pill {
+    font-size: 12.5px;
+    padding: 7px 14px;
+  }
+}
+.card {
+  position: relative;
+}
+
+.liberation-green-ribbon {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: linear-gradient(135deg, #007A3D 0%, #005c2e 100%);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 5px 14px;
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(0, 122, 61, 0.35);
+  z-index: 15;
+  letter-spacing: 0.3px;
+  pointer-events: none;
+}
 </style>
 
 
@@ -1000,7 +1262,7 @@ max-width: 310px;
   <span>✨ أهلاً وسهلاً بكم Alek Store للهدايا والإكسسوارات الفاخرة 💖 نورتوا متجرنا ✨</span>
 </div>
 
-<div class="hero-slider">
+<!-- <div class="hero-slider">
   <div class="slide active" id="slide1">
     <img src="banner.png" alt="Alek Store">
   </div>
@@ -1008,8 +1270,26 @@ max-width: 310px;
     <h1>اكتشف أفكار هدايا ومجوهرات رائعة</h1>
     <p>تشكيلة راقية ومصممة لتمنحكِ بريقاً لا يُنسى ✨</p>
   </div>
+</div> -->
+
+<!-- بانر عيد التحرير وزر الفلتر -->
+<div style="position: relative; max-width: 100%; border-radius: 16px; overflow: hidden; margin: 10px auto;">
+<img src="liberation-banner.webp" alt="عيد التحرير Alek Store" style="width: 100%; display: block; cursor: pointer;" onclick="filterLiberationOffers()">
+
+</button>
 </div>
 
+<div class="liberation-bar-wrapper">
+  <button type="button" class="liberation-btn" id="liberationOffersBtn" onclick="activateLiberationOffers()">
+    عروض عيد التحرير
+  </button>
+
+  <div class="liberation-status-pill" id="offers-filter-bar">
+    <span class="status-dot"></span>
+    <span>أنت تشاهد الآن عروض عيد التحرير</span>
+    <button type="button" class="reset-offers-btn" onclick="resetOffersFilter()">عرض كل المنتجات ✕</button>
+  </div>
+</div>
 <div class="section-divider"></div>
 
 <section class="categories-section reveal-section">
@@ -1041,7 +1321,7 @@ max-width: 310px;
       <span>مسابح رجالية</span>
     </div>
 
-    <div class="cat-item" onclick="alert('قسم الساعات الرجالية قريباً ✨')">
+    <div class="cat-item" onclick="document.getElementById('watches-section').scrollIntoView({ behavior: 'smooth' })">
       <div class="cat-circle"><img src="cat-watches.png" alt="ساعات رجالية"></div>
       <span>ساعات رجالية</span>
     </div>
@@ -1752,6 +2032,48 @@ max-width: 310px;
 <div style="font-size:12px; font-weight:bold; color:#7a5c43;">اللون المتوفر: <span class="selected-color-lbl">كحلي ملكي</span></div>
 <div class="price"><span class="price-val">1000</span> ليرة سورية جديدة</div>
 <button type="button" class="add-btn" onclick="addBraceletToCart('card-tasbih-navy', 'مسبحة عقيق كوارتز كحلي ملكي')">+ أضف إلى السلة</button>
+</div>
+
+</div>
+</section>
+<!-- قسم الساعات الفاخرة -->
+<section class="bracelets-section reveal-section" id="watches-section">
+<div class="section-divider"></div>
+<h2>ساعات</h2>
+<div class="line-with-circle">
+<span class="center-circle"></span>
+</div>
+<div class="bracelets-grid">
+
+<!-- ساعة الجمهورية العربية السورية الملكية (5 ألوان في كرت واحد) -->
+<div class="card on-sale" id="card-watch-syria" data-color="فضي مينا أسود" data-type="قطعة واحدة" data-price="180" data-img="watch-silver-black.jpg">
+<div class="card-slider-box" style="position: relative;">
+<div class="liberation-green-ribbon">عرض التحرير </div>
+<button type="button" class="slide-nav-btn prev" onclick="moveSlider('slider-watch-syria', -1)">‹</button>
+<div class="card-slider" id="slider-watch-syria">
+<img src="watch-silver-black.webp" alt="ساعة الجمهورية العربية السورية فضي مينا أسود">
+<img src="watch-twotone-white.webp" alt="ساعة الجمهورية العربية السورية ذهبي وفضي مينا أبيض">
+<img src="watch-twotone-green.webp" alt="ساعة الجمهورية العربية السورية ذهبي وفضي مينا أخضر">
+<img src="watch-silver-white.webp" alt="ساعة الجمهورية العربية السورية فضي مينا أبيض">
+<img src="watch-twotone-black.webp" alt="ساعة الجمهورية العربية السورية ذهبي وفضي مينا أسود">
+</div>
+<button type="button" class="slide-nav-btn next" onclick="moveSlider('slider-watch-syria', 1)">›</button>
+</div>
+<h3>ساعة الجمهورية العربية السورية الملكية</h3>
+<p style="font-size:13px; color:#7a5c43; margin:4px 0;">ساعة فاخرة بتصميم كلاسيكي أنيق تتوسطها كتابة الجمهورية العربية السورية وشعار النسر مع عرض التاريخ ✨</p>
+<div class="swatches-row">
+<button type="button" class="swatch active" style="background: linear-gradient(135deg, #d1d5db 50%, #111827 50%);" title="فضي مينا أسود" onclick="selectBraceletColor('card-watch-syria', 'slider-watch-syria', 0, 'فضي مينا أسود', 'watch-silver-black.jpg', this)"></button>
+<button type="button" class="swatch" style="background: linear-gradient(135deg, #d4af37 50%, #f9fafb 50%);" title="ذهبي وفضي مينا أبيض" onclick="selectBraceletColor('card-watch-syria', 'slider-watch-syria', 1, 'ذهبي وفضي مينا أبيض', 'watch-twotone-white.jpg', this)"></button>
+<button type="button" class="swatch" style="background: linear-gradient(135deg, #d4af37 50%, #14532d 50%);" title="ذهبي وفضي مينا أخضر" onclick="selectBraceletColor('card-watch-syria', 'slider-watch-syria', 2, 'ذهبي وفضي مينا أخضر', 'watch-twotone-green.jpg', this)"></button>
+<button type="button" class="swatch" style="background: linear-gradient(135deg, #d1d5db 50%, #f9fafb 50%);" title="فضي مينا أبيض" onclick="selectBraceletColor('card-watch-syria', 'slider-watch-syria', 3, 'فضي مينا أبيض', 'watch-silver-white.jpg', this)"></button>
+<button type="button" class="swatch" style="background: linear-gradient(135deg, #d4af37 50%, #111827 50%);" title="ذهبي وفضي مينا أسود" onclick="selectBraceletColor('card-watch-syria', 'slider-watch-syria', 4, 'ذهبي وفضي مينا أسود', 'watch-twotone-black.jpg', this)"></button>
+</div>
+<div style="font-size:12px; font-weight:bold; color:#7a5c43;">اللون المختار: <span class="selected-color-lbl">فضي مينا أسود</span></div>
+<div class="price">
+<span style="text-decoration: line-through; color: #9ca3af; font-size: 13px; margin-left: 6px;">200 ل.س</span>
+<span class="price-val" style="color: #115e3b;">180</span> ليرة سورية جديدة
+</div>
+<button type="button" class="add-btn" onclick="addBraceletToCart('card-watch-syria', 'ساعة الجمهورية العربية السورية الملكية')">+ أضف إلى السلة</button>
 </div>
 
 </div>

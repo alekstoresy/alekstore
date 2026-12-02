@@ -203,27 +203,46 @@ document.addEventListener('click', function (e) {
   }
 });
 
+
+
 function handleCityChange() {
-  const cityType = document.getElementById('city-type').value;
-  const damBox = document.getElementById('damascus-box');
-  const govBox = document.getElementById('gov-shipping-section');
+const cityType = document.getElementById('city-type').value;
+const damBox = document.getElementById('damascus-box');
+const govBox = document.getElementById('gov-shipping-section');
+const paymentSelect = document.getElementById('payment-method');
+const codOption = paymentSelect ? paymentSelect.querySelector('option[value="cod"]') : null;
 
-  if (damBox) damBox.style.display = cityType === "damascus" ? "block" : "none";
-  if (govBox) govBox.style.display = cityType === "governorates" ? "block" : "none";
+if (damBox) damBox.style.display = cityType === "damascus" ? "block" : "none";
+if (govBox) govBox.style.display = cityType === "governorates" ? "block" : "none";
 
-  if (cityType !== "governorates") {
-    const shipComp = document.getElementById('shipping-company');
-    if (shipComp) shipComp.value = "";
-  }
-  if (cityType !== "damascus") {
-    const searchEl = document.getElementById('damascus-area-search');
-    const areaEl = document.getElementById('damascus-area');
-    const feeEl = document.getElementById('damascus-fee-val');
-    if (searchEl) searchEl.value = "";
-    if (areaEl) areaEl.value = "";
-    if (feeEl) feeEl.value = "0";
-  }
-  updateCartUI();
+// إخفاء وتعطيل الدفع عند الاستلام للمحافظات، وتفعيله لدمشق فقط
+if (codOption) {
+if (cityType === "governorates") {
+codOption.disabled = true;
+codOption.style.display = "none";
+if (paymentSelect.value === "cod") {
+paymentSelect.value = "";
+showPaymentInfo();
+}
+} else {
+codOption.disabled = false;
+codOption.style.display = "block";
+}
+}
+
+if (cityType !== "governorates") {
+const shipComp = document.getElementById('shipping-company');
+if (shipComp) shipComp.value = "";
+}
+if (cityType !== "damascus") {
+const searchEl = document.getElementById('damascus-area-search');
+const areaEl = document.getElementById('damascus-area');
+const feeEl = document.getElementById('damascus-fee-val');
+if (searchEl) searchEl.value = "";
+if (areaEl) areaEl.value = "";
+if (feeEl) feeEl.value = "0";
+}
+updateCartUI();
 }
 
 function handleCompanyChange() {

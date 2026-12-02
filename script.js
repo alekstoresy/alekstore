@@ -825,3 +825,83 @@ if (document.readyState === 'loading') {
 } else {
   startAutoCarousels();
 }
+function filterLiberationOffers() {
+document.querySelectorAll('.card').forEach(card => {
+card.style.display = card.classList.contains('on-sale') ? '' : 'none';
+});
+document.querySelectorAll('section.bracelets-section').forEach(sec => {
+const hasOffer = sec.querySelector('.card.on-sale');
+sec.style.display = hasOffer ? '' : 'none';
+});
+const bar = document.getElementById('offers-filter-bar');
+if (bar) bar.style.display = 'flex';
+const target = document.querySelector('.card.on-sale');
+if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function resetLiberationOffers() {
+document.querySelectorAll('.card').forEach(card => card.style.display = '');
+document.querySelectorAll('section.bracelets-section').forEach(sec => sec.style.display = '');
+const bar = document.getElementById('offers-filter-bar');
+if (bar) bar.style.display = 'none';
+}
+
+
+
+
+function activateLiberationOffers() {
+
+  const statusBar = document.getElementById('offers-filter-bar');
+  if (statusBar) {
+    statusBar.style.display = 'inline-flex';
+  }
+
+  
+  if (typeof filterLiberationOffers === 'function') {
+    filterLiberationOffers();
+  } else {
+  
+    const firstSection = document.querySelector('.bracelets-section');
+    if (firstSection) {
+      firstSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+}
+
+function resetOffersFilter() {
+ 
+  document.querySelectorAll('.card').forEach(card => card.style.display = '');
+  document.querySelectorAll('section, .bracelets-section').forEach(sec => sec.style.display = '');
+  
+  
+  const statusBar = document.getElementById('offers-filter-bar');
+  if (statusBar) {
+    statusBar.style.display = 'none';
+  }
+}
+
+function spawnSyrianFlags() {
+  const btn = document.getElementById('liberationOffersBtn');
+  if (!btn) return;
+
+  const newSyriaFlagSVG = '<svg width="22" height="15" viewBox="0 0 30 20" style="border-radius:2px; box-shadow:0 1px 3px rgba(0,0,0,0.25); display:block;"><rect width="30" height="6.67" y="0" fill="#007A3D"/><rect width="30" height="6.67" y="6.67" fill="#FFFFFF"/><rect width="30" height="6.67" y="13.33" fill="#000000"/><polygon points="7.5,7.8 8.1,9.6 10,9.6 8.5,10.7 9,12.5 7.5,11.4 6,12.5 6.5,10.7 5,9.6 6.9,9.6" fill="#CE1126"/><polygon points="15,7.8 15.6,9.6 17.5,9.6 16,10.7 16.5,12.5 15,11.4 13.5,12.5 14,10.7 12.5,9.6 14.4,9.6" fill="#CE1126"/><polygon points="22.5,7.8 23.1,9.6 25,9.6 23.5,10.7 24,12.5 22.5,11.4 21,12.5 21.5,10.7 20,9.6 21.9,9.6" fill="#CE1126"/></svg>';
+
+  for (let i = 0; i < 4; i++) {
+    const flag = document.createElement('span');
+    flag.className = 'floating-flag';
+    flag.innerHTML = newSyriaFlagSVG;
+
+    const tx = (Math.random() * 140 - 70).toFixed(0) + 'px';
+    const ty = (Math.random() * -65 - 35).toFixed(0) + 'px';
+    const rot = (Math.random() * 40 - 20).toFixed(0) + 'deg';
+
+    flag.style.setProperty('--tx', tx);
+    flag.style.setProperty('--ty', ty);
+    flag.style.setProperty('--rot', rot);
+
+    btn.appendChild(flag);
+    setTimeout(() => flag.remove(), 1800);
+  }
+}
+
+setInterval(spawnSyrianFlags, 2000);

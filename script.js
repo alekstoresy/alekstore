@@ -1056,3 +1056,106 @@ if (document.readyState === 'loading') {
 } else {
   loadDynamicStoreProducts();
 }
+
+// === نظام الإشعارات الفورية (Firebase Web Push) ===
+(function initAlekPushNotifications() {
+  const firebaseCfg = {
+    apiKey: "AIzaSyCSLJ1hLHareLcm2f47k7R9e94S2__tiSo",
+    authDomain: "alek-store-sy.firebaseapp.com",
+    projectId: "alek-store-sy",
+    storageBucket: "alek-store-sy.firebasestorage.app",
+    messagingSenderId: "548433474828",
+    appId: "1:548433474828:web:aa9b373aeb483b5efb4529"
+  };
+  const vapidKey = "BAIk0lNL_l8UtueapwNKJGaNrB31txNmqsRowAy-4N1bfY5lSTy5Q8TDvEEZ1XpQtwpKx_Kb_UIlpF5ioJ8z3YM";
+
+  if (!('Notification' in window) || !('serviceWorker' in navigator)) return;
+  if (Notification.permission === 'denied') return;
+
+  function loadScript(src) {
+    return new Promise((resolve, reject) => {
+      if (document.querySelector(`script[src="${src}"]`)) return resolve();
+      const s = document.createElement('script');
+      s.src = src;
+      s.onload = resolve;
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+
+  async function setupPush() {
+    try {
+      await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
+      await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js');
+
+      if (!firebase.apps.length) {
+        firebase.initializeApp(firebaseCfg);
+      }
+      const messaging = firebase.messaging();
+
+      const reg = await navigator.serviceWorker.register('./firebase-messaging-sw.js');
+      const token = await messaging.getToken({ vapidKey: vapidKey, serviceWorkerRegistration: reg });
+
+      if (token && typeof SUPABASE_URL !== 'undefined' && typeof SUPABASE_KEY !== 'undefined') {
+        await fetch(`${SUPABASE_URL}/rest/v1/push_subscribers`, {
+          method: 'POST',
+          headers: {
+            'apikey': SUPABASE_KEY,
+            'Authorization': `Bearer ${SUPABASE_KEY}`,
+            'Content-Type': 'application/json',
+            'Prefer': 'resolution=merge-duplicates'
+          },
+          body: JSON.stringify({ token: token })
+        });
+      }
+
+      messaging.onMessage((payload) => {
+        const title = (payload.notification && payload.notification.title) || "Alek Store ✨";
+        const body = (payload.notification && payload.notification.body) || "وصلت تشكيلة جديدة في متجرنا!";
+        if (Notification.permission === 'granted') {
+          new Notification(title, { body: body, icon: 'logo.png' });
+        }
+      });
+    } catch (e) {
+      console.error("Push setup error:", e);
+    }
+  }
+
+  if (Notification.permission === 'granted') {
+    setupPush();
+    return;
+  }
+
+  if (sessionStorage.getItem('alek_push_dismissed')) return;
+
+  setTimeout(() => {
+    const banner = document.createElement('div');
+    banner.id = 'alekPushBanner';
+    banner.style.cssText = "position:fixed; bottom:18px; left:15px; right:15px; max-width:420px; margin:0 auto; background:#3d2817; color:#faf6f0; border:2px solid #c69c53; border-radius:16px; padding:14px 16px; z-index:99998; box-shadow:0 8px 24px rgba(0,0,0,0.35); font-family:Cairo,sans-serif; display:flex; align-items:center; justify-content:space-between; gap:12px;";
+    banner.innerHTML = `
+      <div style="flex:1;">
+        <div style="font-weight:800; color:#c69c53; font-size:14.5px;">🔔 إشعارات Alek Store</div>
+        <div style="font-size:12.5px; line-height:1.4; margin-top:2px;">فعّلي الإشعارات ليصلكِ جديد الأطواق والعروض الحصرية فور نزولها!</div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:6px;">
+        <button id="alekPushAccept" style="background:#c69c53; color:#3d2817; border:none; padding:7px 14px; border-radius:10px; font-family:Cairo,sans-serif; font-weight:800; font-size:13px; cursor:pointer; white-space:nowrap;">تفعيل الآن</button>
+        <button id="alekPushClose" style="background:transparent; color:#d4c5ae; border:none; font-size:11.5px; cursor:pointer;">لاحقاً</button>
+      </div>
+    `;
+    document.body.appendChild(banner);
+
+    document.getElementById('alekPushAccept').onclick = async () => {
+      banner.remove();
+      const perm = await Notification.requestPermission();
+      if (perm === 'granted') {
+        await setupPush();
+        alert("✅ تم تفعيل إشعارات Alek Store بنجاح!");
+      }
+    };
+
+    document.getElementById('alekPushClose').onclick = () => {
+      sessionStorage.setItem('alek_push_dismissed', '1');
+      banner.remove();
+    };
+  }, 3500);
+})();

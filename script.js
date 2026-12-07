@@ -924,3 +924,135 @@ function spawnSyrianFlags() {
 }
 
 setInterval(spawnSyrianFlags, 2000);
+
+// === تحميل المنتجات الديناميكية وعرض نافذة (فيديو / على الواقع) ===
+function buildSwatchBackground(v) {
+  const cols = (Array.isArray(v.colors) && v.colors.length) ? v.colors : [v.colorHex || '#c69c53'];
+  if (cols.length === 1) return cols[0];
+  const step = 100 / cols.length;
+  const stops = cols.map((c, i) => `${c} ${(i * step).toFixed(1)}% ${((i + 1) * step).toFixed(1)}%`).join(', ');
+  return `linear-gradient(135deg, ${stops})`;
+}
+
+async function loadDynamicStoreProducts() {
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/products?select=*&order=created_at.desc`, {
+      headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` }
+    });
+    const products = await res.json();
+    if (!Array.isArray(products) || products.length === 0) return;
+
+    products.forEach(p => {
+      const section = document.getElementById(`${p.category}-section`);
+      if (!section) return;
+      const grid = section.querySelector('.bracelets-grid');
+      if (!grid) return;
+
+      const cardId = `dyn-card-${p.id}`;
+      const sliderId = `dyn-slider-${p.id}`;
+      const variants = (p.variants && p.variants.length) ? p.variants : [{ name: 'افتراضي', colors: ['#c69c53'], img: 'logo.webp' }];
+      const first = variants[0];
+
+      const imgsHtml = variants.map(v => `<img src="${v.img}" alt="${p.title} - ${v.name}">`).join('');
+      const navBtnsHtml = variants.length > 1 ? `
+        <button type="button" class="slide-nav-btn prev" onclick="moveSlider('${sliderId}', -1)">❮</button>
+        <button type="button" class="slide-nav-btn next" onclick="moveSlider('${sliderId}', 1)">❯</button>
+      ` : '';
+
+      const swatchesHtml = variants.map((v, idx) => `
+        <button type="button" class="swatch ${idx === 0 ? 'active' : ''}"
+          style="background:${buildSwatchBackground(v)};"
+          title="${v.name}"
+          onclick="selectBraceletColor('${cardId}', '${sliderId}', ${idx}, '${v.name.replace(/'/g, "\\'")}', '${v.img}', this)">
+        </button>
+      `).join('');
+
+      const couplesHtml = p.has_couples ? `
+        <div class="type-pills">
+          <button type="button" class="type-pill active" onclick="selectBraceletType('${cardId}', 'مفرد', ${p.price}, this)">قطعة مفردة</button>
+          <button type="button" class="type-pill" onclick="selectBraceletType('${cardId}', 'كابلز (قطعتين)', ${p.couples_price || p.price * 2}, this)">كابلز (قطعتين)</button>
+        </div>
+      ` : '';
+
+      const hasMedia = p.video_url || (p.real_images && p.real_images.length > 0);
+      const mediaBtnHtml = hasMedia ? `
+        <button type="button" onclick='openProductMediaModal(${JSON.stringify({ title: p.title, video: p.video_url || "", images: p.real_images || [] })})'
+          style="background:#faf6f0; color:#3d2817; border:1.5px solid #c69c53; padding:7px 10px; width:100%; border-radius:10px; font-family:Cairo,sans-serif; font-weight:700; font-size:13px; cursor:pointer; margin-bottom:7px;">
+          🎬 فيديو / على الواقع
+        </button>
+      ` : '';
+
+      const card = document.createElement('div');
+      card.className = `card ${p.is_on_sale ? 'on-sale' : ''}`;
+      card.id = cardId;
+      card.dataset.color = first.name;
+      card.dataset.type = p.has_couples ? 'مفرد' : 'قطعة واحدة';
+      card.dataset.price = p.price;
+      card.dataset.img = first.img;
+
+      card.innerHTML = `
+        <div class="card-slider-box" style="position:relative;">
+          ${p.is_on_sale ? '<div class="liberation-green-ribbon">عرض التحرير</div>' : ''}
+          ${navBtnsHtml}
+          <div class="card-slider" id="${sliderId}">${imgsHtml}</div>
+        </div>
+        <h3>${p.title}</h3>
+        <p style="font-size:13px; color:#7a5c43; margin:4px 0;">${p.description || ''}</p>
+        <div class="swatches-row">${swatchesHtml}</div>
+        <div style="font-size:12px; font-weight:bold; color:#7a5c43;">اللون المختار: <span class="selected-color-lbl">${first.name}</span></div>
+        ${couplesHtml}
+        <div class="price">
+          ${p.is_on_sale && p.old_price ? `<span style="text-decoration:line-through; color:#9ca3af; font-size:13px; margin-left:6px;">${Number(p.old_price).toLocaleString()} ل.س</span>` : ''}
+          <span class="price-val" style="${p.is_on_sale ? 'color:#115e3b;' : ''}">${Number(p.price).toLocaleString()}</span> ليرة سورية جديدة
+        </div>
+        ${mediaBtnHtml}
+        <button type="button" class="add-btn" onclick="addBraceletToCart('${cardId}', '${p.title.replace(/'/g, "\\'")}')">+ أضف إلى السلة</button>
+      `;
+      grid.prepend(card);
+    });
+  } catch (e) {
+    console.error("Error loading products:", e);
+  }
+}
+
+function openProductMediaModal(data) {
+  let modal = document.getElementById('productMediaModal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'productMediaModal';
+    modal.style.cssText = "position:fixed; inset:0; background:rgba(0,0,0,0.82); z-index:99999; display:flex; justify-content:center; align-items:center; padding:15px;";
+    document.body.appendChild(modal);
+  }
+
+  let videoHtml = '';
+  if (data.video) {
+    if (data.video.match(/\.(mp4|webm|ogg)(\?|$)/i) || data.video.includes('supabase.co/storage')) {
+      videoHtml = `<video src="${data.video}" controls autoplay playsinline style="width:100%; max-height:340px; border-radius:12px; border:1.5px solid #c69c53; background:#000; margin-bottom:12px;"></video>`;
+    } else {
+      videoHtml = `<a href="${data.video}" target="_blank" style="display:block; background:#3d2817; color:#c69c53; padding:12px; border-radius:10px; text-decoration:none; font-weight:800; margin-bottom:12px;">▶️ مشاهدة فيديو المنتج على الواقع</a>`;
+    }
+  }
+
+  let imgsHtml = '';
+  if (data.images && data.images.length > 0) {
+    imgsHtml = `<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(120px, 1fr)); gap:8px; margin-top:8px;">` +
+      data.images.map(src => `<img src="${src}" style="width:100%; height:140px; object-fit:cover; border-radius:10px; border:1.5px solid #c69c53;">`).join('') +
+      `</div>`;
+  }
+
+  modal.innerHTML = `
+    <div style="background:#faf6f0; border:2px solid #c69c53; border-radius:16px; padding:20px; max-width:460px; width:100%; max-height:86vh; overflow-y:auto; text-align:center; position:relative; font-family:Cairo,sans-serif;">
+      <button onclick="document.getElementById('productMediaModal').style.display='none'" style="position:absolute; top:10px; left:14px; background:none; border:none; font-size:24px; color:#3d2817; cursor:pointer; font-weight:bold;">×</button>
+      <h3 style="color:#3d2817; margin:0 0 12px; font-size:18px;">🎬 ${data.title} — على الواقع</h3>
+      ${videoHtml}
+      ${imgsHtml}
+    </div>
+  `;
+  modal.style.display = 'flex';
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', loadDynamicStoreProducts);
+} else {
+  loadDynamicStoreProducts();
+}

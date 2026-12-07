@@ -1267,7 +1267,7 @@ box-shadow: 0 0 0 2px var(--gold);
     <button class="icon-btn" onclick="toggleMenu()" title="القائمة">
       <img src="menu.png" alt="القائمة" style="width: 24px; height: 24px; object-fit: contain; display: block; filter: brightness(0) invert(0.95);">
     </button>
-    <img src="logo.webp" alt="Alek Store" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid #c69c53;">
+    <img src="logo.png" alt="Alek Store" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid #c69c53;">
   </div>
 
   <div class="nav-left">
@@ -1396,8 +1396,10 @@ box-shadow: 0 0 0 2px var(--gold);
 
   <div class="bracelets-grid">
     
-<!-- 2. طقم جلد الأفعى (5 نقشات) -->
-<div class="card" id="card-set-2" data-color="نقشة التايغر البني" data-type="طقم كامل (طوق + إسوارة)" data-price="1000" data-img="snake-1.png">
+
+
+<!-- 2. طقم جلد الأفعى (10 نقشات) -->
+<div class="card" id="card-set-2" data-color="نقشة التايغر البني" data-type="طقم كامل (طوق + إسوارة)" data-price="1000" data-img="snake-1.webp">
 <div class="card-slider-box">
 <button type="button" class="slide-nav-btn prev" onclick="moveSlider('slider-set-2', -1)">❮</button>
 <div class="card-slider" id="slider-set-2">
@@ -1406,6 +1408,11 @@ box-shadow: 0 0 0 2px var(--gold);
 <img src="snake-3.webp" alt="طقم جلد الأفعى - نقشة الكوبرا السوداء">
 <img src="snake-4.webp" alt="طقم جلد الأفعى - نقشة الأفعى البنية المتموجة">
 <img src="snake-5.webp" alt="طقم جلد الأفعى - نقشة الأفعى الكلاسيكية">
+<img src="snake-6.webp" alt="طقم جلد الأفعى - نقشة الأفعى المنقطة">
+<img src="snake-7.webp" alt="طقم جلد الأفعى - نقشة الأفعى العنابية">
+<img src="snake-8.webp" alt="طقم جلد الأفعى - نقشة الأفعى المموجة">
+<img src="snake-9.webp" alt="طقم جلد الأفعى - نقشة الأفعى السوداء الملكية">
+<img src="snake-10.webp" alt="طقم جلد الأفعى - نقشة الكاروهات الداكنة">
 </div>
 <button type="button" class="slide-nav-btn next" onclick="moveSlider('slider-set-2', 1)">❯</button>
 </div>
@@ -1413,20 +1420,35 @@ box-shadow: 0 0 0 2px var(--gold);
 <p style="font-size:13px; color:#7a5c43; margin:4px 0;">طقم عصري فاخر مكوّن من طوق وإسوارة بتصميم خرزي متقن ونقشات جلد الأفعى الجذابة لإطلالة استثنائية ✨</p>
 
 <div class="swatches-row">
-<button type="button" class="swatch pattern-swatch active" title="نقشة التايغر البني" onclick="selectBraceletColor('card-set-2', 'slider-set-2', 0, 'نقشة التايغر البني', 'snake-1.png', this)">
+<button type="button" class="swatch pattern-swatch active" title="نقشة التايغر البني" onclick="selectBraceletColor('card-set-2', 'slider-set-2', 0, 'نقشة التايغر البني', 'snake-1.webp', this)">
 <img src="snake-1.webp" alt="نقشة التايغر البني">
 </button>
-<button type="button" class="swatch pattern-swatch" title="نقشة الأفعى الرمادية" onclick="selectBraceletColor('card-set-2', 'slider-set-2', 1, 'نقشة الأفعى الرمادية', 'snake-2.png', this)">
+<button type="button" class="swatch pattern-swatch" title="نقشة الأفعى الرمادية" onclick="selectBraceletColor('card-set-2', 'slider-set-2', 1, 'نقشة الأفعى الرمادية', 'snake-2.webp', this)">
 <img src="snake-2.webp" alt="نقشة الأفعى الرمادية">
 </button>
-<button type="button" class="swatch pattern-swatch" title="نقشة الكوبرا السوداء" onclick="selectBraceletColor('card-set-2', 'slider-set-2', 2, 'نقشة الكوبرا السوداء', 'snake-3.png', this)">
+<button type="button" class="swatch pattern-swatch" title="نقشة الكوبرا السوداء" onclick="selectBraceletColor('card-set-2', 'slider-set-2', 2, 'نقشة الكوبرا السوداء', 'snake-3.webp', this)">
 <img src="snake-3.webp" alt="نقشة الكوبرا السوداء">
 </button>
-<button type="button" class="swatch pattern-swatch" title="نقشة الأفعى البنية المتموجة" onclick="selectBraceletColor('card-set-2', 'slider-set-2', 3, 'نقشة الأفعى البنية المتموجة', 'snake-4.png', this)">
+<button type="button" class="swatch pattern-swatch" title="نقشة الأفعى البنية المتموجة" onclick="selectBraceletColor('card-set-2', 'slider-set-2', 3, 'نقشة الأفعى البنية المتموجة', 'snake-4.webp', this)">
 <img src="snake-4.webp" alt="نقشة الأفعى البنية المتموجة">
 </button>
-<button type="button" class="swatch pattern-swatch" title="نقشة الأفعى الكلاسيكية" onclick="selectBraceletColor('card-set-2', 'slider-set-2', 4, 'نقشة الأفعى الكلاسيكية', 'snake-5.png', this)">
+<button type="button" class="swatch pattern-swatch" title="نقشة الأفعى الكلاسيكية" onclick="selectBraceletColor('card-set-2', 'slider-set-2', 4, 'نقشة الأفعى الكلاسيكية', 'snake-5.webp', this)">
 <img src="snake-5.webp" alt="نقشة الأفعى الكلاسيكية">
+</button>
+<button type="button" class="swatch pattern-swatch" title="نقشة الأفعى المنقطة" onclick="selectBraceletColor('card-set-2', 'slider-set-2', 5, 'نقشة الأفعى المنقطة', 'snake-6.webp', this)">
+<img src="snake-6.webp" alt="نقشة الأفعى المنقطة">
+</button>
+<button type="button" class="swatch pattern-swatch" title="نقشة الأفعى العنابية" onclick="selectBraceletColor('card-set-2', 'slider-set-2', 6, 'نقشة الأفعى العنابية', 'snake-7.webp', this)">
+<img src="snake-7.webp" alt="نقشة الأفعى العنابية">
+</button>
+<button type="button" class="swatch pattern-swatch" title="نقشة الأفعى المموجة" onclick="selectBraceletColor('card-set-2', 'slider-set-2', 7, 'نقشة الأفعى المموجة', 'snake-8.webp', this)">
+<img src="snake-8.webp" alt="نقشة الأفعى المموجة">
+</button>
+<button type="button" class="swatch pattern-swatch" title="نقشة الأفعى السوداء الملكية" onclick="selectBraceletColor('card-set-2', 'slider-set-2', 8, 'نقشة الأفعى السوداء الملكية', 'snake-9.webp', this)">
+<img src="snake-9.webp" alt="نقشة الأفعى السوداء الملكية">
+</button>
+<button type="button" class="swatch pattern-swatch" title="نقشة الكاروهات الداكنة" onclick="selectBraceletColor('card-set-2', 'slider-set-2', 9, 'نقشة الكاروهات الداكنة', 'snake-10.webp', this)">
+<img src="snake-10.webp" alt="نقشة الكاروهات الداكنة">
 </button>
 </div>
 <div style="font-size:12px; font-weight:bold; color:#7a5c43;">النقشة المختارة: <span class="selected-color-lbl">نقشة التايغر البني</span></div>
@@ -2367,7 +2389,7 @@ box-shadow: 0 0 0 2px var(--gold);
 <!-- الفوتر الاحترافي لمتجر Alek Store -->
 <footer class="alek-footer">
 <div class="footer-logo-wrap">
-<img src="logo.png" alt="Alek Store">
+<img src="logo.webp" alt="Alek Store">
 <h3 class="footer-brand-name">Alek Store</h3>
 </div>
 <p class="footer-tagline">وجهتكم الأولى للهدايا والإكسسوارات الفاخرة ✨</p>

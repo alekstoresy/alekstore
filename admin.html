@@ -14,50 +14,61 @@ body { font-family: 'Cairo', sans-serif; background: var(--bg); color: var(--bro
 label { display: block; font-weight: 700; font-size: 13.5px; margin: 10px 0 4px; }
 input, select, textarea { width: 100%; padding: 11px; border: 1.5px solid #d4c5ae; border-radius: 10px; font-family: 'Cairo', sans-serif; font-size: 14px; box-sizing: border-box; }
 input:focus, select:focus, textarea:focus { border-color: var(--gold); outline: none; }
-.pass-wrap { position: relative; display: flex; align-items: center; }
-.pass-wrap input { padding-left: 42px; }
-.toggle-eye-btn { position: absolute; left: 10px; background: none; border: none; color: var(--brown); cursor: pointer; font-size: 18px; padding: 4px; display: flex; align-items: center; justify-content: center; }
 .btn { background: var(--brown); color: var(--gold); border: 1.5px solid var(--gold); padding: 12px; width: 100%; border-radius: 10px; font-family: 'Cairo', sans-serif; font-weight: 800; font-size: 15px; cursor: pointer; margin-top: 12px; }
 .btn-gold { background: var(--gold); color: var(--brown); }
 .btn-danger { background: #a83232; color: #fff; border: none; padding: 7px 12px; border-radius: 8px; font-family: 'Cairo', sans-serif; font-weight: 700; cursor: pointer; font-size: 12.5px; }
 .btn-edit { background: #3d2817; color: #c69c53; border: 1px solid #c69c53; padding: 7px 12px; border-radius: 8px; font-family: 'Cairo', sans-serif; font-weight: 700; cursor: pointer; font-size: 12.5px; }
-.variant-row { background: #faf6f0; border: 1px dashed var(--gold); padding: 12px; border-radius: 10px; margin-top: 10px; }
-.colors-chips-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.variant-row { background: #faf6f0; border: 1px dashed var(--gold); padding: 10px; border-radius: 10px; margin-top: 8px; }
+.colors-list { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
 .color-chip { display: inline-flex; align-items: center; gap: 4px; background: #fff; border: 1px solid #d4c5ae; padding: 3px 6px; border-radius: 8px; }
-.color-chip input[type="color"] { width: 32px; height: 32px; padding: 0; border: none; background: none; cursor: pointer; }
-.chip-del { background: #a83232; color: #fff; border: none; border-radius: 50%; width: 18px; height: 18px; font-size: 11px; line-height: 1; cursor: pointer; padding: 0; }
-.add-color-mini-btn { background: #3d2817; color: #c69c53; border: 1px solid #c69c53; border-radius: 8px; padding: 6px 10px; font-family: 'Cairo', sans-serif; font-size: 12px; font-weight: 700; cursor: pointer; }
+.color-chip input[type="color"] { width: 32px; height: 30px; padding: 0; border: none; background: none; cursor: pointer; }
+.color-chip button { background: #a83232; color: #fff; border: none; border-radius: 5px; width: 20px; height: 20px; font-size: 11px; cursor: pointer; line-height: 1; }
+.add-color-btn { background: #3d2817; color: #c69c53; border: 1px solid #c69c53; padding: 5px 10px; border-radius: 8px; font-family: 'Cairo', sans-serif; font-size: 12px; font-weight: 700; cursor: pointer; }
 .check-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-weight: 700; font-size: 14px; }
 .check-row input { width: 18px; height: 18px; margin: 0; }
 .prod-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid #e6dcc8; padding: 12px 0; }
 .prod-item img { width: 55px; height: 55px; border-radius: 10px; object-fit: cover; border: 1px solid var(--gold); }
 .prod-info { flex: 1; }
 .prod-actions { display: flex; flex-direction: column; gap: 6px; }
+.pass-wrap { position: relative; }
+.pass-wrap input { padding-left: 42px; }
+.eye-btn { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; font-size: 18px; cursor: pointer; color: var(--brown); padding: 4px; }
 </style>
 </head>
 <body>
 
 <div id="loginBox" class="card-box" style="max-width:380px; margin:60px auto; text-align:center;">
   <h2 style="margin-top:0;">🔐 لوحة إدارة Alek Store</h2>
-  <p style="font-size:13px; color:#7a5c43;">أدخل كلمة المرور لإدارة المنتجات من الجوال</p>
+  <p style="font-size:13px; color:#7a5c43;">أدخل كلمة المرور لإدارة المنتجات والإشعارات</p>
   <div class="pass-wrap">
     <input type="password" id="adminPassInput" placeholder="كلمة المرور">
-    <button type="button" class="toggle-eye-btn" onclick="togglePassVisibility()" title="إظهار / إخفاء كلمة المرور" aria-label="إظهار أو إخفاء كلمة المرور">
-      <svg id="eyeIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-        <circle cx="12" cy="12" r="3"></circle>
-      </svg>
-    </button>
+    <button type="button" class="eye-btn" onclick="togglePassVisibility()" title="إظهار / إخفاء كلمة المرور">👁️</button>
   </div>
   <button class="btn btn-gold" onclick="checkLogin()">دخول</button>
 </div>
 
 <div id="adminPanel" style="display:none; max-width:650px; margin:0 auto;">
   <div class="header">
-    <h2>✨ إدارة منتجات Alek Store</h2>
-    <p style="margin:4px 0 0; font-size:12.5px;">إضافة، تعديل، وحذف المنتجات مع الفيديو والصور على الواقع</p>
+    <h2>✨ إدارة Alek Store</h2>
+    <p style="margin:4px 0 0; font-size:12.5px;">إرسال إشعارات فورية للزبائن وإدارة المنتجات من الجوال</p>
   </div>
 
+  <!-- قسم إرسال الإشعارات الفورية -->
+  <div class="card-box" style="background:#fffdf9; border:2px solid #c69c53;">
+    <h3 style="margin-top:0; border-bottom:1px solid #e6dcc8; padding-bottom:8px; color:#3d2817;">🔔 إرسال إشعار فوري لجميع الزبائن</h3>
+    <label>عنوان الإشعار *</label>
+    <input type="text" id="pushTitle" placeholder="مثال: وصل حديثاً ✨ طوق البجعة الملكي">
+
+    <label>نص الرسالة *</label>
+    <textarea id="pushBody" rows="2" placeholder="مثال: تشكيلة جديدة محدودة صارت متوفرة الآن في Alek Store 🛍️"></textarea>
+
+    <label>رابط الفتح عند الضغط على الإشعار (اختياري)</label>
+    <input type="text" id="pushUrl" value="https://alekstoresy.github.io/alekstore/">
+
+    <button type="button" id="sendPushBtn" class="btn btn-gold" onclick="sendPushNotification()">🔔 إرسال الإشعار لجميع المشتركين الآن</button>
+  </div>
+
+  <!-- قسم إضافة / تعديل منتج -->
   <div class="card-box">
     <h3 id="formTitle" style="margin-top:0; border-bottom:1px solid #e6dcc8; padding-bottom:8px;">➕ إضافة منتج جديد</h3>
     <input type="hidden" id="editProductId" value="">
@@ -102,7 +113,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--gold); outline: 
 
     <label style="margin-top:14px;">🎨 الألوان / النقشات وصور المنتج *</label>
     <div id="variantsContainer"></div>
-    <button type="button" class="btn" style="background:#faf6f0; color:#3d2817; font-size:13px; padding:8px;" onclick="addVariantRow()">+ إضافة خيار / صورة أخرى للمنتج</button>
+    <button type="button" class="btn" style="background:#faf6f0; color:#3d2817; font-size:13px; padding:8px;" onclick="addVariantRow()">+ إضافة خيار / لون آخر</button>
 
     <div style="background:#faf6f0; border:1px solid var(--gold); border-radius:12px; padding:12px; margin-top:15px;">
       <h4 style="margin:0 0 8px;">🎬 فيديو / على الواقع (اختياري)</h4>
@@ -122,6 +133,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--gold); outline: 
     <button type="button" id="cancelEditBtn" class="btn" style="display:none; background:#7a5c43; color:#fff;" onclick="resetForm()">إلغاء التعديل</button>
   </div>
 
+  <!-- قسم قائمة المنتجات -->
   <div class="card-box">
     <h3 style="margin-top:0; border-bottom:1px solid #e6dcc8; padding-bottom:8px;">📦 المنتجات المضافة من لوحة التحكم</h3>
     <div id="productsList">جاري التحميل...</div>
@@ -132,21 +144,14 @@ input:focus, select:focus, textarea:focus { border-color: var(--gold); outline: 
 const PROJECT_ID = "suwvqqbwmlrmdvlwrsqn";
 const SUPABASE_URL = "https://" + PROJECT_ID + ".supabase.co";
 const SUPABASE_KEY = "sb_publishable_7hIB00iIqNbZkH-3yv2LEw_qnTbzO2A";
-const ADMIN_PASS = "yamen2017";
+const ADMIN_PASS = "alek2026";
 
 let loadedProducts = [];
 let existingRealImagesList = [];
 
 function togglePassVisibility() {
-  const input = document.getElementById('adminPassInput');
-  const icon = document.getElementById('eyeIcon');
-  if (input.type === 'password') {
-    input.type = 'text';
-    icon.innerHTML = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>';
-  } else {
-    input.type = 'password';
-    icon.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
-  }
+  const inp = document.getElementById('adminPassInput');
+  inp.type = inp.type === 'password' ? 'text' : 'password';
 }
 
 function checkLogin() {
@@ -168,37 +173,62 @@ if (sessionStorage.getItem('alek_admin') === '1') {
   loadProducts();
 }
 
-function addColorChip(chipsWrap, hexVal) {
+async function sendPushNotification() {
+  const title = document.getElementById('pushTitle').value.trim();
+  const body = document.getElementById('pushBody').value.trim();
+  const url = document.getElementById('pushUrl').value.trim() || "https://alekstoresy.github.io/alekstore/";
+
+  if (!title || !body) return alert("يرجى كتابة عنوان الإشعار ونص الرسالة!");
+
+  const btn = document.getElementById('sendPushBtn');
+  btn.disabled = true;
+  btn.innerText = "⏳ جاري إرسال الإشعار لجميع المشتركين...";
+
+  try {
+    const res = await fetch(`${SUPABASE_URL}/functions/v1/send-push`, {
+      method: 'POST',
+      headers: {
+        'apikey': SUPABASE_KEY,
+        'Authorization': `Bearer ${SUPABASE_KEY}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ title, body, url })
+    });
+    const data = await res.json();
+    if (!res.ok || data.error) throw new Error(data.error || "فشل الإرسال");
+    alert(`✅ تم إرسال الإشعار بنجاح إلى (${data.sentCount || 0}) مشترك!`);
+    document.getElementById('pushTitle').value = '';
+    document.getElementById('pushBody').value = '';
+  } catch (err) {
+    alert("❌ خطأ أثناء الإرسال: " + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.innerText = "🔔 إرسال الإشعار لجميع المشتركين الآن";
+  }
+}
+
+function addColorChip(listEl, hexValue) {
   const chip = document.createElement('div');
   chip.className = 'color-chip';
-
-  const colorInput = document.createElement('input');
-  colorInput.type = 'color';
-  colorInput.className = 'v-color-item';
-  colorInput.value = hexVal || '#c69c53';
+  const colorInp = document.createElement('input');
+  colorInp.type = 'color';
+  colorInp.className = 'c-hex';
+  colorInp.value = hexValue || '#c69c53';
 
   const delBtn = document.createElement('button');
   delBtn.type = 'button';
-  delBtn.className = 'chip-del';
-  delBtn.innerText = '×';
-  delBtn.title = 'حذف اللون';
-  delBtn.onclick = function () {
-    if (chipsWrap.querySelectorAll('.color-chip').length > 1) {
+  delBtn.textContent = '×';
+  delBtn.onclick = function() {
+    if (listEl.querySelectorAll('.color-chip').length > 1) {
       chip.remove();
     } else {
-      alert('يجب إبقاء لون واحد على الأقل!');
+      alert("يجب أن يبقى لون واحد على الأقل!");
     }
   };
 
-  chip.appendChild(colorInput);
+  chip.appendChild(colorInp);
   chip.appendChild(delBtn);
-
-  const addBtn = chipsWrap.querySelector('.add-color-mini-btn');
-  if (addBtn) {
-    chipsWrap.insertBefore(chip, addBtn);
-  } else {
-    chipsWrap.appendChild(chip);
-  }
+  listEl.appendChild(chip);
 }
 
 function addVariantRow(data = {}) {
@@ -209,49 +239,44 @@ function addVariantRow(data = {}) {
   const topRow = document.createElement('div');
   topRow.style.cssText = 'display:flex; gap:8px; align-items:center;';
 
-  const nameInput = document.createElement('input');
-  nameInput.type = 'text';
-  nameInput.className = 'v-name';
-  nameInput.placeholder = 'اسم اللون أو النقشة (مثال: ذهبي وفضي وأسود)';
-  nameInput.value = data.name || '';
-  nameInput.style.flex = '1';
+  const nameInp = document.createElement('input');
+  nameInp.type = 'text';
+  nameInp.className = 'v-name';
+  nameInp.placeholder = 'اسم اللون أو النقشة (مثال: أبيض وذهبي)';
+  nameInp.value = data.name || '';
+  nameInp.style.flex = '1';
 
   const removeRowBtn = document.createElement('button');
   removeRowBtn.type = 'button';
-  removeRowBtn.innerText = '✖';
+  removeRowBtn.textContent = '✖';
   removeRowBtn.style.cssText = 'background:#a83232; color:#fff; border:none; border-radius:8px; padding:8px 10px; cursor:pointer;';
-  removeRowBtn.onclick = function () { div.remove(); };
+  removeRowBtn.onclick = function() { div.remove(); };
 
-  topRow.appendChild(nameInput);
+  topRow.appendChild(nameInp);
   topRow.appendChild(removeRowBtn);
 
-  const colorsWrap = document.createElement('div');
-  colorsWrap.className = 'colors-chips-wrap';
+  const colorsList = document.createElement('div');
+  colorsList.className = 'colors-list';
+
+  const colors = (data.colors && data.colors.length) ? data.colors : [data.colorHex || '#c69c53'];
+  colors.forEach(c => addColorChip(colorsList, c));
 
   const addColorBtn = document.createElement('button');
   addColorBtn.type = 'button';
-  addColorBtn.className = 'add-color-mini-btn';
-  addColorBtn.innerText = '+ لون إضافي';
-  addColorBtn.onclick = function () {
-    if (colorsWrap.querySelectorAll('.color-chip').length >= 4) {
-      alert('الحد الأقصى 4 ألوان في الدائرة الواحدة.');
-      return;
-    }
-    addColorChip(colorsWrap, '#e5e5e5');
+  addColorBtn.className = 'add-color-btn';
+  addColorBtn.textContent = '+ لون إضافي';
+  addColorBtn.onclick = function() {
+    addColorChip(colorsList, '#3d2817');
   };
-  colorsWrap.appendChild(addColorBtn);
 
-  const colorsList = (data.colors && data.colors.length) ? data.colors : [data.colorHex || '#c69c53'];
-  colorsList.forEach(c => addColorChip(colorsWrap, c));
+  const imgLbl = document.createElement('label');
+  imgLbl.style.fontSize = '12px';
+  imgLbl.textContent = 'صورة هذا الخيار من الجوال:';
 
-  const fileLabel = document.createElement('label');
-  fileLabel.style.fontSize = '12px';
-  fileLabel.innerText = 'صورة هذا اللون / النقشة من الجوال:';
-
-  const fileInput = document.createElement('input');
-  fileInput.type = 'file';
-  fileInput.className = 'v-file';
-  fileInput.accept = 'image/*';
+  const fileInp = document.createElement('input');
+  fileInp.type = 'file';
+  fileInp.className = 'v-file';
+  fileInp.accept = 'image/*';
 
   const hiddenImg = document.createElement('input');
   hiddenImg.type = 'hidden';
@@ -259,15 +284,16 @@ function addVariantRow(data = {}) {
   hiddenImg.value = data.img || '';
 
   div.appendChild(topRow);
-  div.appendChild(colorsWrap);
-  div.appendChild(fileLabel);
-  div.appendChild(fileInput);
+  div.appendChild(colorsList);
+  div.appendChild(addColorBtn);
+  div.appendChild(imgLbl);
+  div.appendChild(fileInp);
   div.appendChild(hiddenImg);
 
   if (data.img) {
     const savedNote = document.createElement('div');
-    savedNote.style.cssText = 'font-size:11px; color:#1e8e3e; margin-top:4px;';
-    savedNote.innerText = '✓ صورة محفوظة مسبقاً';
+    savedNote.style.cssText = 'font-size:11px; color:#1e8e3e;';
+    savedNote.textContent = '✓ صورة محفوظة مسبقاً';
     div.appendChild(savedNote);
   }
 
@@ -304,14 +330,12 @@ async function saveProduct() {
     const variants = [];
     for (const row of variantRows) {
       const vName = row.querySelector('.v-name').value.trim() || "افتراضي";
-      const colorInputs = row.querySelectorAll('.v-color-item');
-      const colors = Array.from(colorInputs).map(inp => inp.value);
+      const hexInputs = row.querySelectorAll('.c-hex');
+      const colorsArr = Array.from(hexInputs).map(inp => inp.value);
       const vFile = row.querySelector('.v-file').files[0];
       let vImg = row.querySelector('.v-existing-img').value;
       if (vFile) vImg = await uploadMediaFile(vFile);
-      if (vImg) {
-        variants.push({ name: vName, colors: colors, colorHex: colors[0], img: vImg });
-      }
+      if (vImg) variants.push({ name: vName, colors: colorsArr, colorHex: colorsArr[0], img: vImg });
     }
     if (variants.length === 0) throw new Error("يرجى إضافة صورة واحدة على الأقل للمنتج!");
 
@@ -388,7 +412,6 @@ async function loadProducts() {
           <div class="prod-info">
             <b>${p.title}</b><br>
             <span style="font-size:13px; color:#8c6239;">${Number(p.price).toLocaleString()} ل.س</span>
-            ${p.video_url || (p.real_images && p.real_images.length) ? `<span style="font-size:11px; background:#f3ece1; padding:2px 6px; border-radius:6px; margin-right:5px;">🎬 فيديو/واقع</span>` : ''}
           </div>
           <div class="prod-actions">
             <button class="btn-edit" onclick="editProduct('${p.id}')">✏️ تعديل</button>

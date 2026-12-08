@@ -1057,18 +1057,19 @@ if (document.readyState === 'loading') {
   loadDynamicStoreProducts();
 }
 
+// === نظام الإشعارات الفورية الشامل لجميع المتصفحات (مع الفتح التلقائي في Chrome للأندرويد) ===
 (function() {
-  const ua = navigator.userAgent || navigator.vendor || window.opera;
-  const isInApp = /FBAN|FBAV|Instagram|Telegram|WhatsApp|Snapchat|Line|Twitter|MicroMessenger/i.test(ua);
+  const ua = navigator.userAgent || '';
+  const isInApp = /Instagram|FBAN|FBAV|Telegram|WhatsApp|Snapchat|TikTok|Line/i.test(ua);
   const isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
   const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
 
   function showToast(msg) {
     const t = document.createElement('div');
-    t.style.cssText = 'position:fixed; bottom:25px; left:50%; transform:translateX(-50%); background:#3d2817; color:#c69c53; border:1.5px solid #c69c53; padding:11px 18px; border-radius:25px; font-family:Cairo,sans-serif; font-size:13px; font-weight:700; z-index:9999999; box-shadow:0 6px 20px rgba(0,0,0,0.4); max-width:90%; text-align:center;';
+    t.style.cssText = 'position:fixed; bottom:25px; left:50%; transform:translateX(-50%); background:#3d2817; color:#c69c53; border:1px solid #c69c53; padding:10px 18px; border-radius:30px; font-family:Cairo,sans-serif; font-size:13px; font-weight:700; z-index:9999999; box-shadow:0 6px 20px rgba(0,0,0,0.35); text-align:center; max-width:90%;';
     t.innerText = msg;
     document.body.appendChild(t);
-    setTimeout(() => t.remove(), 4500);
+    setTimeout(() => t.remove(), 3500);
   }
 
   function showMiniBell() {
@@ -1076,8 +1077,7 @@ if (document.readyState === 'loading') {
     const b = document.createElement('button');
     b.id = 'alekMiniBell';
     b.innerHTML = '🔔';
-    b.title = 'إشعارات Alek Store';
-    b.style.cssText = 'position:fixed; bottom:82px; left:16px; width:46px; height:46px; border-radius:50%; background:#3d2817; color:#c69c53; border:2px solid #c69c53; font-size:20px; cursor:pointer; z-index:99999; box-shadow:0 4px 12px rgba(0,0,0,0.3);';
+    b.style.cssText = 'position:fixed; bottom:82px; left:16px; width:44px; height:44px; border-radius:50%; background:#3d2817; color:#c69c53; border:2px solid #c69c53; font-size:19px; cursor:pointer; z-index:99999; box-shadow:0 4px 12px rgba(0,0,0,0.25);';
     b.onclick = () => { sessionStorage.removeItem('alek_hide_push'); b.remove(); openPushPrompt(); };
     document.body.appendChild(b);
   }
@@ -1086,33 +1086,38 @@ if (document.readyState === 'loading') {
     if (document.getElementById('alekPushBox')) return;
     const box = document.createElement('div');
     box.id = 'alekPushBox';
-    box.style.cssText = 'position:fixed; bottom:16px; left:50%; transform:translateX(-50%); width:92%; max-width:400px; background:#3d2817; color:#faf6f0; border:2px solid #c69c53; border-radius:16px; padding:15px 16px; z-index:999999; box-shadow:0 10px 28px rgba(0,0,0,0.45); font-family:Cairo,sans-serif; text-align:right; direction:rtl;';
+    box.style.cssText = 'position:fixed; bottom:16px; left:50%; transform:translateX(-50%); width:92%; max-width:390px; background:#3d2817; color:#faf6f0; border:2px solid #c69c53; border-radius:16px; padding:15px 16px; z-index:999999; box-shadow:0 10px 28px rgba(0,0,0,0.45); font-family:Cairo,sans-serif; text-align:right; direction:rtl;';
 
-    if (isInApp) {
+    if (isInApp && !isIOS) {
+      // أندرويد داخل إنستغرام / فيسبوك: فتح تلقائي في Chrome بضغطة زر
       box.innerHTML = `
-        <div style="font-weight:800; color:#c69c53; font-size:15px; margin-bottom:5px;">🔔 لتفعيل إشعارات Alek Store</div>
-        <div style="font-size:13px; line-height:1.6; margin-bottom:10px;">أنتِ تفتحين المتجر من داخل تطبيق (إنستغرام / فيسبوك / تيليجرام). اضغطي على النقاط الثلاث <b>⋮</b> في الأعلى واختاري <b>«الفتح في المتصفح / Chrome»</b> لتتمكني من تفعيل الإشعارات ✨</div>
+        <div style="font-weight:800; color:#c69c53; font-size:15px; margin-bottom:5px;">🔔 افتحي المتجر في Chrome</div>
+        <div style="font-size:13px; line-height:1.6; margin-bottom:10px;">متصفح التطبيقات لا يدعم الإشعارات؛ اضغطي الزر بالأسفل لفتح متجرنا في <b>Chrome</b> وتفعيل التنبيهات فوراً ✨</div>
         <div style="display:flex; gap:8px;">
-          <button id="btnCopyLink" style="flex:1; background:#c69c53; color:#3d2817; border:none; padding:9px; border-radius:9px; font-family:Cairo,sans-serif; font-weight:800; cursor:pointer;">نسخ رابط المتجر 📋</button>
+          <button id="btnOpenChromeAndroid" style="flex:1; background:#c69c53; color:#3d2817; border:none; padding:9px; border-radius:9px; font-family:Cairo,sans-serif; font-weight:800; cursor:pointer;">الفتح في Chrome الآن 🚀</button>
+          <button id="btnClosePush" style="background:transparent; color:#d4c5ae; border:1px solid #7a5c43; padding:9px 12px; border-radius:9px; font-family:Cairo,sans-serif; cursor:pointer;">إغلاق</button>
+        </div>
+      `;
+    } else if (isInApp && isIOS) {
+      // آيفون داخل إنستغرام / فيسبوك: توجيه لـ Safari + زر نسخ احتياطي
+      box.innerHTML = `
+        <div style="font-weight:800; color:#c69c53; font-size:15px; margin-bottom:5px;">🔔 افتحي المتجر في Safari</div>
+        <div style="font-size:13px; line-height:1.6; margin-bottom:10px;">لتفعيل إشعارات الآيفون: اضغطي النقاط الثلاث <b>•••</b> أو أيقونة البوصلة <b>🧭</b> بالأسفل واختاري <b>«Open in Safari»</b> ثم أضيفيه للشاشة الرئيسية ✨</div>
+        <div style="display:flex; gap:8px;">
+          <button id="btnCopyStoreUrl" style="flex:1; background:#c69c53; color:#3d2817; border:none; padding:9px; border-radius:9px; font-family:Cairo,sans-serif; font-weight:800; cursor:pointer;">نسخ رابط المتجر 📋</button>
           <button id="btnClosePush" style="background:transparent; color:#d4c5ae; border:1px solid #7a5c43; padding:9px 12px; border-radius:9px; font-family:Cairo,sans-serif; cursor:pointer;">إغلاق</button>
         </div>
       `;
     } else if (isIOS && !isStandalone) {
       box.innerHTML = `
-        <div style="font-weight:800; color:#c69c53; font-size:15px; margin-bottom:5px;">🔔 إشعارات Alek Store للآيفون 🍎</div>
-        <div style="font-size:13px; line-height:1.6; margin-bottom:10px;">لتصلكِ إشعارات الأطواق الجديدة والعروض الحصرية: اضغطي على زر المشاركة <b>⬆️</b> بالأسفل ثم اختاري <b>«إضافة إلى الشاشة الرئيسية»</b>.</div>
+        <div style="font-weight:800; color:#c69c53; font-size:15px; margin-bottom:5px;">🔔 إشعارات Alek Store للآيفون</div>
+        <div style="font-size:13px; line-height:1.6; margin-bottom:10px;">لتصلك إشعارات المنتجات الجديدة والعروض الحصرية: اضغطي على زر المشاركة <b>⬆️</b> بالأسفل ثم اختاري <b>«إضافة إلى الشاشة الرئيسية»</b>.</div>
         <button id="btnClosePush" style="width:100%; background:#c69c53; color:#3d2817; border:none; padding:8px; border-radius:9px; font-family:Cairo,sans-serif; font-weight:800; cursor:pointer;">فهمت ✨</button>
-      `;
-    } else if (!('Notification' in window) || !('serviceWorker' in navigator)) {
-      box.innerHTML = `
-        <div style="font-weight:800; color:#c69c53; font-size:15px; margin-bottom:5px;">🔔 إشعارات Alek Store</div>
-        <div style="font-size:13px; line-height:1.6; margin-bottom:10px;">هذا المتصفح لا يدعم الإشعارات الفورية. يرجى فتح المتجر عبر متصفح <b>Google Chrome</b> لتصلكِ أحدث العروض والأطواق ✨</div>
-        <button id="btnClosePush" style="width:100%; background:#c69c53; color:#3d2817; border:none; padding:8px; border-radius:9px; font-family:Cairo,sans-serif; font-weight:800; cursor:pointer;">حسناً</button>
       `;
     } else {
       box.innerHTML = `
-        <div style="font-weight:800; color:#c69c53; font-size:15px; margin-bottom:4px;">🔔 كوني أول من يعلم بالجديد!</div>
-        <div style="font-size:13px; margin-bottom:12px; line-height:1.5;">فعّلي الإشعارات بلمسة واحدة ليصلكِ تنبيه فور نزول أطواق وعروض Alek Store الجديدة ✨</div>
+        <div style="font-weight:800; color:#c69c53; font-size:15px; margin-bottom:4px;">🔔 كون/ي أول من يعلم بالجديد!</div>
+        <div style="font-size:13px; margin-bottom:12px; line-height:1.5;">اضغط/ي <b>تفعيل الإشعارات</b> ثم اختار/ي <b>سماح (Allow)</b> بالرسالة التي ستظهر بالأعلى ليصلك كل جديد ✨</div>
         <div style="display:flex; gap:8px;">
           <button id="btnAllowPush" style="flex:1; background:#c69c53; color:#3d2817; border:none; padding:9px; border-radius:10px; font-family:Cairo,sans-serif; font-weight:800; cursor:pointer;">تفعيل الإشعارات ✨</button>
           <button id="btnClosePush" style="background:transparent; color:#d4c5ae; border:1px solid #7a5c43; padding:9px 12px; border-radius:10px; font-family:Cairo,sans-serif; cursor:pointer;">لاحقاً</button>
@@ -1121,85 +1126,86 @@ if (document.readyState === 'loading') {
     }
     document.body.appendChild(box);
 
-    const copyBtn = document.getElementById('btnCopyLink');
-    if (copyBtn) {
-      copyBtn.onclick = () => {
-        navigator.clipboard?.writeText(window.location.href);
-        showToast('تم نسخ الرابط! افتحيه في متصفح Chrome ✨');
-      };
-    }
-
     document.getElementById('btnClosePush').onclick = () => {
       sessionStorage.setItem('alek_hide_push', '1');
       box.remove();
       showMiniBell();
     };
 
+    const openChromeBtn = document.getElementById('btnOpenChromeAndroid');
+    if (openChromeBtn) {
+      openChromeBtn.onclick = () => {
+        const urlNoProtocol = window.location.href.replace(/^https?:\/\//, '');
+        window.location.href = `intent://${urlNoProtocol}#Intent;scheme=https;package=com.android.chrome;end`;
+      };
+    }
+
+    const copyBtn = document.getElementById('btnCopyStoreUrl');
+    if (copyBtn) {
+      copyBtn.onclick = () => {
+        navigator.clipboard.writeText(window.location.href);
+        showToast('✅ تم نسخ الرابط! الصقيه في متصفح Safari');
+      };
+    }
+
     const allowBtn = document.getElementById('btnAllowPush');
     if (allowBtn) {
       allowBtn.onclick = async function() {
+        if (!('Notification' in window) || !('serviceWorker' in navigator)) {
+          showToast('⚠️ هذا المتصفح لا يدعم الإشعارات، جربي متصفح Chrome');
+          box.remove();
+          return;
+        }
         this.innerText = 'جاري التفعيل...';
-        this.disabled = true;
         try {
-          if (Notification.permission === 'denied') {
-            showToast('الإشعارات محظورة من إعدادات المتصفح؛ فعّليها من أيقونة القفل بجانب الرابط 🔔');
-            box.remove();
-            showMiniBell();
-            return;
-          }
           const perm = await Notification.requestPermission();
           if (perm !== 'granted') {
-            showToast('لم يتم السماح بالإشعارات؛ يمكنكِ المحاولة من أيقونة الجرس 🔔');
+            showToast('يرجى السماح بالإشعارات من إعدادات المتصفح 🔔');
             box.remove();
             showMiniBell();
             return;
           }
-          await new Promise((resolve, reject) => {
-            if (window.firebase && window.firebase.messaging) return resolve();
-            const s1 = document.createElement('script');
-            s1.src = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js';
-            s1.onload = () => {
-              const s2 = document.createElement('script');
-              s2.src = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js';
-              s2.onload = resolve;
-              s2.onerror = () => reject(new Error('تعذّر تحميل خدمة الإشعارات، تحققي من الإنترنت'));
-              document.head.appendChild(s2);
+          const s1 = document.createElement('script');
+          s1.src = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js';
+          s1.onload = () => {
+            const s2 = document.createElement('script');
+            s2.src = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js';
+            s2.onload = async () => {
+              if (!firebase.apps.length) {
+                firebase.initializeApp({
+                  apiKey: "AIzaSyCSLJ1hLHareLcm2f47k7R9e94S2__tiSo",
+                  authDomain: "alek-store-sy.firebaseapp.com",
+                  projectId: "alek-store-sy",
+                  storageBucket: "alek-store-sy.firebasestorage.app",
+                  messagingSenderId: "548433474828",
+                  appId: "1:548433474828:web:aa9b373aeb483b5efb4529"
+                });
+              }
+              const swReg = await navigator.serviceWorker.register('./firebase-messaging-sw.js');
+              const token = await firebase.messaging().getToken({
+                vapidKey: "BAIk0lNL_l8UtueapwNKJGaNrB31txNmqsRowAy-4N1bfY5lSTy5Q8TDvEEZ1XpQtwpKx_Kb_UIlpF5ioJ8z3YM",
+                serviceWorkerRegistration: swReg
+              });
+              if (token) {
+                await fetch('https://suwvqqbwmlrmdvlwrsqn.supabase.co/rest/v1/push_subscribers', {
+                  method: 'POST',
+                  headers: {
+                    'apikey': 'sb_publishable_7hIB00iIqNbZkH-3yv2LEw_qnTbzO2A',
+                    'Authorization': 'Bearer sb_publishable_7hIB00iIqNbZkH-3yv2LEw_qnTbzO2A',
+                    'Content-Type': 'application/json',
+                    'Prefer': 'resolution=merge-duplicates'
+                  },
+                  body: JSON.stringify({ token: token })
+                });
+                showToast('✨ تم تفعيل إشعارات Alek Store بنجاح!');
+              }
+              box.remove();
             };
-            s1.onerror = () => reject(new Error('تعذّر الاتصال بخدمة Google، جربي متصفح Chrome'));
-            document.head.appendChild(s1);
-          });
-
-          if (!firebase.apps.length) {
-            firebase.initializeApp({
-              apiKey: "AIzaSyCSLJ1hLHareLcm2f47k7R9e94S2__tiSo",
-              authDomain: "alek-store-sy.firebaseapp.com",
-              projectId: "alek-store-sy",
-              storageBucket: "alek-store-sy.firebasestorage.app",
-              messagingSenderId: "548433474828",
-              appId: "1:548433474828:web:aa9b373aeb483b5efb4529"
-            });
-          }
-          const swReg = await navigator.serviceWorker.register('firebase-messaging-sw.js');
-          const token = await firebase.messaging().getToken({
-            vapidKey: "BAIk0lNL_l8UtueapwNKJGaNrB31txNmqsRowAy-4N1bfY5lSTy5Q8TDvEEZ1XpQtwpKx_Kb_UIlpF5ioJ8z3YM",
-            serviceWorkerRegistration: swReg
-          });
-          if (token) {
-            await fetch('https://suwvqqbwmlrmdvlwrsqn.supabase.co/rest/v1/push_subscribers', {
-              method: 'POST',
-              headers: {
-                'apikey': 'sb_publishable_7hIB00iIqNbZkH-3yv2LEw_qnTbzO2A',
-                'Authorization': 'Bearer sb_publishable_7hIB00iIqNbZkH-3yv2LEw_qnTbzO2A',
-                'Content-Type': 'application/json',
-                'Prefer': 'resolution=merge-duplicates'
-              },
-              body: JSON.stringify({ token: token })
-            });
-            showToast('✨ تم تفعيل إشعارات Alek Store بنجاح!');
-          }
-          box.remove();
+            document.head.appendChild(s2);
+          };
+          document.head.appendChild(s1);
         } catch (e) {
-          showToast(e.message || 'تعذّر التفعيل في هذا المتصفح، جربي متصفح Chrome');
+          showToast('⚠️ تعذّر التفعيل في هذا المتصفح، جربي Chrome');
           box.remove();
           showMiniBell();
         }
@@ -1208,8 +1214,8 @@ if (document.readyState === 'loading') {
   }
 
   setTimeout(() => {
-    if (!isIOS && !isInApp && 'Notification' in window && Notification.permission === 'granted') return;
+    if (!isInApp && !isIOS && ('Notification' in window) && Notification.permission === 'granted') return;
     if (sessionStorage.getItem('alek_hide_push')) { showMiniBell(); return; }
     openPushPrompt();
-  }, 2200);
+  }, 2000);
 })();

@@ -1,492 +1,599 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>إدارة منتجات Alek Store</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root { --brown: #3d2817; --gold: #c69c53; --bg: #faf6f0; }
-body { font-family: 'Cairo', sans-serif; background: var(--bg); color: var(--brown); margin: 0; padding: 15px; }
-.header { background: var(--brown); color: #faf6f0; padding: 16px; border-radius: 14px; border-bottom: 3px solid var(--gold); text-align: center; margin-bottom: 18px; }
-.header h2 { margin: 0; color: var(--gold); font-size: 20px; }
-.card-box { background: #fff; border: 1.5px solid var(--gold); border-radius: 14px; padding: 16px; margin-bottom: 18px; box-shadow: 0 4px 12px rgba(61,40,23,0.06); }
-label { display: block; font-weight: 700; font-size: 13.5px; margin: 10px 0 4px; }
-input, select, textarea { width: 100%; padding: 11px; border: 1.5px solid #d4c5ae; border-radius: 10px; font-family: 'Cairo', sans-serif; font-size: 14px; box-sizing: border-box; }
-input:focus, select:focus, textarea:focus { border-color: var(--gold); outline: none; }
-.btn { background: var(--brown); color: var(--gold); border: 1.5px solid var(--gold); padding: 12px; width: 100%; border-radius: 10px; font-family: 'Cairo', sans-serif; font-weight: 800; font-size: 15px; cursor: pointer; margin-top: 12px; }
-.btn-gold { background: var(--gold); color: var(--brown); }
-.btn-danger { background: #a83232; color: #fff; border: none; padding: 7px 12px; border-radius: 8px; font-family: 'Cairo', sans-serif; font-weight: 700; cursor: pointer; font-size: 12.5px; }
-.btn-edit { background: #3d2817; color: #c69c53; border: 1px solid #c69c53; padding: 7px 12px; border-radius: 8px; font-family: 'Cairo', sans-serif; font-weight: 700; cursor: pointer; font-size: 12.5px; }
-.variant-row { background: #faf6f0; border: 1px dashed var(--gold); padding: 10px; border-radius: 10px; margin-top: 8px; }
-.colors-list { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
-.color-chip { display: inline-flex; align-items: center; gap: 4px; background: #fff; border: 1px solid #d4c5ae; padding: 3px 6px; border-radius: 8px; }
-.color-chip input[type="color"] { width: 32px; height: 30px; padding: 0; border: none; background: none; cursor: pointer; }
-.color-chip button { background: #a83232; color: #fff; border: none; border-radius: 5px; width: 20px; height: 20px; font-size: 11px; cursor: pointer; line-height: 1; }
-.add-color-btn { background: #3d2817; color: #c69c53; border: 1px solid #c69c53; padding: 5px 10px; border-radius: 8px; font-family: 'Cairo', sans-serif; font-size: 12px; font-weight: 700; cursor: pointer; }
-.check-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-weight: 700; font-size: 14px; }
-.check-row input { width: 18px; height: 18px; margin: 0; }
-.prod-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid #e6dcc8; padding: 12px 0; }
-.prod-item img { width: 55px; height: 55px; border-radius: 10px; object-fit: cover; border: 1px solid var(--gold); }
-.prod-info { flex: 1; }
-.prod-actions { display: flex; flex-direction: column; gap: 6px; }
-.pass-wrap { position: relative; }
-.pass-wrap input { padding-left: 42px; }
-.eye-btn { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; font-size: 18px; cursor: pointer; color: var(--brown); padding: 4px; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة إدارة المتجر | Alek Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: #faf6f0;
+      color: #3d2817;
+      margin: 0;
+      padding: 16px;
+      direction: rtl;
+    }
+    .container { max-width: 720px; margin: 0 auto; }
+    .header {
+      background: linear-gradient(135deg, #3d2817, #593b23);
+      color: #faf6f0;
+      padding: 18px 20px;
+      border-radius: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      border: 2px solid #c69c53;
+    }
+    .header h1 { margin: 0; font-size: 20px; color: #c69c53; }
+    .card {
+      background: #fff;
+      border: 1.5px solid #e6d8c3;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 15px rgba(61, 40, 23, 0.06);
+    }
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 17px;
+      color: #3d2817;
+      border-bottom: 2px solid #f0e4d2;
+      padding-bottom: 8px;
+    }
+    label { display: block; font-weight: 700; font-size: 13.5px; margin-bottom: 5px; color: #4a321e; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #d4c5ae;
+      border-radius: 10px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 14px;
+      margin-bottom: 12px;
+      background: #fdfbf7;
+      color: #3d2817;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #c69c53;
+      background: #fff;
+    }
+    .btn {
+      background: #c69c53;
+      color: #3d2817;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 11px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 14.5px;
+      cursor: pointer;
+      width: 100%;
+      transition: 0.2s;
+    }
+    .btn:hover { background: #b58940; }
+    .btn-dark { background: #3d2817; color: #faf6f0; }
+    .btn-outline {
+      background: #faf6f0;
+      color: #3d2817;
+      border: 1.5px solid #c69c53;
+    }
+    .btn-danger {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 12.5px;
+    }
+    .variant-box {
+      background: #faf6f0;
+      border: 1.5px dashed #c69c53;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      position: relative;
+    }
+    .variant-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .mode-switch { display: flex; gap: 6px; }
+    .mode-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1.5px solid #c69c53;
+      background: #fff;
+      color: #3d2817;
+      font-family: 'Cairo', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mode-btn.active { background: #3d2817; color: #c69c53; }
+    .color-code-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .color-preview {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid #3d2817;
+      flex-shrink: 0;
+      background: #d4af37;
+    }
+    .prod-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid #eadcc6;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      background: #fdfbf7;
+    }
+    .prod-item img {
+      width: 56px;
+      height: 56px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid #c69c53;
+    }
+    .pwd-wrap { position: relative; }
+    .pwd-toggle {
+      position: absolute;
+      left: 12px;
+      top: 10px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 18px;
+    }
+    .hidden { display: none !important; }
+    .status-msg {
+      padding: 10px;
+      border-radius: 10px;
+      margin-top: 10px;
+      font-weight: 700;
+      font-size: 13.5px;
+      text-align: center;
+    }
+  </style>
 </head>
 <body>
-
-<div id="loginBox" class="card-box" style="max-width:380px; margin:60px auto; text-align:center;">
-  <h2 style="margin-top:0;">🔐 لوحة إدارة Alek Store</h2>
-  <p style="font-size:13px; color:#7a5c43;">أدخل كلمة المرور لإدارة المنتجات والإشعارات</p>
-  <div class="pass-wrap">
-    <input type="password" id="adminPassInput" placeholder="كلمة المرور">
-    <button type="button" class="eye-btn" onclick="togglePassVisibility()" title="إظهار / إخفاء كلمة المرور">👁️</button>
-  </div>
-  <button class="btn btn-gold" onclick="checkLogin()">دخول</button>
-</div>
-
-<div id="adminPanel" style="display:none; max-width:650px; margin:0 auto;">
+<div class="container">
   <div class="header">
-    <h2>✨ إدارة Alek Store</h2>
-    <p style="margin:4px 0 0; font-size:12.5px;">إرسال إشعارات فورية للزبائن وإدارة المنتجات من الجوال</p>
+    <div>
+      <h1>✨ لوحة إدارة Alek Store</h1>
+      <div style="font-size:12px; color:#e6d8c3;">إضافة وتعديل المنتجات والألوان والنقشات والإشعارات</div>
+    </div>
+    <button id="logoutBtn" class="btn-danger hidden" onclick="logoutAdmin()">خروج</button>
   </div>
 
-  <!-- قسم إرسال الإشعارات الفورية -->
-  <div class="card-box" style="background:#fffdf9; border:2px solid #c69c53;">
-    <h3 style="margin-top:0; border-bottom:1px solid #e6dcc8; padding-bottom:8px; color:#3d2817;">🔔 إرسال إشعار فوري لجميع الزبائن</h3>
-    <label>عنوان الإشعار *</label>
-    <input type="text" id="pushTitle" placeholder="مثال: وصل حديثاً ✨ طوق البجعة الملكي">
-
-    <label>نص الرسالة *</label>
-    <textarea id="pushBody" rows="2" placeholder="مثال: تشكيلة جديدة محدودة صارت متوفرة الآن في Alek Store 🛍️"></textarea>
-
-    <label>رابط الفتح عند الضغط على الإشعار (اختياري)</label>
-    <input type="text" id="pushUrl" value="https://alekstoresy.github.io/alekstore/">
-
-    <button type="button" id="sendPushBtn" class="btn btn-gold" onclick="sendPushNotification()">🔔 إرسال الإشعار لجميع المشتركين الآن</button>
+  <!-- شاشة تسجيل الدخول بكلمة المرور فقط -->
+  <div id="loginCard" class="card">
+    <h2>🔐 تسجيل دخول الإدارة</h2>
+    <label>كلمة المرور</label>
+    <div class="pwd-wrap">
+      <input type="password" id="adminPass" placeholder="أدخلي كلمة المرور" onkeydown="if(event.key==='Enter') loginAdmin()">
+      <button type="button" class="pwd-toggle" onclick="togglePwd()">👁️</button>
+    </div>
+    <button class="btn" onclick="loginAdmin()">دخول إلى لوحة التحكم</button>
+    <div id="loginStatus"></div>
   </div>
 
-  <!-- قسم إضافة / تعديل منتج -->
-  <div class="card-box">
-    <h3 id="formTitle" style="margin-top:0; border-bottom:1px solid #e6dcc8; padding-bottom:8px;">➕ إضافة منتج جديد</h3>
-    <input type="hidden" id="editProductId" value="">
+  <!-- لوحة التحكم الرئيسية -->
+  <div id="dashboard" class="hidden">
 
-    <label>القسم *</label>
-    <select id="prodCategory">
-      <option value="sets">أطقم</option>
-      <option value="rings">خواتم</option>
-      <option value="bracelets">أساور</option>
-      <option value="necklaces">أطواق</option>
-      <option value="plushies">دباديب</option>
-      <option value="tasbih">مسابح رجالية</option>
-      <option value="watches">ساعات</option>
-    </select>
-
-    <label>اسم المنتج *</label>
-    <input type="text" id="prodTitle" placeholder="مثال: إسوارة استودعتك الله">
-
-    <label>وصف المنتج</label>
-    <textarea id="prodDesc" rows="2" placeholder="وصف مختصر وجذاب للمنتج..."></textarea>
-
-    <label>السعر (ليرة سورية جديدة) *</label>
-    <input type="number" id="prodPrice" placeholder="مثال: 500">
-
-    <div class="check-row">
-      <input type="checkbox" id="prodOnSale" onchange="document.getElementById('oldPriceWrap').style.display = this.checked ? 'block' : 'none'">
-      <span>تفعيل شارة (عرض التحرير)</span>
-    </div>
-    <div id="oldPriceWrap" style="display:none;">
-      <label>السعر القديم قبل الخصم</label>
-      <input type="number" id="prodOldPrice" placeholder="مثال: 800">
+    <!-- 1. إرسال إشعار فوري -->
+    <div class="card" style="border: 2px solid #c69c53; background: #fffdf8;">
+      <h2>🔔 إرسال إشعار فوري لجميع الزبائن</h2>
+      <label>عنوان الإشعار</label>
+      <input type="text" id="pushTitle" placeholder="مثال: وصل حديثاً ✨ تشكيلة أطواق جديدة">
+      <label>نص الرسالة</label>
+      <input type="text" id="pushBody" placeholder="مثال: اكتشفي الموديلات الجديدة قبل نفاد الكمية 🛍️">
+      <label>رابط عند الضغط (اختياري)</label>
+      <input type="text" id="pushUrl" value="https://alekstoresy.github.io/alekstore/">
+      <button class="btn btn-dark" id="sendPushBtn" onclick="sendPushNotification()">🔔 إرسال الإشعار لجميع المشتركين الآن</button>
+      <div id="pushStatus"></div>
     </div>
 
-    <div class="check-row">
-      <input type="checkbox" id="prodHasCouples" onchange="document.getElementById('couplesPriceWrap').style.display = this.checked ? 'block' : 'none'">
-      <span>تفعيل خيار (مفرد / كابلز قطعتين)</span>
+    <!-- 2. إضافة / تعديل منتج -->
+    <div class="card" id="productFormCard">
+      <h2 id="formTitle">➕ إضافة منتج جديد</h2>
+      <input type="hidden" id="editProductId">
+
+      <label>اسم المنتج</label>
+      <input type="text" id="prodName" placeholder="مثال: طقم جلد الأفعى الفاخر">
+
+      <label>القسم</label>
+      <select id="prodCategory">
+        <option value="sets">أطقم</option>
+        <option value="rings">خواتم</option>
+        <option value="bracelets">أساور</option>
+        <option value="necklaces">أطواق وسلاسل</option>
+        <option value="earrings">حلق</option>
+        <option value="watches">ساعات</option>
+        <option value="offers">عروض</option>
+      </select>
+
+      <label>السعر (ل.س جديدة)</label>
+      <input type="number" id="prodPrice" placeholder="مثال: 1000">
+
+      <label>وصف المنتج</label>
+      <textarea id="prodDesc" rows="2" placeholder="وصف مختصر وجذاب للقطعة..."></textarea>
+
+      <div style="margin: 14px 0 8px; display:flex; justify-content:space-between; align-items:center;">
+        <label style="margin:0; font-size:15px;">🎨 الألوان أو النقشات</label>
+        <button type="button" class="mode-btn" onclick="addVariantRow()">+ إضافة لون / نقشة</button>
+      </div>
+      <div id="variantsContainer"></div>
+
+      <label style="margin-top:12px;">📸 صور إضافية على الواقع (اختياري - يمكنكِ اختيار أكثر من صورة)</label>
+      <input type="file" id="realImagesFiles" accept="image/*" multiple>
+      <input type="text" id="realImagesUrls" placeholder="أو اكتبي أسماء/روابط صور الواقع مفصولة بفاصلة: real1.jpg, real2.jpg">
+
+      <label>🎬 رابط فيديو للمنتج (اختياري)</label>
+      <input type="text" id="prodVideo" placeholder="https://...">
+
+      <div style="display:flex; gap:8px; margin-top:8px;">
+        <button type="button" class="btn" id="saveProdBtn" onclick="saveProduct()">💾 حفظ ونشر المنتج في المتجر</button>
+        <button type="button" class="btn btn-outline hidden" id="cancelEditBtn" onclick="resetForm()">إلغاء التعديل</button>
+      </div>
+      <div id="saveStatus"></div>
     </div>
-    <div id="couplesPriceWrap" style="display:none;">
-      <label>سعر الكابلز (قطعتين)</label>
-      <input type="number" id="prodCouplesPrice" placeholder="مثال: 1000">
+
+    <!-- 3. قائمة المنتجات المنشورة -->
+    <div class="card">
+      <h2>📦 المنتجات المنشورة في المتجر (<span id="prodCount">0</span>)</h2>
+      <div id="productsList">جاري التحميل...</div>
     </div>
 
-    <label style="margin-top:14px;">🎨 الألوان / النقشات وصور المنتج *</label>
-    <div id="variantsContainer"></div>
-    <button type="button" class="btn" style="background:#faf6f0; color:#3d2817; font-size:13px; padding:8px;" onclick="addVariantRow()">+ إضافة خيار / لون آخر</button>
-
-    <div style="background:#faf6f0; border:1px solid var(--gold); border-radius:12px; padding:12px; margin-top:15px;">
-      <h4 style="margin:0 0 8px;">🎬 فيديو / على الواقع (اختياري)</h4>
-      <label>رفع فيديو للمنتج (MP4)</label>
-      <input type="file" id="prodVideoFile" accept="video/*">
-      <input type="hidden" id="existingVideoUrl" value="">
-
-      <label>أو لصق رابط فيديو (إنستغرام / يوتيوب)</label>
-      <input type="text" id="prodVideoLink" placeholder="https://...">
-
-      <label>رفع صور إضافية للمنتج على الواقع (يمكن اختيار عدة صور)</label>
-      <input type="file" id="prodRealImages" accept="image/*" multiple>
-      <div id="existingRealImgsNote" style="font-size:12px; color:#7a5c43; margin-top:4px;"></div>
-    </div>
-
-    <button type="button" id="saveProdBtn" class="btn btn-gold" onclick="saveProduct()">💾 نشر المنتج في المتجر</button>
-    <button type="button" id="cancelEditBtn" class="btn" style="display:none; background:#7a5c43; color:#fff;" onclick="resetForm()">إلغاء التعديل</button>
-  </div>
-
-  <!-- قسم قائمة المنتجات -->
-  <div class="card-box">
-    <h3 style="margin-top:0; border-bottom:1px solid #e6dcc8; padding-bottom:8px;">📦 المنتجات المضافة من لوحة التحكم</h3>
-    <div id="productsList">جاري التحميل...</div>
   </div>
 </div>
 
 <script>
-const PROJECT_ID = "suwvqqbwmlrmdvlwrsqn";
-const SUPABASE_URL = "https://" + PROJECT_ID + ".supabase.co";
-const SUPABASE_KEY = "sb_publishable_7hIB00iIqNbZkH-3yv2LEw_qnTbzO2A";
-const ADMIN_PASS = "yamen2017";
+  const ADMIN_PASSWORDS = ['rgd2017', 'yamen2017'];
+  const SUPABASE_URL = 'https://suwvqqbwmlrmdvlwrsqn.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_7hIB00iIqNbZkH-3yv2LEw_qnTbzO2A';
+  const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-let loadedProducts = [];
-let existingRealImagesList = [];
+  let allProducts = [];
 
-function togglePassVisibility() {
-  const inp = document.getElementById('adminPassInput');
-  inp.type = inp.type === 'password' ? 'text' : 'password';
-}
+  function togglePwd() {
+    const p = document.getElementById('adminPass');
+    p.type = p.type === 'password' ? 'text' : 'password';
+  }
 
-function checkLogin() {
-  if (document.getElementById('adminPassInput').value === ADMIN_PASS) {
-    sessionStorage.setItem('alek_admin', '1');
-    document.getElementById('loginBox').style.display = 'none';
-    document.getElementById('adminPanel').style.display = 'block';
-    if (document.getElementById('variantsContainer').children.length === 0) addVariantRow();
+  function openDashboard() {
+    document.getElementById('loginCard').classList.add('hidden');
+    document.getElementById('dashboard').classList.remove('hidden');
+    document.getElementById('logoutBtn').classList.remove('hidden');
+    if (!document.getElementById('variantsContainer').children.length) addVariantRow();
     loadProducts();
-  } else {
-    alert("كلمة المرور غير صحيحة!");
   }
-}
 
-if (sessionStorage.getItem('alek_admin') === '1') {
-  document.getElementById('loginBox').style.display = 'none';
-  document.getElementById('adminPanel').style.display = 'block';
-  addVariantRow();
-  loadProducts();
-}
-
-async function sendPushNotification() {
-  const title = document.getElementById('pushTitle').value.trim();
-  const body = document.getElementById('pushBody').value.trim();
-  const url = document.getElementById('pushUrl').value.trim() || "https://alekstoresy.github.io/alekstore/";
-
-  if (!title || !body) return alert("يرجى كتابة عنوان الإشعار ونص الرسالة!");
-
-  const btn = document.getElementById('sendPushBtn');
-  btn.disabled = true;
-  btn.innerText = "⏳ جاري إرسال الإشعار لجميع المشتركين...";
-
-  try {
-    const res = await fetch(`${SUPABASE_URL}/functions/v1/send-push`, {
-      method: 'POST',
-      headers: {
-        'apikey': SUPABASE_KEY,
-        'Authorization': `Bearer ${SUPABASE_KEY}`,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({ title, body, url })
-    });
-    const data = await res.json();
-    if (!res.ok || data.error) throw new Error(data.error || "فشل الإرسال");
-    alert(`✅ تم إرسال الإشعار بنجاح إلى (${data.sentCount || 0}) مشترك!`);
-    document.getElementById('pushTitle').value = '';
-    document.getElementById('pushBody').value = '';
-  } catch (err) {
-    alert("❌ خطأ أثناء الإرسال: " + err.message);
-  } finally {
-    btn.disabled = false;
-    btn.innerText = "🔔 إرسال الإشعار لجميع المشتركين الآن";
+  function checkSession() {
+    if (localStorage.getItem('alek_admin_logged') === '1') {
+      openDashboard();
+    }
   }
-}
 
-function addColorChip(listEl, hexValue) {
-  const chip = document.createElement('div');
-  chip.className = 'color-chip';
-  const colorInp = document.createElement('input');
-  colorInp.type = 'color';
-  colorInp.className = 'c-hex';
-  colorInp.value = hexValue || '#c69c53';
-
-  const delBtn = document.createElement('button');
-  delBtn.type = 'button';
-  delBtn.textContent = '×';
-  delBtn.onclick = function() {
-    if (listEl.querySelectorAll('.color-chip').length > 1) {
-      chip.remove();
+  function loginAdmin() {
+    const pass = document.getElementById('adminPass').value.trim();
+    const st = document.getElementById('loginStatus');
+    if (ADMIN_PASSWORDS.includes(pass)) {
+      localStorage.setItem('alek_admin_logged', '1');
+      st.innerHTML = '';
+      openDashboard();
     } else {
-      alert("يجب أن يبقى لون واحد على الأقل!");
+      st.innerHTML = '<div class="status-msg" style="background:#fee2e2;color:#b91c1c;">❌ كلمة المرور غير صحيحة</div>';
     }
-  };
-
-  chip.appendChild(colorInp);
-  chip.appendChild(delBtn);
-  listEl.appendChild(chip);
-}
-
-function addVariantRow(data = {}) {
-  const container = document.getElementById('variantsContainer');
-  const div = document.createElement('div');
-  div.className = 'variant-row';
-
-  const topRow = document.createElement('div');
-  topRow.style.cssText = 'display:flex; gap:8px; align-items:center;';
-
-  const nameInp = document.createElement('input');
-  nameInp.type = 'text';
-  nameInp.className = 'v-name';
-  nameInp.placeholder = 'اسم اللون أو النقشة (مثال: أبيض وذهبي)';
-  nameInp.value = data.name || '';
-  nameInp.style.flex = '1';
-
-  const removeRowBtn = document.createElement('button');
-  removeRowBtn.type = 'button';
-  removeRowBtn.textContent = '✖';
-  removeRowBtn.style.cssText = 'background:#a83232; color:#fff; border:none; border-radius:8px; padding:8px 10px; cursor:pointer;';
-  removeRowBtn.onclick = function() { div.remove(); };
-
-  topRow.appendChild(nameInp);
-  topRow.appendChild(removeRowBtn);
-
-  const colorsList = document.createElement('div');
-  colorsList.className = 'colors-list';
-
-  const colors = (data.colors && data.colors.length) ? data.colors : [data.colorHex || '#c69c53'];
-  colors.forEach(c => addColorChip(colorsList, c));
-
-  const addColorBtn = document.createElement('button');
-  addColorBtn.type = 'button';
-  addColorBtn.className = 'add-color-btn';
-  addColorBtn.textContent = '+ لون إضافي';
-  addColorBtn.onclick = function() {
-    addColorChip(colorsList, '#3d2817');
-  };
-
-  const imgLbl = document.createElement('label');
-  imgLbl.style.fontSize = '12px';
-  imgLbl.textContent = 'صورة هذا الخيار من الجوال:';
-
-  const fileInp = document.createElement('input');
-  fileInp.type = 'file';
-  fileInp.className = 'v-file';
-  fileInp.accept = 'image/*';
-
-  const hiddenImg = document.createElement('input');
-  hiddenImg.type = 'hidden';
-  hiddenImg.className = 'v-existing-img';
-  hiddenImg.value = data.img || '';
-
-  div.appendChild(topRow);
-  div.appendChild(colorsList);
-  div.appendChild(addColorBtn);
-  div.appendChild(imgLbl);
-  div.appendChild(fileInp);
-  div.appendChild(hiddenImg);
-
-  if (data.img) {
-    const savedNote = document.createElement('div');
-    savedNote.style.cssText = 'font-size:11px; color:#1e8e3e;';
-    savedNote.textContent = '✓ صورة محفوظة مسبقاً';
-    div.appendChild(savedNote);
   }
 
-  container.appendChild(div);
-}
+  function logoutAdmin() {
+    localStorage.removeItem('alek_admin_logged');
+    location.reload();
+  }
 
-async function uploadMediaFile(file) {
-  const ext = file.name.split('.').pop();
-  const fileName = Date.now() + "_" + Math.random().toString(36).substring(2, 8) + "." + ext;
-  const res = await fetch(`${SUPABASE_URL}/storage/v1/object/product-media/${fileName}`, {
-    method: 'POST',
-    headers: {
-      'apikey': SUPABASE_KEY,
-      'Authorization': `Bearer ${SUPABASE_KEY}`,
-      'Content-Type': file.type
-    },
-    body: file
-  });
-  if (!res.ok) throw new Error("فشل رفع الملف: " + file.name);
-  return `${SUPABASE_URL}/storage/v1/object/public/product-media/${fileName}`;
-}
+  function addVariantRow(data = null) {
+    const container = document.getElementById('variantsContainer');
+    const idx = container.children.length + 1;
+    const isPattern = data && data.swatchType === 'pattern';
+    const nameVal = data ? (data.name || '') : '';
+    const colorCodeVal = data ? (data.color || '#d4af37') : '#d4af37';
+    const imgVal = data ? (data.image || '') : '';
 
-async function saveProduct() {
-  const title = document.getElementById('prodTitle').value.trim();
-  const price = parseFloat(document.getElementById('prodPrice').value);
-  if (!title || !price) return alert("يرجى إدخال اسم المنتج والسعر!");
+    const div = document.createElement('div');
+    div.className = 'variant-box';
+    div.dataset.mode = isPattern ? 'pattern' : 'color';
 
-  const btn = document.getElementById('saveProdBtn');
-  btn.disabled = true;
-  btn.innerText = "⏳ جاري رفع الصور وحفظ المنتج...";
+    div.innerHTML = `
+      <div class="variant-header">
+        <span style="font-weight:800; font-size:13px;">خيار #${idx}</span>
+        <div class="mode-switch">
+          <button type="button" class="mode-btn ${!isPattern ? 'active' : ''}" onclick="setVariantMode(this, 'color')">🎨 لون بكود</button>
+          <button type="button" class="mode-btn ${isPattern ? 'active' : ''}" onclick="setVariantMode(this, 'pattern')">🐆 نقشة (صورة)</button>
+        </div>
+        <button type="button" class="btn-danger" onclick="this.closest('.variant-box').remove()">حذف</button>
+      </div>
 
-  try {
-    const variantRows = document.querySelectorAll('.variant-row');
-    const variants = [];
-    for (const row of variantRows) {
-      const vName = row.querySelector('.v-name').value.trim() || "افتراضي";
-      const hexInputs = row.querySelectorAll('.c-hex');
-      const colorsArr = Array.from(hexInputs).map(inp => inp.value);
-      const vFile = row.querySelector('.v-file').files[0];
-      let vImg = row.querySelector('.v-existing-img').value;
-      if (vFile) vImg = await uploadMediaFile(vFile);
-      if (vImg) variants.push({ name: vName, colors: colorsArr, colorHex: colorsArr[0], img: vImg });
+      <label>اسم اللون أو النقشة</label>
+      <input type="text" class="v-name" value="${nameVal}" placeholder="مثال: ذهبي ملكي أو نقشة التايغر">
+
+      <div class="v-color-section ${isPattern ? 'hidden' : ''}">
+        <label>كود اللون (اكتبي الكود مثل #d4af37 أو اختاري من المربع)</label>
+        <div class="color-code-row">
+          <div class="color-preview" style="background:${colorCodeVal};"></div>
+          <input type="text" class="v-code" value="${colorCodeVal}" placeholder="#d4af37" style="margin:0; direction:ltr;" oninput="updateCodePreview(this)">
+          <input type="color" value="${colorCodeVal.startsWith('#') && colorCodeVal.length === 7 ? colorCodeVal : '#d4af37'}" style="width:46px; height:40px; padding:2px; margin:0; cursor:pointer;" oninput="syncPickerToCode(this)">
+        </div>
+      </div>
+
+      <div class="v-pattern-note ${!isPattern ? 'hidden' : ''}" style="font-size:12px; color:#7a5c43; margin-bottom:8px;">
+        🐆 في وضع النقشة، ستظهر الصورة التي ترفعينها أو تكتبين اسمها كدائرة نقشة مصغّرة في المتجر!
+      </div>
+
+      <label>صورة هذا اللون / النقشة (ارفعي صورة من الجوال أو اكتبي اسم الملف)</label>
+      <input type="file" class="v-file" accept="image/*" style="margin-bottom:6px;">
+      <input type="text" class="v-img-url" value="${imgVal}" placeholder="أو اسم الصورة في المجلد مثل: snake-1.webp" style="margin-bottom:0;">
+    `;
+    container.appendChild(div);
+  }
+
+  function setVariantMode(btn, mode) {
+    const box = btn.closest('.variant-box');
+    box.dataset.mode = mode;
+    box.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    if (mode === 'pattern') {
+      box.querySelector('.v-color-section').classList.add('hidden');
+      box.querySelector('.v-pattern-note').classList.remove('hidden');
+    } else {
+      box.querySelector('.v-color-section').classList.remove('hidden');
+      box.querySelector('.v-pattern-note').classList.add('hidden');
     }
-    if (variants.length === 0) throw new Error("يرجى إضافة صورة واحدة على الأقل للمنتج!");
+  }
 
-    let videoUrl = document.getElementById('prodVideoLink').value.trim() || document.getElementById('existingVideoUrl').value;
-    const videoFile = document.getElementById('prodVideoFile').files[0];
-    if (videoFile) videoUrl = await uploadMediaFile(videoFile);
+  function updateCodePreview(input) {
+    const box = input.closest('.variant-box');
+    const preview = box.querySelector('.color-preview');
+    const val = input.value.trim();
+    if (val) preview.style.background = val;
+  }
 
-    const realFiles = document.getElementById('prodRealImages').files;
-    let realImages = [...existingRealImagesList];
-    if (realFiles.length > 0) {
-      realImages = [];
-      for (const f of realFiles) {
-        realImages.push(await uploadMediaFile(f));
-      }
-    }
+  function syncPickerToCode(picker) {
+    const box = picker.closest('.variant-box');
+    const codeInput = box.querySelector('.v-code');
+    codeInput.value = picker.value;
+    updateCodePreview(codeInput);
+  }
 
-    const payload = {
-      category: document.getElementById('prodCategory').value,
-      title: title,
-      description: document.getElementById('prodDesc').value.trim(),
-      price: price,
-      is_on_sale: document.getElementById('prodOnSale').checked,
-      old_price: document.getElementById('prodOnSale').checked ? parseFloat(document.getElementById('prodOldPrice').value || 0) : null,
-      has_couples: document.getElementById('prodHasCouples').checked,
-      couples_price: document.getElementById('prodHasCouples').checked ? parseFloat(document.getElementById('prodCouplesPrice').value || 0) : null,
-      variants: variants,
-      video_url: videoUrl,
-      real_images: realImages
-    };
+  async function uploadImageFile(file) {
+    const ext = file.name.split('.').pop();
+    const fileName = `prod_${Date.now()}_${Math.random().toString(36).slice(2, 7)}.${ext}`;
+    const { error } = await sb.storage.from('product-images').upload(fileName, file);
+    if (error) throw error;
+    const { data } = sb.storage.from('product-images').getPublicUrl(fileName);
+    return data.publicUrl;
+  }
 
+  async function saveProduct() {
+    const btn = document.getElementById('saveProdBtn');
+    const st = document.getElementById('saveStatus');
     const editId = document.getElementById('editProductId').value;
-    const url = editId ? `${SUPABASE_URL}/rest/v1/products?id=eq.${editId}` : `${SUPABASE_URL}/rest/v1/products`;
-    const method = editId ? 'PATCH' : 'POST';
+    const name = document.getElementById('prodName').value.trim();
+    const category = document.getElementById('prodCategory').value;
+    const price = Number(document.getElementById('prodPrice').value);
+    const description = document.getElementById('prodDesc').value.trim();
+    const video_url = document.getElementById('prodVideo').value.trim();
 
-    const res = await fetch(url, {
-      method: method,
-      headers: {
-        'apikey': SUPABASE_KEY,
-        'Authorization': `Bearer ${SUPABASE_KEY}`,
-        'Content-Type': 'application/json',
-        'Prefer': 'return=minimal'
-      },
-      body: JSON.stringify(payload)
-    });
-
-    if (!res.ok) throw new Error(await res.text());
-    alert(editId ? "✅ تم تحديث المنتج بنجاح!" : "✅ تم نشر المنتج في المتجر بنجاح!");
-    resetForm();
-    loadProducts();
-  } catch (err) {
-    alert("❌ خطأ: " + err.message);
-  } finally {
-    btn.disabled = false;
-    btn.innerText = "💾 نشر المنتج في المتجر";
-  }
-}
-
-async function loadProducts() {
-  const listDiv = document.getElementById('productsList');
-  try {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/products?select=*&order=created_at.desc`, {
-      headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` }
-    });
-    loadedProducts = await res.json();
-    if (!loadedProducts.length) {
-      listDiv.innerHTML = "<p style='text-align:center; color:#7a5c43;'>لا توجد منتجات مضافة من لوحة التحكم بعد.</p>";
+    if (!name || !price) {
+      st.innerHTML = '<div class="status-msg" style="background:#fee2e2;color:#b91c1c;">⚠️ يرجى كتابة اسم المنتج والسعر</div>';
       return;
     }
-    listDiv.innerHTML = loadedProducts.map(p => {
-      const thumb = (p.variants && p.variants[0]) ? p.variants[0].img : 'logo.webp';
-      return `
-        <div class="prod-item">
-          <img src="${thumb}">
-          <div class="prod-info">
-            <b>${p.title}</b><br>
-            <span style="font-size:13px; color:#8c6239;">${Number(p.price).toLocaleString()} ل.س</span>
-          </div>
-          <div class="prod-actions">
-            <button class="btn-edit" onclick="editProduct('${p.id}')">✏️ تعديل</button>
-            <button class="btn-danger" onclick="deleteProduct('${p.id}')">🗑️ حذف</button>
+
+    btn.disabled = true;
+    btn.innerText = 'جاري رفع الصور والحفظ...';
+    st.innerHTML = '';
+
+    try {
+      const variantBoxes = document.querySelectorAll('.variant-box');
+      const variants = [];
+
+      for (const box of variantBoxes) {
+        const vName = box.querySelector('.v-name').value.trim() || 'لون أساسي';
+        const mode = box.dataset.mode;
+        const vCode = box.querySelector('.v-code').value.trim() || '#d4af37';
+        const fileInput = box.querySelector('.v-file');
+        let imgUrl = box.querySelector('.v-img-url').value.trim();
+
+        if (fileInput.files && fileInput.files[0]) {
+          imgUrl = await uploadImageFile(fileInput.files[0]);
+        }
+
+        variants.push({
+          name: vName,
+          swatchType: mode,
+          color: mode === 'color' ? vCode : '',
+          image: imgUrl
+        });
+      }
+
+      if (!variants.length) throw new Error('يرجى إضافة لون أو نقشة واحدة على الأقل');
+
+      let realImages = [];
+      const manualReal = document.getElementById('realImagesUrls').value.trim();
+      if (manualReal) {
+        realImages = manualReal.split(',').map(s => s.trim()).filter(Boolean);
+      }
+      const realFiles = document.getElementById('realImagesFiles').files;
+      for (const f of realFiles) {
+        const u = await uploadImageFile(f);
+        realImages.push(u);
+      }
+
+      const payload = {
+        name,
+        category,
+        price,
+        description,
+        image_url: variants[0].image || '',
+        variants,
+        real_images: realImages,
+        video_url
+      };
+
+      if (editId) {
+        const { error } = await sb.from('products').update(payload).eq('id', editId);
+        if (error) throw error;
+        st.innerHTML = '<div class="status-msg" style="background:#dcfce7;color:#166534;">✅ تم تحديث المنتج بنجاح!</div>';
+      } else {
+        const { error } = await sb.from('products').insert([payload]);
+        if (error) throw error;
+        st.innerHTML = '<div class="status-msg" style="background:#dcfce7;color:#166534;">✅ تم نشر المنتج في المتجر بنجاح!</div>';
+      }
+
+      resetForm();
+      loadProducts();
+    } catch (err) {
+      st.innerHTML = `<div class="status-msg" style="background:#fee2e2;color:#b91c1c;">❌ خطأ: ${err.message}</div>`;
+    } finally {
+      btn.disabled = false;
+      btn.innerText = '💾 حفظ ونشر المنتج في المتجر';
+    }
+  }
+
+  function resetForm() {
+    document.getElementById('editProductId').value = '';
+    document.getElementById('formTitle').innerText = '➕ إضافة منتج جديد';
+    document.getElementById('prodName').value = '';
+    document.getElementById('prodPrice').value = '';
+    document.getElementById('prodDesc').value = '';
+    document.getElementById('realImagesFiles').value = '';
+    document.getElementById('realImagesUrls').value = '';
+    document.getElementById('prodVideo').value = '';
+    document.getElementById('variantsContainer').innerHTML = '';
+    document.getElementById('cancelEditBtn').classList.add('hidden');
+    addVariantRow();
+  }
+
+  function editProduct(id) {
+    const p = allProducts.find(x => x.id === id);
+    if (!p) return;
+
+    document.getElementById('editProductId').value = p.id;
+    document.getElementById('formTitle').innerText = `✏️ تعديل المنتج: ${p.name}`;
+    document.getElementById('prodName').value = p.name || '';
+    document.getElementById('prodCategory').value = p.category || 'sets';
+    document.getElementById('prodPrice').value = p.price || '';
+    document.getElementById('prodDesc').value = p.description || '';
+    document.getElementById('realImagesUrls').value = Array.isArray(p.real_images) ? p.real_images.join(', ') : '';
+    document.getElementById('prodVideo').value = p.video_url || '';
+
+    const container = document.getElementById('variantsContainer');
+    container.innerHTML = '';
+    if (Array.isArray(p.variants) && p.variants.length) {
+      p.variants.forEach(v => addVariantRow(v));
+    } else {
+      addVariantRow({ name: 'أساسي', swatchType: 'color', color: '#d4af37', image: p.image_url || '' });
+    }
+
+    document.getElementById('cancelEditBtn').classList.remove('hidden');
+    document.getElementById('productFormCard').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  async function deleteProduct(id, name) {
+    if (!confirm(`هل أنتِ متأكدة من حذف "${name}" من المتجر؟`)) return;
+    const { error } = await sb.from('products').delete().eq('id', id);
+    if (error) alert('خطأ: ' + error.message);
+    else loadProducts();
+  }
+
+  async function loadProducts() {
+    const list = document.getElementById('productsList');
+    const { data, error } = await sb.from('products').select('*').order('created_at', { ascending: false });
+    if (error) {
+      list.innerHTML = 'خطأ في تحميل المنتجات';
+      return;
+    }
+    allProducts = data || [];
+    document.getElementById('prodCount').innerText = allProducts.length;
+    if (!allProducts.length) {
+      list.innerHTML = '<div style="text-align:center;color:#7a5c43;">لا توجد منتجات مضافة من لوحة الإدارة بعد.</div>';
+      return;
+    }
+    list.innerHTML = allProducts.map(p => `
+      <div class="prod-item">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <img src="${p.image_url || 'logo.png'}" onerror="this.src='logo.png'">
+          <div>
+            <div style="font-weight:800; font-size:14.5px;">${p.name}</div>
+            <div style="font-size:12.5px; color:#7a5c43;">${p.price} ل.س جديدة • ${Array.isArray(p.variants) ? p.variants.length : 1} خيارات</div>
           </div>
         </div>
-      `;
-    }).join('');
-  } catch (e) {
-    listDiv.innerHTML = "حدث خطأ في جلب المنتجات.";
+        <div style="display:flex; gap:6px;">
+          <button class="mode-btn" onclick="editProduct(${p.id})">✏️ تعديل</button>
+          <button class="btn-danger" onclick="deleteProduct(${p.id}, '${p.name.replace(/'/g, '')}')">حذف</button>
+        </div>
+      </div>
+    `).join('');
   }
-}
 
-function editProduct(id) {
-  const p = loadedProducts.find(x => x.id === id);
-  if (!p) return;
-  document.getElementById('formTitle').innerText = "✏️ تعديل المنتج: " + p.title;
-  document.getElementById('editProductId').value = p.id;
-  document.getElementById('prodCategory').value = p.category;
-  document.getElementById('prodTitle').value = p.title;
-  document.getElementById('prodDesc').value = p.description || '';
-  document.getElementById('prodPrice').value = p.price;
+  async function sendPushNotification() {
+    const title = document.getElementById('pushTitle').value.trim();
+    const body = document.getElementById('pushBody').value.trim();
+    const url = document.getElementById('pushUrl').value.trim();
+    const btn = document.getElementById('sendPushBtn');
+    const st = document.getElementById('pushStatus');
 
-  document.getElementById('prodOnSale').checked = !!p.is_on_sale;
-  document.getElementById('oldPriceWrap').style.display = p.is_on_sale ? 'block' : 'none';
-  document.getElementById('prodOldPrice').value = p.old_price || '';
+    if (!title || !body) {
+      st.innerHTML = '<div class="status-msg" style="background:#fee2e2;color:#b91c1c;">⚠️ اكتبي عنوان الإشعار ونص الرسالة أولاً</div>';
+      return;
+    }
 
-  document.getElementById('prodHasCouples').checked = !!p.has_couples;
-  document.getElementById('couplesPriceWrap').style.display = p.has_couples ? 'block' : 'none';
-  document.getElementById('prodCouplesPrice').value = p.couples_price || '';
+    btn.disabled = true;
+    btn.innerText = 'جاري الإرسال...';
+    try {
+      const res = await fetch(`${SUPABASE_URL}/functions/v1/send-push`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${SUPABASE_KEY}`
+        },
+        body: JSON.stringify({ title, body, url })
+      });
+      const data = await res.json();
+      if (data.success) {
+        st.innerHTML = `<div class="status-msg" style="background:#dcfce7;color:#166534;">✅ تم إرسال الإشعار بنجاح إلى (${data.sentCount || 0}) مشترك!</div>`;
+        document.getElementById('pushTitle').value = '';
+        document.getElementById('pushBody').value = '';
+      } else {
+        throw new Error(data.error || 'فشل الإرسال');
+      }
+    } catch (e) {
+      st.innerHTML = `<div class="status-msg" style="background:#fee2e2;color:#b91c1c;">❌ خطأ: ${e.message}</div>`;
+    } finally {
+      btn.disabled = false;
+      btn.innerText = '🔔 إرسال الإشعار لجميع المشتركين الآن';
+    }
+  }
 
-  const vCont = document.getElementById('variantsContainer');
-  vCont.innerHTML = '';
-  (p.variants || []).forEach(v => addVariantRow(v));
-
-  document.getElementById('existingVideoUrl').value = p.video_url || '';
-  document.getElementById('prodVideoLink').value = p.video_url || '';
-  existingRealImagesList = p.real_images || [];
-  document.getElementById('existingRealImgsNote').innerText = existingRealImagesList.length ? `يوجد ${existingRealImagesList.length} صور على الواقع محفوظة حالياً.` : '';
-
-  document.getElementById('saveProdBtn').innerText = "💾 حفظ التعديلات";
-  document.getElementById('cancelEditBtn').style.display = "block";
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function resetForm() {
-  document.getElementById('formTitle').innerText = "➕ إضافة منتج جديد";
-  document.getElementById('editProductId').value = '';
-  document.getElementById('prodTitle').value = '';
-  document.getElementById('prodDesc').value = '';
-  document.getElementById('prodPrice').value = '';
-  document.getElementById('prodOnSale').checked = false;
-  document.getElementById('oldPriceWrap').style.display = 'none';
-  document.getElementById('prodHasCouples').checked = false;
-  document.getElementById('couplesPriceWrap').style.display = 'none';
-  document.getElementById('variantsContainer').innerHTML = '';
-  addVariantRow();
-  document.getElementById('prodVideoFile').value = '';
-  document.getElementById('prodVideoLink').value = '';
-  document.getElementById('existingVideoUrl').value = '';
-  document.getElementById('prodRealImages').value = '';
-  existingRealImagesList = [];
-  document.getElementById('existingRealImgsNote').innerText = '';
-  document.getElementById('saveProdBtn').innerText = "💾 نشر المنتج في المتجر";
-  document.getElementById('cancelEditBtn').style.display = "none";
-}
-
-async function deleteProduct(id) {
-  if (!confirm("هل أنتِ متأكدة من حذف هذا المنتج نهائياً؟")) return;
-  await fetch(`${SUPABASE_URL}/rest/v1/products?id=eq.${id}`, {
-    method: 'DELETE',
-    headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` }
-  });
-  loadProducts();
-}
+  checkSession();
 </script>
 </body>
 </html>

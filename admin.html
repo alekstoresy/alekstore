@@ -179,20 +179,20 @@
   <div class="header">
     <div>
       <h1>✨ لوحة إدارة Alek Store</h1>
-      <div style="font-size:12px; color:#e6d8c3;">إضافة وتعديل المنتجات والألوان والنقشات والإشعارات</div>
+      <div style="font-size:12px; color:#e6d8c3;">إدارة محمية للمنتجات والألوان والنقشات والإشعارات</div>
     </div>
     <button id="logoutBtn" class="btn-danger hidden" onclick="logoutAdmin()">خروج</button>
   </div>
 
-  <!-- شاشة تسجيل الدخول بكلمة المرور فقط -->
+  <!-- شاشة تسجيل الدخول المحمية -->
   <div id="loginCard" class="card">
     <h2>🔐 تسجيل دخول الإدارة</h2>
-    <label>كلمة المرور</label>
+    <label>كلمة المرور السرية</label>
     <div class="pwd-wrap">
       <input type="password" id="adminPass" placeholder="أدخلي كلمة المرور" onkeydown="if(event.key==='Enter') loginAdmin()">
       <button type="button" class="pwd-toggle" onclick="togglePwd()">👁️</button>
     </div>
-    <button class="btn" onclick="loginAdmin()">دخول إلى لوحة التحكم</button>
+    <button class="btn" id="loginBtn" onclick="loginAdmin()">دخول إلى لوحة التحكم</button>
     <div id="loginStatus"></div>
   </div>
 
@@ -267,12 +267,15 @@
 </div>
 
 <script>
-  const ADMIN_PASSWORDS = ['rgd2017', 'yamen2017'];
   const SUPABASE_URL = 'https://suwvqqbwmlrmdvlwrsqn.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_7hIB00iIqNbZkH-3yv2LEw_qnTbzO2A';
   const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
   let allProducts = [];
+
+  function getSavedPass() {
+    return sessionStorage.getItem('alek_admin_secret') || '';
+  }
 
   function togglePwd() {
     const p = document.getElementById('adminPass');
@@ -288,25 +291,46 @@
   }
 
   function checkSession() {
-    if (localStorage.getItem('alek_admin_logged') === '1') {
+    if (getSavedPass()) {
       openDashboard();
     }
   }
 
-  function loginAdmin() {
+  async function loginAdmin() {
     const pass = document.getElementById('adminPass').value.trim();
+    const btn = document.getElementById('loginBtn');
     const st = document.getElementById('loginStatus');
-    if (ADMIN_PASSWORDS.includes(pass)) {
-      localStorage.setItem('alek_admin_logged', '1');
-      st.innerHTML = '';
+    if (!pass) return;
+
+    btn.disabled = true;
+    btn.innerText = 'جاري التحقق...';
+    st.innerHTML = '';
+
+    try {
+      const res = await fetch(`${SUPABASE_URL}/functions/v1/admin-products`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${SUPABASE_KEY}`
+        },
+        body: JSON.stringify({ password: pass, action: 'verify' })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || 'كلمة المرور غير صحيحة');
+      }
+      sessionStorage.setItem('alek_admin_secret', pass);
       openDashboard();
-    } else {
-      st.innerHTML = '<div class="status-msg" style="background:#fee2e2;color:#b91c1c;">❌ كلمة المرور غير صحيحة</div>';
+    } catch (e) {
+      st.innerHTML = `<div class="status-msg" style="background:#fee2e2;color:#b91c1c;">❌ ${e.message}</div>`;
+    } finally {
+      btn.disabled = false;
+      btn.innerText = 'دخول إلى لوحة التحكم';
     }
   }
 
   function logoutAdmin() {
-    localStorage.removeItem('alek_admin_logged');
+    sessionStorage.removeItem('alek_admin_secret');
     location.reload();
   }
 
@@ -333,7 +357,7 @@
       </div>
 
       <label>اسم اللون أو النقشة</label>
-      <input type="text" class="v-name" value="${nameVal}" placeholder="مثال: ذهبي ملكي أو نقشة التايغر">
+      <input type="text" class="v-name" value="${nameVal}" placeholder="مثال: ذهبي عتيق أو نقشة التايغر البني">
 
       <div class="v-color-section ${isPattern ? 'hidden' : ''}">
         <label>كود اللون (اكتبي الكود مثل #d4af37 أو اختاري من المربع)</label>
@@ -390,6 +414,22 @@
     if (error) throw error;
     const { data } = sb.storage.from('product-images').getPublicUrl(fileName);
     return data.publicUrl;
+  }
+
+  async function callAdminApi(action, bodyObj = {}) {
+    const res = await fetch(`${SUPABASE_URL}/functions/v1/admin-products`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${SUPABASE_KEY}`
+      },
+      body: JSON.stringify({ password: getSavedPass(), action, ...bodyObj })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.success) {
+      throw new Error(data.error || 'فشلت العملية');
+    }
+    return data;
   }
 
   async function saveProduct() {
@@ -459,12 +499,10 @@
       };
 
       if (editId) {
-        const { error } = await sb.from('products').update(payload).eq('id', editId);
-        if (error) throw error;
+        await callAdminApi('update', { id: Number(editId), payload });
         st.innerHTML = '<div class="status-msg" style="background:#dcfce7;color:#166534;">✅ تم تحديث المنتج بنجاح!</div>';
       } else {
-        const { error } = await sb.from('products').insert([payload]);
-        if (error) throw error;
+        await callAdminApi('insert', { payload });
         st.innerHTML = '<div class="status-msg" style="background:#dcfce7;color:#166534;">✅ تم نشر المنتج في المتجر بنجاح!</div>';
       }
 
@@ -519,9 +557,12 @@
 
   async function deleteProduct(id, name) {
     if (!confirm(`هل أنتِ متأكدة من حذف "${name}" من المتجر؟`)) return;
-    const { error } = await sb.from('products').delete().eq('id', id);
-    if (error) alert('خطأ: ' + error.message);
-    else loadProducts();
+    try {
+      await callAdminApi('delete', { id: Number(id) });
+      loadProducts();
+    } catch (e) {
+      alert('خطأ: ' + e.message);
+    }
   }
 
   async function loadProducts() {
@@ -575,7 +616,7 @@
           'Content-Type': 'application/json',
           'Authorization': `Bearer ${SUPABASE_KEY}`
         },
-        body: JSON.stringify({ title, body, url })
+        body: JSON.stringify({ password: getSavedPass(), title, body, url })
       });
       const data = await res.json();
       if (data.success) {

@@ -1303,7 +1303,7 @@ box-shadow: 0 0 0 2px var(--gold);
   <span>✨ أهلاً وسهلاً بكم Alek Store للهدايا والإكسسوارات الفاخرة 💖 نورتوا متجرنا ✨</span>
 </div>
 
-<!-- <div class="hero-slider">
+ <div class="hero-slider">
   <div class="slide active" id="slide1">
     <img src="banner.png" alt="Alek Store">
   </div>
@@ -1311,26 +1311,9 @@ box-shadow: 0 0 0 2px var(--gold);
     <h1>اكتشف أفكار هدايا ومجوهرات رائعة</h1>
     <p>تشكيلة راقية ومصممة لتمنحكِ بريقاً لا يُنسى ✨</p>
   </div>
-</div> -->
+</div> 
 
-<!-- بانر عيد التحرير وزر الفلتر -->
-<div style="position: relative; max-width: 100%; border-radius: 16px; overflow: hidden; margin: 10px auto;">
-<img src="liberation-banner.webp" alt="عيد التحرير Alek Store" style="width: 100%; display: block; cursor: pointer;" onclick="filterLiberationOffers()">
 
-</button>
-</div>
-
-<div class="liberation-bar-wrapper">
-  <button type="button" class="liberation-btn" id="liberationOffersBtn" onclick="activateLiberationOffers()">
-    عروض عيد التحرير
-  </button>
-
-  <div class="liberation-status-pill" id="offers-filter-bar">
-    <span class="status-dot"></span>
-    <span>أنت تشاهد الآن عروض عيد التحرير</span>
-    <button type="button" class="reset-offers-btn" onclick="resetOffersFilter()">عرض كل المنتجات ✕</button>
-  </div>
-</div>
 <div class="section-divider"></div>
 
 <section class="categories-section reveal-section">
@@ -1411,9 +1394,9 @@ box-shadow: 0 0 0 2px var(--gold);
 
 
 <!-- 4. الخاتم الرباعي الملكي مع علبة قلب مضيئة -->
-<div class="card on-sale" id="card-ring-quad-heart" data-color="أحمر ملكي" data-type="مع علبة قلب مضيئة" data-price="800" data-img="heart-ring-red.webp">
+<div class="card" id="card-ring-quad-heart" data-color="أحمر ملكي" data-type="مع علبة قلب مضيئة" data-price="1300" data-img="heart-ring-red.webp">
 <div class="card-slider-box" style="position: relative;">
-<div class="liberation-green-ribbon">عرض التحرير</div>
+
 <button type="button" class="slide-nav-btn prev" onclick="moveSlider('slider-ring-quad-heart', -1)">‹</button>
 <div class="card-slider" id="slider-ring-quad-heart">
 <img src="heart-ring-red.webp" alt="الخاتم الرباعي مع علبة قلب حمراء مضيئة">
@@ -1429,16 +1412,16 @@ box-shadow: 0 0 0 2px var(--gold);
 </div>
 <div style="font-size:12px; font-weight:bold; color:#7a5c43;">اللون المختار: <span class="selected-color-lbl">أحمر ملكي</span></div>
 <div class="price">
-<span style="text-decoration: line-through; color: #9ca3af; font-size: 13px; margin-left: 6px;">1300 ل.س</span>
-<span class="price-val" style="color: #115e3b;">800</span> ليرة سورية جديدة
+
+<span class="price-val" >1300</span> ليرة سورية جديدة
 </div>
 <button type="button" class="add-btn" onclick="addBraceletToCart('card-ring-quad-heart', 'الخاتم الرباعي الملكي + علبة قلب مضيئة')">+ أضف إلى السلة</button>
 </div>
 
 <!-- 5. الخاتم الرباعي الملكي مع علبة مربعة مضيئة -->
-<div class="card on-sale" id="card-ring-quad-square" data-color="وردي باستيل" data-type="مع علبة مربعة مضيئة" data-price="800" data-img="square-ring-pink.webp">
+<div class="card" id="card-ring-quad-square" data-color="وردي باستيل" data-type="مع علبة مربعة مضيئة" data-price="1300" data-img="square-ring-pink.webp">
 <div class="card-slider-box" style="position: relative;">
-<div class="liberation-green-ribbon">عرض التحرير</div>
+
 <button type="button" class="slide-nav-btn prev" onclick="moveSlider('slider-ring-quad-square', -1)">‹</button>
 <div class="card-slider" id="slider-ring-quad-square">
 <img src="square-ring-pink.webp" alt="الخاتم الرباعي مع علبة مربعة وردية مضيئة">
@@ -1454,8 +1437,8 @@ box-shadow: 0 0 0 2px var(--gold);
 </div>
 <div style="font-size:12px; font-weight:bold; color:#7a5c43;">اللون المختار: <span class="selected-color-lbl">وردي باستيل</span></div>
 <div class="price">
-<span style="text-decoration: line-through; color: #9ca3af; font-size: 13px; margin-left: 6px;">1300 ل.س</span>
-<span class="price-val" style="color: #115e3b;">800</span> ليرة سورية جديدة
+
+<span class="price-val" >1300</span> ليرة سورية جديدة
 </div>
 <button type="button" class="add-btn" onclick="addBraceletToCart('card-ring-quad-square', 'الخاتم الرباعي الملكي + علبة مربعة مضيئة')">+ أضف إلى السلة</button>
 </div>
@@ -1541,7 +1524,7 @@ box-shadow: 0 0 0 2px var(--gold);
   <div class="bracelets-grid">
     
 <!-- 8. إسوارة استودعتك الله -->
-<div class="card" id="card-istawdatuk" data-color="ذهبي" data-type="مفرد" data-price="50" data-img="istawdatuk-gold.png">
+<div class="card" id="card-istawdatuk" data-color="ذهبي" data-type="مفرد" data-price="500" data-img="istawdatuk-gold.png">
 <div class="card-slider-box">
 <button type="button" class="slide-nav-btn prev" onclick="moveSlider('slider-istawdatuk', -1)">❮</button>
 <div class="card-slider" id="slider-istawdatuk">
@@ -1560,11 +1543,11 @@ box-shadow: 0 0 0 2px var(--gold);
 <div style="font-size:12px; font-weight:bold; color:#7a5c43;">اللون المختار: <span class="selected-color-lbl">ذهبي</span></div>
 
 <div class="type-pills">
-<button type="button" class="type-pill active" onclick="selectBraceletType('card-istawdatuk', 'مفرد', 50, this)">قطعة مفردة</button>
-<button type="button" class="type-pill" onclick="selectBraceletType('card-istawdatuk', 'كابلز (قطعتين)', 100, this)">كابلز (قطعتين)</button>
+<button type="button" class="type-pill active" onclick="selectBraceletType('card-istawdatuk', 'مفرد', 500, this)">قطعة مفردة</button>
+<button type="button" class="type-pill" onclick="selectBraceletType('card-istawdatuk', 'كابلز (قطعتين)', 1000, this)">كابلز (قطعتين)</button>
 </div>
 
-<div class="price"><span class="price-val">50</span> ليرة سورية جديدة</div>
+<div class="price"><span class="price-val">500</span> ليرة سورية جديدة</div>
 <button type="button" class="add-btn" onclick="addBraceletToCart('card-istawdatuk', 'إسوارة استودعتك الله')">+ أضف إلى السلة</button>
 </div>
     <!-- 1. إسوارة روليكس -->
@@ -2148,9 +2131,9 @@ box-shadow: 0 0 0 2px var(--gold);
 <div class="bracelets-grid">
 
 <!-- ساعة الجمهورية العربية السورية الملكية (5 ألوان في كرت واحد) -->
-<div class="card on-sale" id="card-watch-syria" data-color="فضي مينا أسود" data-type="قطعة واحدة" data-price="1800" data-img="watch-silver-black.jpg">
+<div class="card " id="card-watch-syria" data-color="فضي مينا أسود" data-type="قطعة واحدة" data-price="2000" data-img="watch-silver-black.webp">
 <div class="card-slider-box" style="position: relative;">
-<div class="liberation-green-ribbon">عرض التحرير </div>
+
 <button type="button" class="slide-nav-btn prev" onclick="moveSlider('slider-watch-syria', -1)">‹</button>
 <div class="card-slider" id="slider-watch-syria">
 <img src="watch-silver-black.webp" alt="ساعة الجمهورية العربية السورية فضي مينا أسود">
@@ -2164,16 +2147,16 @@ box-shadow: 0 0 0 2px var(--gold);
 <h3>ساعة الجمهورية العربية السورية الملكية</h3>
 <p style="font-size:13px; color:#7a5c43; margin:4px 0;">ساعة فاخرة بتصميم كلاسيكي أنيق تتوسطها كتابة الجمهورية العربية السورية وشعار النسر مع عرض التاريخ ✨</p>
 <div class="swatches-row">
-<button type="button" class="swatch active" style="background: linear-gradient(135deg, #d1d5db 50%, #111827 50%);" title="فضي مينا أسود" onclick="selectBraceletColor('card-watch-syria', 'slider-watch-syria', 0, 'فضي مينا أسود', 'watch-silver-black.jpg', this)"></button>
-<button type="button" class="swatch" style="background: linear-gradient(135deg, #d4af37 50%, #f9fafb 50%);" title="ذهبي وفضي مينا أبيض" onclick="selectBraceletColor('card-watch-syria', 'slider-watch-syria', 1, 'ذهبي وفضي مينا أبيض', 'watch-twotone-white.jpg', this)"></button>
-<button type="button" class="swatch" style="background: linear-gradient(135deg, #d4af37 50%, #14532d 50%);" title="ذهبي وفضي مينا أخضر" onclick="selectBraceletColor('card-watch-syria', 'slider-watch-syria', 2, 'ذهبي وفضي مينا أخضر', 'watch-twotone-green.jpg', this)"></button>
-<button type="button" class="swatch" style="background: linear-gradient(135deg, #d1d5db 50%, #f9fafb 50%);" title="فضي مينا أبيض" onclick="selectBraceletColor('card-watch-syria', 'slider-watch-syria', 3, 'فضي مينا أبيض', 'watch-silver-white.jpg', this)"></button>
-<button type="button" class="swatch" style="background: linear-gradient(135deg, #d4af37 50%, #111827 50%);" title="ذهبي وفضي مينا أسود" onclick="selectBraceletColor('card-watch-syria', 'slider-watch-syria', 4, 'ذهبي وفضي مينا أسود', 'watch-twotone-black.jpg', this)"></button>
+<button type="button" class="swatch active" style="background: linear-gradient(135deg, #d1d5db 50%, #111827 50%);" title="فضي مينا أسود" onclick="selectBraceletColor('card-watch-syria', 'slider-watch-syria', 0, 'فضي مينا أسود', 'watch-silver-black.webp', this)"></button>
+<button type="button" class="swatch" style="background: linear-gradient(135deg, #d4af37 50%, #f9fafb 50%);" title="ذهبي وفضي مينا أبيض" onclick="selectBraceletColor('card-watch-syria', 'slider-watch-syria', 1, 'ذهبي وفضي مينا أبيض', 'watch-twotone-white.webp', this)"></button>
+<button type="button" class="swatch" style="background: linear-gradient(135deg, #d4af37 50%, #14532d 50%);" title="ذهبي وفضي مينا أخضر" onclick="selectBraceletColor('card-watch-syria', 'slider-watch-syria', 2, 'ذهبي وفضي مينا أخضر', 'watch-twotone-green.webp', this)"></button>
+<button type="button" class="swatch" style="background: linear-gradient(135deg, #d1d5db 50%, #f9fafb 50%);" title="فضي مينا أبيض" onclick="selectBraceletColor('card-watch-syria', 'slider-watch-syria', 3, 'فضي مينا أبيض', 'watch-silver-white.webp', this)"></button>
+<button type="button" class="swatch" style="background: linear-gradient(135deg, #d4af37 50%, #111827 50%);" title="ذهبي وفضي مينا أسود" onclick="selectBraceletColor('card-watch-syria', 'slider-watch-syria', 4, 'ذهبي وفضي مينا أسود', 'watch-twotone-black.webp', this)"></button>
 </div>
 <div style="font-size:12px; font-weight:bold; color:#7a5c43;">اللون المختار: <span class="selected-color-lbl">فضي مينا أسود</span></div>
 <div class="price">
-<span style="text-decoration: line-through; color: #9ca3af; font-size: 13px; margin-left: 6px;">2000 ل.س</span>
-<span class="price-val" style="color: #115e3b;">180</span> ليرة سورية جديدة
+
+<span class="price-val" >2000</span> ليرة سورية جديدة
 </div>
 <button type="button" class="add-btn" onclick="addBraceletToCart('card-watch-syria', 'ساعة الجمهورية العربية السورية الملكية')">+ أضف إلى السلة</button>
 </div>

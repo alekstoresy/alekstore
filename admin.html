@@ -16,7 +16,7 @@
       padding: 16px;
       direction: rtl;
     }
-    .container { max-width: 720px; margin: 0 auto; }
+    .container { max-width: 740px; margin: 0 auto; }
     .header {
       background: linear-gradient(135deg, #3d2817, #593b23);
       color: #faf6f0;
@@ -45,7 +45,7 @@
       padding-bottom: 8px;
     }
     label { display: block; font-weight: 700; font-size: 13.5px; margin-bottom: 5px; color: #4a321e; }
-    input, select, textarea {
+    input[type="text"], input[type="number"], input[type="password"], input[type="file"], select, textarea {
       width: 100%;
       padding: 10px 12px;
       border: 1.5px solid #d4c5ae;
@@ -96,9 +96,8 @@
       background: #faf6f0;
       border: 1.5px dashed #c69c53;
       border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 12px;
-      position: relative;
+      padding: 14px;
+      margin-bottom: 14px;
     }
     .variant-header {
       display: flex;
@@ -108,32 +107,70 @@
       gap: 8px;
       flex-wrap: wrap;
     }
-    .mode-switch { display: flex; gap: 6px; }
+    .mode-switch { display: flex; gap: 6px; flex-wrap: wrap; }
     .mode-btn {
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 8px;
       border: 1.5px solid #c69c53;
       background: #fff;
       color: #3d2817;
       font-family: 'Cairo', sans-serif;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
     }
     .mode-btn.active { background: #3d2817; color: #c69c53; }
-    .color-code-row {
+    .swatch-preview-wrap {
       display: flex;
       align-items: center;
+      gap: 12px;
+      background: #fff;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #e6d8c3;
+      margin-bottom: 10px;
+    }
+    .swatch-preview {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2.5px solid #3d2817;
+      flex-shrink: 0;
+      background: #d4af37;
+      background-size: cover;
+      background-position: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    .color-inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
       gap: 8px;
       margin-bottom: 10px;
     }
-    .color-preview {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 2px solid #3d2817;
+    .single-color-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      padding: 6px 8px;
+      border: 1.5px solid #d4c5ae;
+      border-radius: 9px;
+    }
+    .single-color-item input[type="color"] {
+      width: 34px;
+      height: 34px;
+      border: none;
+      padding: 0;
+      background: none;
+      cursor: pointer;
       flex-shrink: 0;
-      background: #d4af37;
+    }
+    .single-color-item input[type="text"] {
+      margin: 0;
+      padding: 5px 7px;
+      font-size: 12.5px;
+      direction: ltr;
+      border: 1px solid #e6d8c3;
     }
     .prod-item {
       display: flex;
@@ -179,17 +216,17 @@
   <div class="header">
     <div>
       <h1>✨ لوحة إدارة Alek Store</h1>
-      <div style="font-size:12px; color:#e6d8c3;">إدارة محمية للمنتجات والألوان والنقشات والإشعارات</div>
+      <div style="font-size:12px; color:#e6d8c3;">إضافة وتعديل المنتجات والألوان والنقشات والإشعارات الفورية</div>
     </div>
-    <button id="logoutBtn" class="btn-danger hidden" onclick="logoutAdmin()">خروج</button>
+    <button id="logoutBtn" class="btn-danger hidden" onclick="logoutAdmin()">تسجيل خروج</button>
   </div>
 
-  <!-- شاشة تسجيل الدخول المحمية -->
+  <!-- شاشة تسجيل الدخول -->
   <div id="loginCard" class="card">
     <h2>🔐 تسجيل دخول الإدارة</h2>
-    <label>كلمة المرور السرية</label>
+    <label>كلمة المرور</label>
     <div class="pwd-wrap">
-      <input type="password" id="adminPass" placeholder="أدخلي كلمة المرور" onkeydown="if(event.key==='Enter') loginAdmin()">
+      <input type="password" id="adminPass" placeholder="أدخل كلمة المرور" onkeydown="if(event.key==='Enter') loginAdmin()">
       <button type="button" class="pwd-toggle" onclick="togglePwd()">👁️</button>
     </div>
     <button class="btn" id="loginBtn" onclick="loginAdmin()">دخول إلى لوحة التحكم</button>
@@ -201,11 +238,11 @@
 
     <!-- 1. إرسال إشعار فوري -->
     <div class="card" style="border: 2px solid #c69c53; background: #fffdf8;">
-      <h2>🔔 إرسال إشعار فوري لجميع الزبائن</h2>
+      <h2>🔔 إرسال إشعار فوري لجميع المشتركين</h2>
       <label>عنوان الإشعار</label>
       <input type="text" id="pushTitle" placeholder="مثال: وصل حديثاً ✨ تشكيلة أطواق جديدة">
       <label>نص الرسالة</label>
-      <input type="text" id="pushBody" placeholder="مثال: اكتشفي الموديلات الجديدة قبل نفاد الكمية 🛍️">
+      <input type="text" id="pushBody" placeholder="مثال: اكتشف الموديلات الجديدة قبل نفاد الكمية 🛍️">
       <label>رابط عند الضغط (اختياري)</label>
       <input type="text" id="pushUrl" value="https://alekstoresy.github.io/alekstore/">
       <button class="btn btn-dark" id="sendPushBtn" onclick="sendPushNotification()">🔔 إرسال الإشعار لجميع المشتركين الآن</button>
@@ -218,7 +255,7 @@
       <input type="hidden" id="editProductId">
 
       <label>اسم المنتج</label>
-      <input type="text" id="prodName" placeholder="مثال: طقم جلد الأفعى الفاخر">
+      <input type="text" id="prodName" placeholder="مثال: ساعة الجمهورية الملكية">
 
       <label>القسم</label>
       <select id="prodCategory">
@@ -228,6 +265,8 @@
         <option value="necklaces">أطواق وسلاسل</option>
         <option value="earrings">حلق</option>
         <option value="watches">ساعات</option>
+        <option value="rosary">مسابح رجالية</option>
+        <option value="bears">دباديب</option>
         <option value="offers">عروض</option>
       </select>
 
@@ -235,17 +274,17 @@
       <input type="number" id="prodPrice" placeholder="مثال: 1000">
 
       <label>وصف المنتج</label>
-      <textarea id="prodDesc" rows="2" placeholder="وصف مختصر وجذاب للقطعة..."></textarea>
+      <textarea id="prodDesc" rows="2" placeholder="وصف مختصر وجذاب للمنتج..."></textarea>
 
       <div style="margin: 14px 0 8px; display:flex; justify-content:space-between; align-items:center;">
         <label style="margin:0; font-size:15px;">🎨 الألوان أو النقشات</label>
-        <button type="button" class="mode-btn" onclick="addVariantRow()">+ إضافة لون / نقشة</button>
+        <button type="button" class="mode-btn" onclick="addVariantRow()">+ إضافة خيار لون / نقشة</button>
       </div>
       <div id="variantsContainer"></div>
 
-      <label style="margin-top:12px;">📸 صور إضافية على الواقع (اختياري - يمكنكِ اختيار أكثر من صورة)</label>
+      <label style="margin-top:12px;">📸 صور إضافية على الواقع (اختياري - يمكن اختيار أكثر من صورة)</label>
       <input type="file" id="realImagesFiles" accept="image/*" multiple>
-      <input type="text" id="realImagesUrls" placeholder="أو اكتبي أسماء/روابط صور الواقع مفصولة بفاصلة: real1.jpg, real2.jpg">
+      <input type="text" id="realImagesUrls" placeholder="أو اكتب أسماء/روابط صور الواقع مفصولة بفاصلة: real1.jpg, real2.jpg">
 
       <label>🎬 رابط فيديو للمنتج (اختياري)</label>
       <input type="text" id="prodVideo" placeholder="https://...">
@@ -298,14 +337,14 @@
 
   async function loginAdmin() {
     const pass = document.getElementById('adminPass').value.trim();
-    const btn = document.getElementById('loginBtn');
     const st = document.getElementById('loginStatus');
-    if (!pass) return;
-
+    const btn = document.getElementById('loginBtn');
+    if (!pass) {
+      st.innerHTML = '<div class="status-msg" style="background:#fee2e2;color:#b91c1c;">⚠️ يرجى إدخال كلمة المرور</div>';
+      return;
+    }
     btn.disabled = true;
     btn.innerText = 'جاري التحقق...';
-    st.innerHTML = '';
-
     try {
       const res = await fetch(`${SUPABASE_URL}/functions/v1/admin-products`, {
         method: 'POST',
@@ -316,13 +355,15 @@
         body: JSON.stringify({ password: pass, action: 'verify' })
       });
       const data = await res.json();
-      if (!res.ok || !data.success) {
-        throw new Error(data.error || 'كلمة المرور غير صحيحة');
+      if (res.ok && data.success) {
+        sessionStorage.setItem('alek_admin_secret', pass);
+        st.innerHTML = '';
+        openDashboard();
+      } else {
+        st.innerHTML = `<div class="status-msg" style="background:#fee2e2;color:#b91c1c;">❌ ${data.error || 'كلمة المرور غير صحيحة'}</div>`;
       }
-      sessionStorage.setItem('alek_admin_secret', pass);
-      openDashboard();
     } catch (e) {
-      st.innerHTML = `<div class="status-msg" style="background:#fee2e2;color:#b91c1c;">❌ ${e.message}</div>`;
+      st.innerHTML = `<div class="status-msg" style="background:#fee2e2;color:#b91c1c;">❌ تعذر الاتصال بالسيرفر: ${e.message}</div>`;
     } finally {
       btn.disabled = false;
       btn.innerText = 'دخول إلى لوحة التحكم';
@@ -334,13 +375,33 @@
     location.reload();
   }
 
+  function buildGradientFromColors(colors) {
+    if (!colors || !colors.length) return '#d4af37';
+    if (colors.length === 1) return colors[0];
+    if (colors.length === 2) {
+      return `linear-gradient(135deg, ${colors[0]} 50%, ${colors[1]} 50%)`;
+    }
+    if (colors.length === 3) {
+      return `conic-gradient(${colors[0]} 0deg 120deg, ${colors[1]} 120deg 240deg, ${colors[2]} 240deg 360deg)`;
+    }
+    return `conic-gradient(${colors[0]} 0deg 90deg, ${colors[1]} 90deg 180deg, ${colors[2]} 180deg 270deg, ${colors[3]} 270deg 360deg)`;
+  }
+
+  function extractColorsFromString(colorStr) {
+    if (!colorStr) return ['#d4af37'];
+    const matches = colorStr.match(/#[0-9a-fA-F]{3,8}|rgb\([^)]+\)/g);
+    return matches && matches.length ? matches.slice(0, 4) : ['#d4af37'];
+  }
+
   function addVariantRow(data = null) {
     const container = document.getElementById('variantsContainer');
     const idx = container.children.length + 1;
     const isPattern = data && data.swatchType === 'pattern';
     const nameVal = data ? (data.name || '') : '';
-    const colorCodeVal = data ? (data.color || '#d4af37') : '#d4af37';
     const imgVal = data ? (data.image || '') : '';
+    const existingColors = data && Array.isArray(data.colors) && data.colors.length
+      ? data.colors
+      : extractColorsFromString(data ? data.color : '#d4af37');
 
     const div = document.createElement('div');
     div.className = 'variant-box';
@@ -348,35 +409,87 @@
 
     div.innerHTML = `
       <div class="variant-header">
-        <span style="font-weight:800; font-size:13px;">خيار #${idx}</span>
+        <span style="font-weight:800; font-size:13.5px;">خيار #${idx}</span>
         <div class="mode-switch">
-          <button type="button" class="mode-btn ${!isPattern ? 'active' : ''}" onclick="setVariantMode(this, 'color')">🎨 لون بكود</button>
+          <button type="button" class="mode-btn ${!isPattern ? 'active' : ''}" onclick="setVariantMode(this, 'color')">🎨 لون / ألوان</button>
           <button type="button" class="mode-btn ${isPattern ? 'active' : ''}" onclick="setVariantMode(this, 'pattern')">🐆 نقشة (صورة)</button>
         </div>
         <button type="button" class="btn-danger" onclick="this.closest('.variant-box').remove()">حذف</button>
       </div>
 
       <label>اسم اللون أو النقشة</label>
-      <input type="text" class="v-name" value="${nameVal}" placeholder="مثال: ذهبي عتيق أو نقشة التايغر البني">
+      <input type="text" class="v-name" value="${nameVal}" placeholder="مثال: فضي مينا أسود، أو نقشة التايغر">
 
       <div class="v-color-section ${isPattern ? 'hidden' : ''}">
-        <label>كود اللون (اكتبي الكود مثل #d4af37 أو اختاري من المربع)</label>
-        <div class="color-code-row">
-          <div class="color-preview" style="background:${colorCodeVal};"></div>
-          <input type="text" class="v-code" value="${colorCodeVal}" placeholder="#d4af37" style="margin:0; direction:ltr;" oninput="updateCodePreview(this)">
-          <input type="color" value="${colorCodeVal.startsWith('#') && colorCodeVal.length === 7 ? colorCodeVal : '#d4af37'}" style="width:46px; height:40px; padding:2px; margin:0; cursor:pointer;" oninput="syncPickerToCode(this)">
+        <div class="swatch-preview-wrap">
+          <div class="swatch-preview"></div>
+          <div style="flex:1;">
+            <label style="margin-bottom:4px;">عدد الألوان في الدائرة:</label>
+            <select class="v-color-count" style="margin:0; padding:6px 10px;" onchange="renderColorPickers(this)">
+              <option value="1" ${existingColors.length === 1 ? 'selected' : ''}>لون واحد</option>
+              <option value="2" ${existingColors.length === 2 ? 'selected' : ''}>لونان (مقسّم نصفين)</option>
+              <option value="3" ${existingColors.length === 3 ? 'selected' : ''}>3 ألوان (مقسّم 3 أقسام)</option>
+              <option value="4" ${existingColors.length === 4 ? 'selected' : ''}>4 ألوان (مقسّم 4 أقسام)</option>
+            </select>
+          </div>
         </div>
+        <label>اختر من لوحة الألوان أو اكتب الكود مباشرة (#...):</label>
+        <div class="color-inputs-grid"></div>
       </div>
 
-      <div class="v-pattern-note ${!isPattern ? 'hidden' : ''}" style="font-size:12px; color:#7a5c43; margin-bottom:8px;">
-        🐆 في وضع النقشة، ستظهر الصورة التي ترفعينها أو تكتبين اسمها كدائرة نقشة مصغّرة في المتجر!
+      <div class="v-pattern-note ${!isPattern ? 'hidden' : ''}" style="font-size:12.5px; color:#7a5c43; margin-bottom:8px; background:#fff; padding:8px; border-radius:8px;">
+        🐆 في وضع النقشة، ستظهر الصورة المرفوعة كدائرة نقشة مصغّرة في المتجر.
       </div>
 
-      <label>صورة هذا اللون / النقشة (ارفعي صورة من الجوال أو اكتبي اسم الملف)</label>
+      <label>صورة هذا اللون / النقشة (ارفع صورة من الجهاز أو اكتب اسم الملف)</label>
       <input type="file" class="v-file" accept="image/*" style="margin-bottom:6px;">
-      <input type="text" class="v-img-url" value="${imgVal}" placeholder="أو اسم الصورة في المجلد مثل: snake-1.webp" style="margin-bottom:0;">
+      <input type="text" class="v-img-url" value="${imgVal}" placeholder="أو اسم الصورة في المجلد مثل: watch-silver-black.webp" style="margin-bottom:0;">
     `;
     container.appendChild(div);
+    renderColorPickers(div.querySelector('.v-color-count'), existingColors);
+  }
+
+  function renderColorPickers(selectEl, presetColors = null) {
+    const box = selectEl.closest('.variant-box');
+    const grid = box.querySelector('.color-inputs-grid');
+    const count = parseInt(selectEl.value, 10) || 1;
+    const currentVals = presetColors || Array.from(grid.querySelectorAll('.c-hex')).map(i => i.value);
+    const defaults = ['#d4af37', '#1f2937', '#d1d5db', '#15803d'];
+
+    grid.innerHTML = '';
+    for (let i = 0; i < count; i++) {
+      const cVal = currentVals[i] || defaults[i] || '#d4af37';
+      const safeHex = /^#[0-9A-Fa-f]{6}$/.test(cVal) ? cVal : '#d4af37';
+      const item = document.createElement('div');
+      item.className = 'single-color-item';
+      item.innerHTML = `
+        <input type="color" class="c-wheel" value="${safeHex}" title="لوحة الألوان" oninput="syncWheelToHex(this)">
+        <input type="text" class="c-hex" value="${cVal}" placeholder="#d4af37" oninput="syncHexToWheel(this)">
+      `;
+      grid.appendChild(item);
+    }
+    updateBoxPreview(box);
+  }
+
+  function syncWheelToHex(wheel) {
+    const item = wheel.closest('.single-color-item');
+    item.querySelector('.c-hex').value = wheel.value;
+    updateBoxPreview(wheel.closest('.variant-box'));
+  }
+
+  function syncHexToWheel(hexInput) {
+    const item = hexInput.closest('.single-color-item');
+    const val = hexInput.value.trim();
+    if (/^#[0-9A-Fa-f]{6}$/.test(val)) {
+      item.querySelector('.c-wheel').value = val;
+    }
+    updateBoxPreview(hexInput.closest('.variant-box'));
+  }
+
+  function updateBoxPreview(box) {
+    const preview = box.querySelector('.swatch-preview');
+    const colors = Array.from(box.querySelectorAll('.c-hex')).map(i => i.value.trim()).filter(Boolean);
+    preview.style.background = buildGradientFromColors(colors);
   }
 
   function setVariantMode(btn, mode) {
@@ -390,21 +503,8 @@
     } else {
       box.querySelector('.v-color-section').classList.remove('hidden');
       box.querySelector('.v-pattern-note').classList.add('hidden');
+      updateBoxPreview(box);
     }
-  }
-
-  function updateCodePreview(input) {
-    const box = input.closest('.variant-box');
-    const preview = box.querySelector('.color-preview');
-    const val = input.value.trim();
-    if (val) preview.style.background = val;
-  }
-
-  function syncPickerToCode(picker) {
-    const box = picker.closest('.variant-box');
-    const codeInput = box.querySelector('.v-code');
-    codeInput.value = picker.value;
-    updateCodePreview(codeInput);
   }
 
   async function uploadImageFile(file) {
@@ -414,22 +514,6 @@
     if (error) throw error;
     const { data } = sb.storage.from('product-images').getPublicUrl(fileName);
     return data.publicUrl;
-  }
-
-  async function callAdminApi(action, bodyObj = {}) {
-    const res = await fetch(`${SUPABASE_URL}/functions/v1/admin-products`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${SUPABASE_KEY}`
-      },
-      body: JSON.stringify({ password: getSavedPass(), action, ...bodyObj })
-    });
-    const data = await res.json();
-    if (!res.ok || !data.success) {
-      throw new Error(data.error || 'فشلت العملية');
-    }
-    return data;
   }
 
   async function saveProduct() {
@@ -443,7 +527,7 @@
     const video_url = document.getElementById('prodVideo').value.trim();
 
     if (!name || !price) {
-      st.innerHTML = '<div class="status-msg" style="background:#fee2e2;color:#b91c1c;">⚠️ يرجى كتابة اسم المنتج والسعر</div>';
+      st.innerHTML = '<div class="status-msg" style="background:#fee2e2;color:#b91c1c;">⚠️ يرجى إدخال اسم المنتج والسعر</div>';
       return;
     }
 
@@ -458,7 +542,8 @@
       for (const box of variantBoxes) {
         const vName = box.querySelector('.v-name').value.trim() || 'لون أساسي';
         const mode = box.dataset.mode;
-        const vCode = box.querySelector('.v-code').value.trim() || '#d4af37';
+        const colorsArr = Array.from(box.querySelectorAll('.c-hex')).map(i => i.value.trim()).filter(Boolean);
+        const finalColorCss = mode === 'color' ? buildGradientFromColors(colorsArr) : '';
         const fileInput = box.querySelector('.v-file');
         let imgUrl = box.querySelector('.v-img-url').value.trim();
 
@@ -469,7 +554,8 @@
         variants.push({
           name: vName,
           swatchType: mode,
-          color: mode === 'color' ? vCode : '',
+          colors: mode === 'color' ? colorsArr : [],
+          color: finalColorCss,
           image: imgUrl
         });
       }
@@ -498,14 +584,24 @@
         video_url
       };
 
-      if (editId) {
-        await callAdminApi('update', { id: Number(editId), payload });
-        st.innerHTML = '<div class="status-msg" style="background:#dcfce7;color:#166534;">✅ تم تحديث المنتج بنجاح!</div>';
-      } else {
-        await callAdminApi('insert', { payload });
-        st.innerHTML = '<div class="status-msg" style="background:#dcfce7;color:#166534;">✅ تم نشر المنتج في المتجر بنجاح!</div>';
-      }
+      const action = editId ? 'update' : 'insert';
+      const res = await fetch(`${SUPABASE_URL}/functions/v1/admin-products`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${SUPABASE_KEY}`
+        },
+        body: JSON.stringify({
+          password: getSavedPass(),
+          action,
+          id: editId ? Number(editId) : undefined,
+          payload
+        })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.error || 'فشل الحفظ');
 
+      st.innerHTML = `<div class="status-msg" style="background:#dcfce7;color:#166534;">✅ ${editId ? 'تم تحديث المنتج بنجاح!' : 'تم نشر المنتج في المتجر بنجاح!'}</div>`;
       resetForm();
       loadProducts();
     } catch (err) {
@@ -531,7 +627,7 @@
   }
 
   function editProduct(id) {
-    const p = allProducts.find(x => x.id === id);
+    const p = allProducts.find(x => String(x.id) === String(id));
     if (!p) return;
 
     document.getElementById('editProductId').value = p.id;
@@ -556,43 +652,69 @@
   }
 
   async function deleteProduct(id, name) {
-    if (!confirm(`هل أنتِ متأكدة من حذف "${name}" من المتجر؟`)) return;
+    if (!confirm(`هل تريد حذف "${name}" من المتجر؟`)) return;
     try {
-      await callAdminApi('delete', { id: Number(id) });
+      const res = await fetch(`${SUPABASE_URL}/functions/v1/admin-products`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${SUPABASE_KEY}`
+        },
+        body: JSON.stringify({
+          password: getSavedPass(),
+          action: 'delete',
+          id: Number(id)
+        })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.error || 'فشل الحذف');
       loadProducts();
     } catch (e) {
       alert('خطأ: ' + e.message);
     }
   }
 
+  function escapeHtml(str) {
+    return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
   async function loadProducts() {
     const list = document.getElementById('productsList');
-    const { data, error } = await sb.from('products').select('*').order('created_at', { ascending: false });
-    if (error) {
-      list.innerHTML = 'خطأ في تحميل المنتجات';
-      return;
-    }
-    allProducts = data || [];
-    document.getElementById('prodCount').innerText = allProducts.length;
-    if (!allProducts.length) {
-      list.innerHTML = '<div style="text-align:center;color:#7a5c43;">لا توجد منتجات مضافة من لوحة الإدارة بعد.</div>';
-      return;
-    }
-    list.innerHTML = allProducts.map(p => `
-      <div class="prod-item">
-        <div style="display:flex; align-items:center; gap:10px;">
-          <img src="${p.image_url || 'logo.png'}" onerror="this.src='logo.png'">
-          <div>
-            <div style="font-weight:800; font-size:14.5px;">${p.name}</div>
-            <div style="font-size:12.5px; color:#7a5c43;">${p.price} ل.س جديدة • ${Array.isArray(p.variants) ? p.variants.length : 1} خيارات</div>
+    list.innerHTML = '<div style="text-align:center;color:#7a5c43;">جاري تحميل المنتجات...</div>';
+    try {
+      const { data, error } = await sb.from('products').select('*').order('id', { ascending: false });
+      if (error) throw error;
+      allProducts = data || [];
+      document.getElementById('prodCount').innerText = allProducts.length;
+      if (!allProducts.length) {
+        list.innerHTML = '<div style="text-align:center;color:#7a5c43;">لا توجد منتجات مضافة من لوحة الإدارة بعد.</div>';
+        return;
+      }
+      list.innerHTML = '';
+      allProducts.forEach(p => {
+        const item = document.createElement('div');
+        item.className = 'prod-item';
+        const vCount = Array.isArray(p.variants) ? p.variants.length : 1;
+        item.innerHTML = `
+          <div style="display:flex; align-items:center; gap:10px;">
+            <img src="${escapeHtml(p.image_url || 'logo.png')}" onerror="this.src='logo.png'">
+            <div>
+              <div style="font-weight:800; font-size:14.5px;">${escapeHtml(p.name)}</div>
+              <div style="font-size:12.5px; color:#7a5c43;">${escapeHtml(p.price)} ل.س جديدة • ${vCount} خيارات</div>
+            </div>
           </div>
-        </div>
-        <div style="display:flex; gap:6px;">
-          <button class="mode-btn" onclick="editProduct(${p.id})">✏️ تعديل</button>
-          <button class="btn-danger" onclick="deleteProduct(${p.id}, '${p.name.replace(/'/g, '')}')">حذف</button>
-        </div>
-      </div>
-    `).join('');
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="mode-btn btn-edit-prod">✏️ تعديل</button>
+            <button type="button" class="btn-danger btn-del-prod">حذف</button>
+          </div>
+        `;
+        item.querySelector('.btn-edit-prod').onclick = () => editProduct(p.id);
+        item.querySelector('.btn-del-prod').onclick = () => deleteProduct(p.id, p.name);
+        list.appendChild(item);
+      });
+    } catch (err) {
+      list.innerHTML = `<div style="text-align:center;color:#b91c1c;">❌ تعذر تحميل المنتجات: ${escapeHtml(err.message)}</div>`;
+    }
   }
 
   async function sendPushNotification() {
@@ -603,7 +725,7 @@
     const st = document.getElementById('pushStatus');
 
     if (!title || !body) {
-      st.innerHTML = '<div class="status-msg" style="background:#fee2e2;color:#b91c1c;">⚠️ اكتبي عنوان الإشعار ونص الرسالة أولاً</div>';
+      st.innerHTML = '<div class="status-msg" style="background:#fee2e2;color:#b91c1c;">⚠️ يرجى إدخال عنوان الإشعار ونص الرسالة أولاً</div>';
       return;
     }
 
@@ -619,7 +741,7 @@
         body: JSON.stringify({ password: getSavedPass(), title, body, url })
       });
       const data = await res.json();
-      if (data.success) {
+      if (res.ok && data.success) {
         st.innerHTML = `<div class="status-msg" style="background:#dcfce7;color:#166534;">✅ تم إرسال الإشعار بنجاح إلى (${data.sentCount || 0}) مشترك!</div>`;
         document.getElementById('pushTitle').value = '';
         document.getElementById('pushBody').value = '';

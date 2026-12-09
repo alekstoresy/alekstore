@@ -983,7 +983,7 @@ async function loadDynamicStoreProducts() {
       ` : '';
 
       const card = document.createElement('div');
-      card.className = `card ${p.is_on_sale ? 'on-sale' : ''}`;
+      card.className = 'card ';
       card.id = cardId;
       card.dataset.color = first.name;
       card.dataset.type = p.has_couples ? 'مفرد' : 'قطعة واحدة';
@@ -1002,8 +1002,8 @@ async function loadDynamicStoreProducts() {
         <div style="font-size:12px; font-weight:bold; color:#7a5c43;">اللون المختار: <span class="selected-color-lbl">${first.name}</span></div>
         ${couplesHtml}
         <div class="price">
-          ${p.is_on_sale && p.old_price ? `<span style="text-decoration:line-through; color:#9ca3af; font-size:13px; margin-left:6px;">${Number(p.old_price).toLocaleString()} ل.س</span>` : ''}
-          <span class="price-val" style="${p.is_on_sale ? 'color:#115e3b;' : ''}">${Number(p.price).toLocaleString()}</span> ليرة سورية جديدة
+         
+          <span class="price-val" >${Number(p.price).toLocaleString()}</span> ليرة سورية جديدة
         </div>
         ${mediaBtnHtml}
         <button type="button" class="add-btn" onclick="addBraceletToCart('${cardId}', '${p.title.replace(/'/g, "\\'")}')">+ أضف إلى السلة</button>

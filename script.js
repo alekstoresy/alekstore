@@ -949,23 +949,31 @@ async function loadDynamicStoreProducts() {
       if (!grid) return;
 
       const cardId = `dyn-card-${p.id}`;
-      const sliderId = `dyn-slider-${p.id}`;
-      const variants = (p.variants && p.variants.length) ? p.variants : [{ name: 'افتراضي', colors: ['#c69c53'], img: 'logo.webp' }];
-      const first = variants[0];
+          const rawVariants = (p.variants && p.variants.length) ? p.variants : [{ name: 'اللون الأساسي', color: '#c69c53', image: p.image_url || p.image || 'logo.png' }];
+    const variants = rawVariants.map(v => ({
+      ...v,
+      img: v.image || v.img || p.image_url || p.image || 'logo.png'
+    }));
+    const first = variants[0];
 
-      const imgsHtml = variants.map(v => `<img src="${v.img}" alt="${p.title} - ${v.name}">`).join('');
-      const navBtnsHtml = variants.length > 1 ? `
-        <button type="button" class="slide-nav-btn prev" onclick="moveSlider('${sliderId}', -1)">❮</button>
-        <button type="button" class="slide-nav-btn next" onclick="moveSlider('${sliderId}', 1)">❯</button>
-      ` : '';
+    const imgsHtml = variants.map(v => `<img src="${v.img}" alt="${(p.name || p.title)} - ${v.name}">`).join('');
+    const navBtnsHtml = variants.length > 1 ? `
+      <button type="button" class="slide-nav-btn prev" onclick="moveSlide('${sliderId}', -1)">‹</button>
+      <button type="button" class="slide-nav-btn next" onclick="moveSlide('${sliderId}', 1)">›</button>
+    ` : '';
 
-      const swatchesHtml = variants.map((v, idx) => `
+    const swatchesHtml = variants.map((v, idx) => {
+      const swatchBg = (v.swatchType === 'pattern' && v.img)
+        ? `url('${v.img}') center/cover no-repeat`
+        : (v.color || buildSwatchBackground(v) || '#c69c53');
+      return `
         <button type="button" class="swatch ${idx === 0 ? 'active' : ''}"
-          style="background:${buildSwatchBackground(v)};"
+          style="background:${swatchBg};"
           title="${v.name}"
           onclick="selectBraceletColor('${cardId}', '${sliderId}', ${idx}, '${v.name.replace(/'/g, "\\'")}', '${v.img}', this)">
         </button>
-      `).join('');
+      `;
+    }).join('');
 
       const couplesHtml = p.has_couples ? `
         <div class="type-pills">

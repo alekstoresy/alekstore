@@ -172,6 +172,31 @@
       direction: ltr;
       border: 1px solid #e6d8c3;
     }
+    .img-upload-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1.5px solid #d4c5ae;
+    }
+    .img-upload-row input[type="file"] {
+      margin: 0;
+      border: none;
+      padding: 4px;
+      background: transparent;
+      flex: 1;
+    }
+    .v-thumb-preview {
+      width: 52px;
+      height: 52px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1.5px solid #c69c53;
+      flex-shrink: 0;
+      background: #f3ece1;
+    }
     .prod-item {
       display: flex;
       justify-content: space-between;
@@ -257,17 +282,15 @@
       <label>اسم المنتج</label>
       <input type="text" id="prodName" placeholder="مثال: ساعة الجمهورية الملكية">
 
-      <label>القسم</label>
+      <label>القسم (مطابق 100% لأقسام المتجر)</label>
       <select id="prodCategory">
         <option value="sets">أطقم</option>
         <option value="rings">خواتم</option>
         <option value="bracelets">أساور</option>
-        <option value="necklaces">أطواق وسلاسل</option>
-        <option value="earrings">حلق</option>
+        <option value="necklaces">أطواق</option>
         <option value="watches">ساعات</option>
-        <option value="rosary">مسابح رجالية</option>
-        <option value="bears">دباديب</option>
-        <option value="offers">عروض</option>
+        <option value="tasbih">مسابح رجالية</option>
+        <option value="plushies">دباديب</option>
       </select>
 
       <label>السعر (ل.س جديدة)</label>
@@ -282,9 +305,9 @@
       </div>
       <div id="variantsContainer"></div>
 
-      <label style="margin-top:12px;">📸 صور إضافية على الواقع (اختياري - يمكن اختيار أكثر من صورة)</label>
+      <label style="margin-top:12px;">📸 صور إضافية على الواقع (اختياري - من جهازك مباشرة)</label>
       <input type="file" id="realImagesFiles" accept="image/*" multiple>
-      <input type="text" id="realImagesUrls" placeholder="أو اكتب أسماء/روابط صور الواقع مفصولة بفاصلة: real1.jpg, real2.jpg">
+      <input type="hidden" id="realImagesUrls">
 
       <label>🎬 رابط فيديو للمنتج (اختياري)</label>
       <input type="text" id="prodVideo" placeholder="https://...">
@@ -312,6 +335,18 @@
 
   let allProducts = [];
 
+  const CATEGORY_LABELS = {
+    sets: 'أطقم',
+    rings: 'خواتم',
+    bracelets: 'أساور',
+    necklaces: 'أطواق',
+    watches: 'ساعات',
+    tasbih: 'مسابح رجالية',
+    plushies: 'دباديب',
+    bears: 'دباديب (قديم)',
+    rosary: 'مسابح (قديم)'
+  };
+
   function getSavedPass() {
     return sessionStorage.getItem('alek_admin_secret') || '';
   }
@@ -330,9 +365,7 @@
   }
 
   function checkSession() {
-    if (getSavedPass()) {
-      openDashboard();
-    }
+    if (getSavedPass()) openDashboard();
   }
 
   async function loginAdmin() {
@@ -378,12 +411,8 @@
   function buildGradientFromColors(colors) {
     if (!colors || !colors.length) return '#d4af37';
     if (colors.length === 1) return colors[0];
-    if (colors.length === 2) {
-      return `linear-gradient(135deg, ${colors[0]} 50%, ${colors[1]} 50%)`;
-    }
-    if (colors.length === 3) {
-      return `conic-gradient(${colors[0]} 0deg 120deg, ${colors[1]} 120deg 240deg, ${colors[2]} 240deg 360deg)`;
-    }
+    if (colors.length === 2) return `linear-gradient(135deg, ${colors[0]} 50%, ${colors[1]} 50%)`;
+    if (colors.length === 3) return `conic-gradient(${colors[0]} 0deg 120deg, ${colors[1]} 120deg 240deg, ${colors[2]} 240deg 360deg)`;
     return `conic-gradient(${colors[0]} 0deg 90deg, ${colors[1]} 90deg 180deg, ${colors[2]} 180deg 270deg, ${colors[3]} 270deg 360deg)`;
   }
 
@@ -393,12 +422,25 @@
     return matches && matches.length ? matches.slice(0, 4) : ['#d4af37'];
   }
 
+  function previewLocalVariantImg(input) {
+    const box = input.closest('.variant-box');
+    const thumb = box.querySelector('.v-thumb-preview');
+    if (input.files && input.files[0]) {
+      const reader = new FileReader();
+      reader.onload = e => {
+        thumb.src = e.target.result;
+        thumb.classList.remove('hidden');
+      };
+      reader.readAsDataURL(input.files[0]);
+    }
+  }
+
   function addVariantRow(data = null) {
     const container = document.getElementById('variantsContainer');
     const idx = container.children.length + 1;
     const isPattern = data && data.swatchType === 'pattern';
     const nameVal = data ? (data.name || '') : '';
-    const imgVal = data ? (data.image || '') : '';
+    const imgVal = data ? (data.image || data.img || '') : '';
     const existingColors = data && Array.isArray(data.colors) && data.colors.length
       ? data.colors
       : extractColorsFromString(data ? data.color : '#d4af37');
@@ -418,7 +460,7 @@
       </div>
 
       <label>اسم اللون أو النقشة</label>
-      <input type="text" class="v-name" value="${nameVal}" placeholder="مثال: فضي مينا أسود، أو نقشة التايغر">
+      <input type="text" class="v-name" value="${escapeHtml(nameVal)}" placeholder="مثال: ذهبي، فضي، أو نقشة التايغر">
 
       <div class="v-color-section ${isPattern ? 'hidden' : ''}">
         <div class="swatch-preview-wrap">
@@ -433,7 +475,7 @@
             </select>
           </div>
         </div>
-        <label>اختر من لوحة الألوان أو اكتب الكود مباشرة (#...):</label>
+        <label>اختر الألوان:</label>
         <div class="color-inputs-grid"></div>
       </div>
 
@@ -441,9 +483,12 @@
         🐆 في وضع النقشة، ستظهر الصورة المرفوعة كدائرة نقشة مصغّرة في المتجر.
       </div>
 
-      <label>صورة هذا اللون / النقشة (ارفع صورة من الجهاز أو اكتب اسم الملف)</label>
-      <input type="file" class="v-file" accept="image/*" style="margin-bottom:6px;">
-      <input type="text" class="v-img-url" value="${imgVal}" placeholder="أو اسم الصورة في المجلد مثل: watch-silver-black.webp" style="margin-bottom:0;">
+      <label>📸 اختر صورة هذا اللون / النقشة من جهازك:</label>
+      <div class="img-upload-row">
+        <input type="file" class="v-file" accept="image/*" onchange="previewLocalVariantImg(this)">
+        <img class="v-thumb-preview ${imgVal ? '' : 'hidden'}" src="${escapeHtml(imgVal)}" alt="معاينة">
+      </div>
+      <input type="hidden" class="v-img-url" value="${escapeHtml(imgVal)}">
     `;
     container.appendChild(div);
     renderColorPickers(div.querySelector('.v-color-count'), existingColors);
@@ -508,9 +553,12 @@
   }
 
   async function uploadImageFile(file) {
-    const ext = file.name.split('.').pop();
+    const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
     const fileName = `prod_${Date.now()}_${Math.random().toString(36).slice(2, 7)}.${ext}`;
-    const { error } = await sb.storage.from('product-images').upload(fileName, file);
+    const { error } = await sb.storage.from('product-images').upload(fileName, file, {
+      cacheControl: '3600',
+      upsert: false
+    });
     if (error) throw error;
     const { data } = sb.storage.from('product-images').getPublicUrl(fileName);
     return data.publicUrl;
@@ -519,7 +567,7 @@
   async function saveProduct() {
     const btn = document.getElementById('saveProdBtn');
     const st = document.getElementById('saveStatus');
-    const editId = document.getElementById('editProductId').value;
+    const editId = document.getElementById('editProductId').value.trim();
     const name = document.getElementById('prodName').value.trim();
     const category = document.getElementById('prodCategory').value;
     const price = Number(document.getElementById('prodPrice').value);
@@ -551,12 +599,17 @@
           imgUrl = await uploadImageFile(fileInput.files[0]);
         }
 
+        if (!imgUrl) {
+          throw new Error(`يرجى اختيار صورة لخيار "${vName}"`);
+        }
+
         variants.push({
           name: vName,
           swatchType: mode,
           colors: mode === 'color' ? colorsArr : [],
           color: finalColorCss,
-          image: imgUrl
+          image: imgUrl,
+          img: imgUrl
         });
       }
 
@@ -578,30 +631,32 @@
         category,
         price,
         description,
-        image_url: variants[0].image || '',
+        image_url: variants[0].image,
         variants,
         real_images: realImages,
         video_url
       };
 
-      const action = editId ? 'update' : 'insert';
+      const isUpdate = Boolean(editId && editId !== 'null' && editId !== 'undefined');
+      const reqBody = {
+        password: getSavedPass(),
+        action: isUpdate ? 'update' : 'insert',
+        payload
+      };
+      if (isUpdate) reqBody.id = editId;
+
       const res = await fetch(`${SUPABASE_URL}/functions/v1/admin-products`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           'Authorization': `Bearer ${SUPABASE_KEY}`
         },
-        body: JSON.stringify({
-          password: getSavedPass(),
-          action,
-          id: editId ? Number(editId) : undefined,
-          payload
-        })
+        body: JSON.stringify(reqBody)
       });
       const data = await res.json();
       if (!res.ok || !data.success) throw new Error(data.error || 'فشل الحفظ');
 
-      st.innerHTML = `<div class="status-msg" style="background:#dcfce7;color:#166534;">✅ ${editId ? 'تم تحديث المنتج بنجاح!' : 'تم نشر المنتج في المتجر بنجاح!'}</div>`;
+      st.innerHTML = `<div class="status-msg" style="background:#dcfce7;color:#166534;">✅ ${isUpdate ? 'تم تحديث المنتج بنجاح!' : 'تم نشر المنتج في المتجر بنجاح!'}</div>`;
       resetForm();
       loadProducts();
     } catch (err) {
@@ -630,10 +685,11 @@
     const p = allProducts.find(x => String(x.id) === String(id));
     if (!p) return;
 
-    document.getElementById('editProductId').value = p.id;
+    document.getElementById('editProductId').value = String(p.id);
     document.getElementById('formTitle').innerText = `✏️ تعديل المنتج: ${p.name}`;
     document.getElementById('prodName').value = p.name || '';
-    document.getElementById('prodCategory').value = p.category || 'sets';
+    const catMap = { bears: 'plushies', rosary: 'tasbih' };
+    document.getElementById('prodCategory').value = catMap[p.category] || p.category || 'sets';
     document.getElementById('prodPrice').value = p.price || '';
     document.getElementById('prodDesc').value = p.description || '';
     document.getElementById('realImagesUrls').value = Array.isArray(p.real_images) ? p.real_images.join(', ') : '';
@@ -663,7 +719,7 @@
         body: JSON.stringify({
           password: getSavedPass(),
           action: 'delete',
-          id: Number(id)
+          id: String(id)
         })
       });
       const data = await res.json();
@@ -682,7 +738,7 @@
     const list = document.getElementById('productsList');
     list.innerHTML = '<div style="text-align:center;color:#7a5c43;">جاري تحميل المنتجات...</div>';
     try {
-      const { data, error } = await sb.from('products').select('*').order('id', { ascending: false });
+      const { data, error } = await sb.from('products').select('*').order('created_at', { ascending: false });
       if (error) throw error;
       allProducts = data || [];
       document.getElementById('prodCount').innerText = allProducts.length;
@@ -695,12 +751,13 @@
         const item = document.createElement('div');
         item.className = 'prod-item';
         const vCount = Array.isArray(p.variants) ? p.variants.length : 1;
+        const catName = CATEGORY_LABELS[p.category] || p.category;
         item.innerHTML = `
           <div style="display:flex; align-items:center; gap:10px;">
-            <img src="${escapeHtml(p.image_url || 'logo.png')}" onerror="this.src='logo.png'">
+            <img src="${escapeHtml(p.image_url || 'logo.webp')}" onerror="this.src='logo.webp'">
             <div>
               <div style="font-weight:800; font-size:14.5px;">${escapeHtml(p.name)}</div>
-              <div style="font-size:12.5px; color:#7a5c43;">${escapeHtml(p.price)} ل.س جديدة • ${vCount} خيارات</div>
+              <div style="font-size:12.5px; color:#7a5c43;">${escapeHtml(catName)} • ${escapeHtml(p.price)} ل.س جديدة • ${vCount} خيارات</div>
             </div>
           </div>
           <div style="display:flex; gap:6px;">

@@ -450,13 +450,21 @@ fullAddress = "دمشق - " + damArea;
   });
 
   try {
-    let receiptBase64 = "";
+       let receiptBase64 = "";
     if (method !== "cod" && fileInput.files.length > 0) {
-      receiptBase64 = await new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = reject;
-        reader.readAsDataURL(fileInput.files[0]);
+      receiptBase64 = await new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 900;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          const canvas = document.createElement('canvas');
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL('image/jpeg', 0.75));
+        };
+        img.src = URL.createObjectURL(fileInput.files[0]);
       });
     }
 
@@ -1091,8 +1099,8 @@ if (document.readyState === 'loading') {
     if (isInApp && !isIOS) {
       // أندرويد داخل إنستغرام / فيسبوك: فتح تلقائي في Chrome بضغطة زر
       box.innerHTML = `
-        <div style="font-weight:800; color:#c69c53; font-size:15px; margin-bottom:5px;">🔔 افتحي المتجر في Chrome</div>
-        <div style="font-size:13px; line-height:1.6; margin-bottom:10px;">متصفح التطبيقات لا يدعم الإشعارات؛ اضغطي الزر بالأسفل لفتح متجرنا في <b>Chrome</b> وتفعيل التنبيهات فوراً ✨</div>
+        <div style="font-weight:800; color:#c69c53; font-size:15px; margin-bottom:5px;">🔔 افتح المتجر في Chrome</div>
+        <div style="font-size:13px; line-height:1.6; margin-bottom:10px;">متصفح التطبيقات لا يدعم الإشعارات؛ اضغط الزر بالأسفل لفتح متجرنا في <b>Chrome</b> وتفعيل التنبيهات فوراً ✨</div>
         <div style="display:flex; gap:8px;">
           <button id="btnOpenChromeAndroid" style="flex:1; background:#c69c53; color:#3d2817; border:none; padding:9px; border-radius:9px; font-family:Cairo,sans-serif; font-weight:800; cursor:pointer;">الفتح في Chrome الآن 🚀</button>
           <button id="btnClosePush" style="background:transparent; color:#d4c5ae; border:1px solid #7a5c43; padding:9px 12px; border-radius:9px; font-family:Cairo,sans-serif; cursor:pointer;">إغلاق</button>
@@ -1101,8 +1109,8 @@ if (document.readyState === 'loading') {
     } else if (isInApp && isIOS) {
       // آيفون داخل إنستغرام / فيسبوك: توجيه لـ Safari + زر نسخ احتياطي
       box.innerHTML = `
-        <div style="font-weight:800; color:#c69c53; font-size:15px; margin-bottom:5px;">🔔 افتحي المتجر في Safari</div>
-        <div style="font-size:13px; line-height:1.6; margin-bottom:10px;">لتفعيل إشعارات الآيفون: اضغطي النقاط الثلاث <b>•••</b> أو أيقونة البوصلة <b>🧭</b> بالأسفل واختاري <b>«Open in Safari»</b> ثم أضيفيه للشاشة الرئيسية ✨</div>
+        <div style="font-weight:800; color:#c69c53; font-size:15px; margin-bottom:5px;">🔔 افتح المتجر في Safari</div>
+        <div style="font-size:13px; line-height:1.6; margin-bottom:10px;">لتفعيل إشعارات الآيفون: اضغط النقاط الثلاث <b>•••</b> أو أيقونة البوصلة <b>🧭</b> بالأسفل واختار <b>«Open in Safari»</b> ثم أضيفيه للشاشة الرئيسية ✨</div>
         <div style="display:flex; gap:8px;">
           <button id="btnCopyStoreUrl" style="flex:1; background:#c69c53; color:#3d2817; border:none; padding:9px; border-radius:9px; font-family:Cairo,sans-serif; font-weight:800; cursor:pointer;">نسخ رابط المتجر 📋</button>
           <button id="btnClosePush" style="background:transparent; color:#d4c5ae; border:1px solid #7a5c43; padding:9px 12px; border-radius:9px; font-family:Cairo,sans-serif; cursor:pointer;">إغلاق</button>
@@ -1111,7 +1119,7 @@ if (document.readyState === 'loading') {
     } else if (isIOS && !isStandalone) {
       box.innerHTML = `
         <div style="font-weight:800; color:#c69c53; font-size:15px; margin-bottom:5px;">🔔 إشعارات Alek Store للآيفون</div>
-        <div style="font-size:13px; line-height:1.6; margin-bottom:10px;">لتصلك إشعارات المنتجات الجديدة والعروض الحصرية: اضغطي على زر المشاركة <b>⬆️</b> بالأسفل ثم اختاري <b>«إضافة إلى الشاشة الرئيسية»</b>.</div>
+        <div style="font-size:13px; line-height:1.6; margin-bottom:10px;">لتصلك إشعارات المنتجات الجديدة والعروض الحصرية: اضغطي على زر المشاركة <b>⬆️</b> بالأسفل ثم اختار <b>«إضافة إلى الشاشة الرئيسية»</b>.</div>
         <button id="btnClosePush" style="width:100%; background:#c69c53; color:#3d2817; border:none; padding:8px; border-radius:9px; font-family:Cairo,sans-serif; font-weight:800; cursor:pointer;">فهمت ✨</button>
       `;
     } else {
